@@ -5,6 +5,11 @@
   <url><loc>https://bhaktiswaram.netlify.app/explore</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/playlists</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/about</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bhaktiswaram.netlify.app/contact</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bhaktiswaram.netlify.app/suggest-a-song</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bhaktiswaram.netlify.app/privacy-policy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bhaktiswaram.netlify.app/terms</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bhaktiswaram.netlify.app/copyright</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/deities/ayyappa</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/deities/ganapathi</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/deities/krishna</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -107,7 +112,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/devisaranam-mx7cyr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/aapadi-kim-karaneeyem-aattukal-tgtxdb</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/linga-bhairavi-shayana-arati-yp0bzd</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/attukal-pongala-2021-hr8uyi</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/attukalamma-zh1y6t</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/chottanikkara-ammayalle-vlfflh</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/unaru-unaru-lalithambikaye-85mbt6</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -202,7 +206,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/lord-dattatreya-aarti-grt4tf</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-dattatreya-stotram-best-tamil-devotional-son-nz8xzg</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-dattatreya-suprabhatham-0ojgnu</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/sri-dattabhaava-sudhaarasa-sthothram-oaxqw1</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/prapathi-szgxqy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-dattatreya-suprabhatham-onaral</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/others-song-wcyd85</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -237,11 +240,9 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/omkara-saram-qwxxoe</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-song-wuxkku</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/pulimukalil-iti8uh</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/hridhya-a0wehm</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-song-1qz9ae</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kannadi-chillolum-busnio</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/s-ramesan-nair-chlfxo</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/angakale-malamele-thzf8w</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-song-jkjy3z</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/makaravilakku-8f67s7</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-song-yguuqv</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -253,7 +254,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/harihara-suthane-tzcndx</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/thankanilavumma-vekkum-ik94li</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/poonkettu-kettu-ketti-3hker3</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/ponnabharanam-thiruvabharanam-ttrrkd</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/gange-yamune-pambedakshina-ganga-bzei79</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/arumughano-kaavadi-ks4ovn</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/pulimukalil-polimakalil-wamymy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -860,7 +860,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-song-bngnb9</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/mayilpeeli-3mxoed</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-song-ymt7ya</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/thamara-kannan-album-i8qiw3</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/shiva-song-0lcopc</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-song-xxxe3t</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kannanum-radhayum-3rlyfy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -873,7 +872,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/amme-katharulvaai-awinqm</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/bhaja-govindam-dx1lvx</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/chinna-chinna-padam-cjzb57</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/gopika-anil-3eqpf0</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/thamarai-kannan-vhg1hd</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-nama-japam-xlxqwx</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-song-pyy0zw</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -924,8 +922,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/sopana-geethathin-i0ax0j</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/thoonilum-thurumbilum-yuuksk</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/varaham-sadaham-namami-nvsxqn</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/palazhi-madhanathil-ianhlk</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/amnaya-choranam-71ws4w</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/guruvayoorappante-taqkan</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/olakkuda-choodi-cb5xol</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-padmanabhante-pfeh6r</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1113,7 +1109,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/ram-ratan-vafaq3</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/neeti-mohan-qwttuf</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/oh-my-god-8c6grd</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/palak-m-d48hcp</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/shri-krishna-govind-drxghe</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/shri-krishna-bhajan-eapr8l</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-bhajan-kfsswx</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1598,7 +1593,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/durga-viswanath-shyama-ykuhxu</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-6d1mvs</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/mookambike-varadhayini-ibnsr1</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/ratheesh-chottanikkara-hmylhz</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/saraswathi-namosthuthe-xtzpxe</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-tpdtiv</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ratheesh-thazhimattathil-3tzpgb</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1614,9 +1608,7 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/sankar-vinayak-rmxhrt</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sree-saraswathi-romc9t</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/smt-lakshmi-sridhar-g82pyt</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/sri-sankar-vinayak-lakshmi-sridhar-dj0nem</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-sankar-vinayak-smt-lakshmi-sridhar-f4laix</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/navarathri-sangeetharchana-2026-ylz3tc</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/bhavani-ashtakam-6hsux0</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-85rvwj</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/unarukille-unarukillee-ccnqds</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1764,7 +1756,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/amme-bhagavathi-narayani-gauri-wgbpha</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-kt5bsr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/2026-bv0bql</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/navarathri-p0nled</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sarva-mangala-mangalye-rftfld</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kolloorilamme-uofnpr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kanakadhara-stotram-ytc5hq</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1957,7 +1948,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/chottanikkarayile-qhfkvk</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/amme-bhagavathy-cfxr0b</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/japame-jayam-devi-ujs4li</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/chottanikkara-bhagavathy-temple-cl7qsj</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sankholi-kettunarunnathu-texlnf</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/keezhkkaavil-undoramma-unpjgm</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/theertha-sathyan-a8ky5z</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2016,7 +2006,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-song-frmdxr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/chinthupattukal-apipyn</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/thaippooyam-vt1o0b</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/sannidanandan-gr4nfq</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/murugan-song-kmoth2</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sannidanandan-qfmfuk</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/harigeethapuradheeswaran-58ory4</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2282,11 +2271,9 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/ramayanam-z8qot9</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/hanuman-song-vlb4w2</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/nalambalam-dnh1wr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/rama-rama-pahimam-m5bhgt</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/rama-song-e9gbxl</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/villwadri-nadha-hn4zes</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/rama-song-lasag6</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/kaviyoor-ponnamma-kggn2x</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/rama-song-b44hqa</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/oruvattam-thozhuthu-ji2kpk</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sreerama-suprabhatham-xjxhcw</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2505,7 +2492,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/krishna-song-s5hakb</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/alakadalin-akaleyaaya-aevrxj</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/mantras-for-strength-xb3rjr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/o-t-c-hanuman-temple-palayam-ddcipi</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kapikula-raja-qveftm</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/hanumadh-sthuthi-gjfa1f</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/hanuman-gayathri-manthram-kzlnt4</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2545,7 +2531,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/narasimha-swamy-kapaye-7ux0fh</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/vishnu-song-a0dnbq</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-lakshmi-narasimha-songs-yali-vahanam-lakshmi-ayfzhi</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/https-youtu-be-dnpyyr4smak-dnpyyr</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/narayana-undan-roopam-by-ramu-jayasindoor-bhakth-igmwce</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-lakshmi-narasimha-padalgal-best-tamil-devoti-iasapy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sri-narasimha-lakshmi-narasimha-scfjnn</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2879,7 +2864,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/parayamo-koottare-rkyk4v</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kadakannil-kopathal-hkbimi</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sree-mahakaaliye-ssuvlp</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/devi-sngs-uagwo1</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-behoct</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-y7ehrd</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-xj0qwa</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2958,7 +2942,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/sree-chakkula-vasini-zekx2x</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/shiva-song-po9xh7</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/neeruttupurathezhum-8mki3x</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/devi-sngs-lw5gxh</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-dtyytn</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-zvmvch</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/devi-song-o7key5</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -3057,13 +3040,10 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/chandra-chooda-keerthanam-9uwjut</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/shivashtakam-tmjexo</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/aravindante-athidhikal-0bspxy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/ravi-teja-5bk2gn</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/ravi-teja-vaduoy</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/saranam-solliye-vo88xb</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/poothangadi-l-thiruvonappulari-l-onam-songs-l-k--ee3n5y</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/naadu-r8nwg3</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/olathil-thalathil-vallam-kali-song-rijwvd</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/chowalloor-krishnankutty-9rqpgk</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sree-rama-hei-rama-8u5eta</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sundarimar-qvxiut</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/cheekithirukiya-2pp7ca</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -3252,7 +3232,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/arvind-venugopal-xelglm</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/pazhanimalayil-muruka-8mfyhm</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/pazhanimala-kovilile-palkavadi-oewny6</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/skanda-sashti-2026-i88apg</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-hare-ayyappa-pahimam-udwh4g</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/ayyappa-song-3jzy2t</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/pamba-ganapathi-xargh2</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -3393,7 +3372,6 @@
   <url><loc>https://bhaktiswaram.netlify.app/song/sivayanamah-x2qnf2</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sivayanamah-ibvpa1</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/sivayanamah-8xdcrw</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bhaktiswaram.netlify.app/song/mangalarchana-rb8lob</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/mangalarchana-lswpzf</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/mangalarchana-z8faq7</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bhaktiswaram.netlify.app/song/kallum-mullum-ipyx7g</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
