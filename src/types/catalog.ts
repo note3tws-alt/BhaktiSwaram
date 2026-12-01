@@ -66,7 +66,10 @@ export interface Deity {
   intro: string;
   seoTitle: string;
   seoDescription: string;
+  /** Symbolic artwork (original). */
   image: string;
+  /** Traditional devotional painting (public domain), shown on cards, banners and covers. */
+  photo?: { src: string; thumb: string; credit: string; license: string; sourceUrl: string };
   accent: string;
   order: number;
   collections: DeityCollection[];

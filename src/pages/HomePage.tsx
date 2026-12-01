@@ -2,9 +2,8 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Flame, Play, Sparkles } from 'lucide-react';
 import {
-  artistNames, coverFor, dailySong, deities, getDeity, getLanguage, getPlaylist, getSong, languages, playlists,
-  popularSongs, recentlyAdded, songs, songsByLanguage,
-} from '../services/catalog';
+  artistNames, coverFor, dailySong, deities, deityPhoto, getDeity, getLanguage, getPlaylist, getSong, languages, playlists,
+  popularSongs, recentlyAdded, songs, songsByLanguage, deityThumb } from '../services/catalog';
 import { currentSeason } from '../services/seasonal';
 import { usePlayer, usePlayerTime } from '../context/PlayerContext';
 import { useLibrary } from '../context/LibraryContext';
@@ -64,7 +63,7 @@ function DailyDevotion({ song }: { song: Song }) {
     <section aria-labelledby="daily-title" className="relative -mt-20 md:-mt-24">
       <div className="relative overflow-hidden rounded-3xl bg-ivory p-4 shadow-lift ring-1 ring-gold/25 md:flex md:items-center md:gap-8 md:p-6">
         <div className="bg-kolam pointer-events-none absolute inset-0 opacity-60" />
-        <Artwork src={coverFor(song)} alt={`${song.title} artwork`} fallback={deity?.image} eager className="relative float-left mr-4 aspect-square w-24 rounded-2xl shadow-card sm:w-32 md:float-none md:mr-0 md:w-56" size={448} />
+        <Artwork src={coverFor(song)} alt={`${song.title} artwork`} fallback={deityThumb(deity)} eager className="relative float-left mr-4 aspect-square w-24 rounded-2xl shadow-card sm:w-32 md:float-none md:mr-0 md:w-56" size={448} />
         <div className="relative md:flex-1">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold"><Flame size={14} /> Today’s devotion · {today}</p>
           <h2 id="daily-title" className="mt-1 font-display text-[1.7rem] font-bold leading-tight text-maroon-deep md:text-5xl">{song.title}</h2>
@@ -98,7 +97,7 @@ function ContinueListening() {
     <Section title="Continue listening" eyebrow="Welcome back" to="/library?tab=recent" linkLabel="History" id="continue">
       {resumable && (
         <button onClick={player.play} className="mb-5 flex w-full items-center gap-4 rounded-2xl bg-gradient-to-r from-maroon-deep to-maroon p-3 text-left text-white shadow-lift transition hover:brightness-110 md:max-w-xl">
-          <Artwork src={coverFor(resumable)} alt="" fallback={getDeity(resumable.deity)?.image} className="size-16 rounded-xl" size={128} />
+          <Artwork src={coverFor(resumable)} alt="" fallback={deityThumb(getDeity(resumable.deity))} className="size-16 rounded-xl" size={128} />
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-semibold uppercase tracking-wider text-gold-light">Resume</span>
             <span className="block truncate font-semibold">{resumable.title}</span>
@@ -124,7 +123,7 @@ function SeasonalBanner() {
   return (
     <section className="mt-12">
       <Link to={`/playlists/${pl.slug}`} className="group relative block overflow-hidden rounded-3xl bg-maroon-night p-6 text-white shadow-lift md:p-10">
-        <img src={deity?.image} alt="" width={600} height={600} loading="lazy" className="absolute -right-16 top-1/2 size-80 -translate-y-1/2 opacity-70 transition duration-700 [mask-image:radial-gradient(circle,black_38%,transparent_70%)] group-hover:scale-105 md:right-6 md:size-[26rem] md:opacity-90" />
+        <img src={deityPhoto(deity)} alt="" width={600} height={800} loading="lazy" className="absolute inset-y-0 right-0 h-full w-full object-cover object-top opacity-40 transition duration-700 [mask-image:linear-gradient(to_left,black_40%,transparent_95%)] group-hover:scale-105 md:w-1/2 md:opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-r from-maroon-night via-maroon-night/90 to-transparent" />
         <div className="relative max-w-lg">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Seasonal collection</p>

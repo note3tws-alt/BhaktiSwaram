@@ -2,8 +2,7 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ListPlus, Pause, Play, Share2, TvMinimalPlay } from 'lucide-react';
 import {
-  artistNames, categoryLabel, coverFor, getAlbum, getDeity, getLanguage, getSong, relatedSongs,
-} from '../services/catalog';
+  artistNames, categoryLabel, coverFor, getAlbum, getDeity, getLanguage, getSong, relatedSongs, deityThumb } from '../services/catalog';
 import { usePlayer } from '../context/PlayerContext';
 import { useUI } from '../context/UIContext';
 import { useToast } from '../context/ToastContext';
@@ -50,7 +49,7 @@ function SongView({ id }: { id: string }) {
     <>
       <section className="relative overflow-hidden text-white" style={{ background: `linear-gradient(160deg, ${deity?.accent ?? '#4A0D18'}, #2A070E 70%)` }}>
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 pb-10 pt-8 md:flex-row md:items-end md:gap-10 md:px-6 md:pb-14">
-          <Artwork src={coverFor(song)} alt={`${song.title} – ${deity?.name} devotional song artwork`} fallback={deity?.image} eager
+          <Artwork src={coverFor(song)} alt={`${song.title} – ${deity?.name} devotional song artwork`} fallback={deityThumb(deity)} eager
             className="size-56 rounded-3xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-gold/30 md:size-72" size={576} />
           <div className="min-w-0">
             <Breadcrumbs tone="dark" items={[{ to: '/', label: 'Home' }, { to: `/deities/${song.deity}`, label: deity?.name ?? '' }, { label: song.title }]} />

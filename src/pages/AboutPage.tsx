@@ -4,6 +4,7 @@ import { useSeo } from '../hooks/useSeo';
 import { aboutMeta } from '../seo/meta';
 import { PageHeader } from '../components/ui/PageHeader';
 import { buttonClass } from '../components/ui/Button';
+import { deities } from '../services/catalog';
 
 const meta = aboutMeta();
 
@@ -45,7 +46,20 @@ export default function AboutPage() {
           <li>We prefer official uploads from music labels, artists and temple devasvoms. If you own a video and want it removed or credited differently, contact us and we will act promptly.</li>
           <li>Some songs may be self-hosted audio that is original, public-domain or licensed to BhaktiSwaram.</li>
           <li>Tracks marked <strong className="text-gold-light">Demo</strong> are original placeholder audio synthesised for this website. They are not actual devotional recordings and will be replaced by licensed music.</li>
-          <li>Deity artwork on BhaktiSwaram is original, symbolic artwork created for the platform.</li>
+          <li>Deity paintings are public-domain works (mostly Raja Ravi Varma and Ravi Varma Press prints) from Wikimedia Commons. Credits are listed below.</li>
+        </ul>
+      </section>
+
+      <section className="mt-12" aria-labelledby="credits">
+        <h2 id="credits" className="font-display text-2xl font-bold text-maroon-deep">Deity painting credits</h2>
+        <ul className="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
+          {deities.filter((d) => d.photo).map((d) => (
+            <li key={d.slug}>
+              <strong className="text-maroon-deep">{d.name}:</strong>{' '}
+              <a href={d.photo!.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-gold/50 hover:text-maroon">{d.photo!.credit}</a>{' '}
+              ({d.photo!.license})
+            </li>
+          ))}
         </ul>
       </section>
 

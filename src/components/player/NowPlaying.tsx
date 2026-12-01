@@ -4,7 +4,7 @@ import { ChevronDown, ListMusic, ListPlus, RotateCcw, Share2, TvMinimalPlay } fr
 import { usePlayer } from '../../context/PlayerContext';
 import { useUI } from '../../context/UIContext';
 import { useToast } from '../../context/ToastContext';
-import { artistNames, coverFor, getDeity, getLanguage } from '../../services/catalog';
+import { artistNames, coverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
 import { Artwork } from '../ui/Artwork';
 import { DemoBadge } from '../ui/DemoBadge';
 import { FavouriteButton } from '../music/FavouriteButton';
@@ -66,7 +66,7 @@ export function NowPlaying() {
             <div className="w-[min(94vw,760px)] max-w-none" style={{ height: 'max(200px, calc(min(94vw, 760px) * 0.5625))' }} aria-hidden />
           ) : (
             <div className="relative w-full max-w-sm">
-              <Artwork src={coverFor(song)} alt={`${song.title} artwork`} fallback={deity?.image} eager className="aspect-square w-full rounded-3xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-gold/30" size={600} />
+              <Artwork src={coverFor(song)} alt={`${song.title} artwork`} fallback={deityThumb(deity)} eager className="aspect-square w-full rounded-3xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-gold/30" size={600} />
               {isYT && (
                 <button onClick={() => p.setVideoHidden(false)} className="absolute inset-x-0 bottom-4 mx-auto flex w-max items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm backdrop-blur">
                   <TvMinimalPlay size={16} /> Show video

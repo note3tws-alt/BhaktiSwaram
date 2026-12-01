@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronUp, ListMusic, RotateCcw, SkipForward, TvMinimalPlay, Maximize2 } from 'lucide-react';
 import { usePlayer, usePlayerTime } from '../../context/PlayerContext';
-import { artistNames, coverFor, getDeity } from '../../services/catalog';
+import { artistNames, coverFor, getDeity, deityThumb } from '../../services/catalog';
 import { Artwork } from '../ui/Artwork';
 import { DemoBadge } from '../ui/DemoBadge';
 import { FavouriteButton } from '../music/FavouriteButton';
@@ -44,7 +44,7 @@ export function PlayerBar() {
       <div className="relative flex h-16 items-center gap-3 px-3 md:hidden">
         <MobileProgress />
         <button onClick={() => p.setNowPlayingOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label="Open now playing">
-          <Artwork src={coverFor(song)} alt="" fallback={deity?.image} className="size-11 rounded-lg" size={88} />
+          <Artwork src={coverFor(song)} alt="" fallback={deityThumb(deity)} className="size-11 rounded-lg" size={88} />
           <span className="min-w-0">
             <span className="flex items-center gap-1.5">
               <span className="truncate text-sm font-semibold">{song.title}</span>
@@ -67,7 +67,7 @@ export function PlayerBar() {
       <div className="mx-auto hidden h-[88px] max-w-[1600px] grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-6 px-5 md:grid">
         <div className="flex min-w-0 items-center gap-3.5">
           <button onClick={() => p.setNowPlayingOpen(true)} className="group relative shrink-0" aria-label="Open now playing">
-            <Artwork src={coverFor(song)} alt="" fallback={deity?.image} className="size-14 rounded-lg shadow-lift" size={112} />
+            <Artwork src={coverFor(song)} alt="" fallback={deityThumb(deity)} className="size-14 rounded-lg shadow-lift" size={112} />
             <span className="absolute inset-0 grid place-items-center rounded-lg bg-black/50 opacity-0 transition group-hover:opacity-100"><ChevronUp size={20} /></span>
           </button>
           <div className="min-w-0">

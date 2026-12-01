@@ -108,10 +108,15 @@ export function artistsForDeity(slug: string): Artist[] {
 export const playlistsForDeity = (slug: string) =>
   playlists.filter((p) => p.theme === slug || p.rule?.deities?.includes(slug as DeitySlug));
 
+/** Small deity picture for cards and covers (traditional painting, falling back to symbolic art). */
+export const deityThumb = (d?: Deity | null) => d?.photo?.thumb ?? d?.image ?? '/images/deities/others.svg';
+/** Large deity picture for banners. */
+export const deityPhoto = (d?: Deity | null) => d?.photo?.src ?? d?.image ?? '/images/deities/others.svg';
+
 export function coverFor(song: Song): string {
   if (song.coverImage) return song.coverImage;
   if (song.youtubeId) return `https://i.ytimg.com/vi/${song.youtubeId}/hqdefault.jpg`;
-  return getDeity(song.deity)?.image ?? '/images/deities/others.svg';
+  return deityThumb(getDeity(song.deity));
 }
 
 export const categoryLabel: Record<string, string> = {

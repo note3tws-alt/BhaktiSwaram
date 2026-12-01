@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
-import { getDeity, getPlaylist, playlistSongs } from '../services/catalog';
+import { deityPhoto, getDeity, getPlaylist, playlistSongs } from '../services/catalog';
 import { useSeo } from '../hooks/useSeo';
 import { playlistMeta } from '../seo/meta';
 import { totalDuration } from '../lib/format';
@@ -27,7 +27,7 @@ function PlaylistView({ slug }: { slug: string }) {
       <section className="relative overflow-hidden text-white" style={{ background: `linear-gradient(160deg, ${deity?.accent ?? '#4A0D18'}, #2A070E 70%)` }}>
         <div className="relative mx-auto flex max-w-7xl flex-col gap-6 px-4 pb-10 pt-8 md:flex-row md:items-end md:px-6 md:pb-12">
           <div className="md:hidden"><Breadcrumbs tone="dark" items={[{ to: '/', label: 'Home' }, { to: '/playlists', label: 'Playlists' }, { label: pl.title }]} /></div>
-          <img src={deity?.image} alt="" width={260} height={260} className="size-48 rounded-3xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-gold/30 md:size-60" />
+          <img src={deityPhoto(deity)} alt={`${deity?.name ?? ''} – traditional devotional painting`} width={240} height={320} className="aspect-[3/4] w-44 rounded-3xl object-cover object-top shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-gold/30 md:w-56" />
           <div>
             <div className="hidden md:block"><Breadcrumbs tone="dark" items={[{ to: '/', label: 'Home' }, { to: '/playlists', label: 'Playlists' }, { label: pl.title }]} /></div>
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Curated playlist</p>

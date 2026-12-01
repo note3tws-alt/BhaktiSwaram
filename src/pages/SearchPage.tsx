@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Disc3, Mic, Search as SearchIcon, SearchX } from 'lucide-react';
 import { search, trendingSearches } from '../services/search';
-import { getDeity, songsByAlbum, songsByArtist } from '../services/catalog';
+import { getDeity, songsByAlbum, songsByArtist, deityThumb } from '../services/catalog';
 import { useLibrary } from '../context/LibraryContext';
 import { usePlayer } from '../context/PlayerContext';
 import { useSeo } from '../hooks/useSeo';
@@ -87,7 +87,7 @@ export default function SearchPage() {
                 {r.albums.map((a) => (
                   <li key={a.id}>
                     <button onClick={() => player.playQueue(songsByAlbum(a.id))} className="flex items-center gap-3 rounded-full bg-ivory py-2 pl-2 pr-5 text-left shadow-card ring-1 ring-sand-dark/60 hover:ring-gold">
-                      <img src={getDeity(a.deity)?.image} alt="" className="size-10 rounded-full" />
+                      <img src={deityThumb(getDeity(a.deity))} alt="" className="size-10 rounded-full" />
                       <span><span className="block text-sm font-semibold">{a.title}</span><span className="flex items-center gap-1 text-xs text-muted"><Disc3 size={12} /> Album · play {songsByAlbum(a.id).length} songs</span></span>
                     </button>
                   </li>

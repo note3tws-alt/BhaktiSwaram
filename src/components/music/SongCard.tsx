@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { LoaderCircle, Pause, Play } from 'lucide-react';
 import type { Song } from '../../types/catalog';
-import { artistNames, coverFor, getDeity, getLanguage } from '../../services/catalog';
+import { artistNames, coverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
 import { formatTime } from '../../lib/format';
 import { Artwork } from '../ui/Artwork';
@@ -16,7 +16,7 @@ export function SongCard({ song, context, size = 'md' }: { song: Song; context?:
   return (
     <article className={`group relative ${size === 'lg' ? 'w-48 md:w-56' : 'w-40 md:w-48'}`}>
       <div className="relative aspect-square overflow-hidden rounded-2xl shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
-        <Artwork src={coverFor(song)} alt={`${song.title} – ${deity?.name ?? ''} devotional song artwork`} fallback={deity?.image} className="size-full transition duration-500 group-hover:scale-105" />
+        <Artwork src={coverFor(song)} alt={`${song.title} – ${deity?.name ?? ''} devotional song artwork`} fallback={deityThumb(deity)} className="size-full transition duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-maroon-night/70 via-transparent to-transparent" />
         <span className="absolute left-2.5 top-2.5 flex gap-1">
           {song.isDemo && <DemoBadge className="bg-ivory/90" />}

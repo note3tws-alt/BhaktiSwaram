@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Mic, Sparkles } from 'lucide-react';
 import {
-  artistsForDeity, deities, getDeity, playlistsForDeity, songsByArtist, songsByDeity, songsForRule,
+  artistsForDeity, deities, deityPhoto, getDeity, playlistsForDeity, songsByArtist, songsByDeity, songsForRule,
 } from '../services/catalog';
 import { useSeo } from '../hooks/useSeo';
 import { deityMeta } from '../seo/meta';
@@ -34,8 +34,8 @@ function DeityView({ slug }: { slug: string }) {
   return (
     <>
       <section className="relative overflow-hidden text-white" style={{ background: `linear-gradient(135deg, ${deity.accent}, #2A070E)` }}>
-        <img src={deity.image} alt={`Symbolic artwork for ${deity.name}`} width={600} height={600} fetchPriority="high"
-          className="absolute -right-24 top-1/2 size-[26rem] -translate-y-1/2 opacity-70 [mask-image:radial-gradient(circle,black_38%,transparent_70%)] md:right-6 md:size-[34rem] md:opacity-90" />
+        <img src={deityPhoto(deity)} alt={`${deity.name} – traditional devotional painting`} width={600} height={800} fetchPriority="high"
+          className="absolute inset-y-0 right-0 h-full w-full object-cover object-top opacity-45 [mask-image:linear-gradient(to_left,black_35%,transparent_95%)] md:w-[55%] md:opacity-95" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#2A070E] via-[#2A070E]/80 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 md:px-6 md:pb-16 md:pt-12">
           <Breadcrumbs tone="dark" items={[{ to: '/', label: 'Home' }, { to: '/deities', label: 'Gods & Deities' }, { label: deity.name }]} />

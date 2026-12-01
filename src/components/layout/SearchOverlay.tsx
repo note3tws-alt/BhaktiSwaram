@@ -5,7 +5,7 @@ import { useUI } from '../../context/UIContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { usePlayer } from '../../context/PlayerContext';
 import { search, trendingSearches } from '../../services/search';
-import { artistNames, coverFor, getDeity } from '../../services/catalog';
+import { artistNames, coverFor, getDeity, deityThumb } from '../../services/catalog';
 import { Artwork } from '../ui/Artwork';
 
 type Item = { key: string; label: string; sub: string; img?: string; icon?: typeof ListMusic; action: () => void };
@@ -40,12 +40,12 @@ export function SearchOverlay() {
     if (!dq.trim()) return [];
     const r = search(dq, 6);
     return [
-      ...r.deities.slice(0, 2).map((d) => ({ key: `d-${d.slug}`, label: d.name, sub: 'Deity', img: d.image, action: () => go(`/deities/${d.slug}`) })),
+      ...r.deities.slice(0, 2).map((d) => ({ key: `d-${d.slug}`, label: d.name, sub: 'Deity', img: deityThumb(d), action: () => go(`/deities/${d.slug}`) })),
       ...r.songs.slice(0, 6).map((s) => ({
         key: `s-${s.id}`, label: s.title, sub: `Song · ${artistNames(s)} · ${getDeity(s.deity)?.shortName}`, img: coverFor(s),
         action: () => { lib.addRecentSearch(dq); player.playSong(s, r.songs); closeSearch(); },
       })),
-      ...r.playlists.slice(0, 2).map((p) => ({ key: `p-${p.slug}`, label: p.title, sub: 'Playlist', icon: ListMusic, img: getDeity(p.theme)?.image, action: () => go(`/playlists/${p.slug}`) })),
+      ...r.playlists.slice(0, 2).map((p) => ({ key: `p-${p.slug}`, label: p.title, sub: 'Playlist', icon: ListMusic, img: deityThumb(getDeity(p.theme)), action: () => go(`/playlists/${p.slug}`) })),
       ...r.artists.slice(0, 2).map((a) => ({ key: `a-${a.id}`, label: a.name, sub: 'Singer', icon: ListMusic, action: () => submit(a.name) })),
       ...r.albums.slice(0, 2).map((a) => ({ key: `al-${a.id}`, label: a.title, sub: 'Album', icon: ListMusic, action: () => submit(a.title) })),
       ...r.languages.slice(0, 1).map((l) => ({ key: `l-${l.code}`, label: `${l.name} devotional songs`, sub: 'Language', icon: ListMusic, action: () => go(`/language/${l.code}`) })),
