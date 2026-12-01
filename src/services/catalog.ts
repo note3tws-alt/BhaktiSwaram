@@ -38,6 +38,17 @@ export const getArtist = (id: string) => artistMap.get(id);
 export const getAlbum = (id: string) => albumMap.get(id);
 export const getLanguage = (code: string) => languages.find((l) => l.code === code);
 export const getPlaylist = (slug: string) => playlists.find((p) => p.slug === slug);
+/** The devotional collections (Morning Devotion, Vishu Special …) shown on the home page. */
+export const collections = playlists.filter((p) => p.kind === 'collection');
+/** Collections whose songs include this deity, most relevant first. */
+export function collectionsForDeity(slug: string, limit = 6) {
+  return collections
+    .map((p) => ({ p, n: p.rule ? songsForRule(p.rule).filter((s) => s.deity === slug).length : 0 }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n || (a.p.theme === slug ? -1 : 0))
+    .slice(0, limit)
+    .map((x) => x.p);
+}
 
 export const artistNames = (song: Song) =>
   song.artistIds.map((id) => getArtist(id)?.name ?? id).join(', ');
@@ -61,8 +72,12 @@ export function songsForRule(rule: CollectionRule, pool: Song[] = allSongs) {
   return pool.filter((s) => matchRule(s, rule)).sort(byPopularity);
 }
 
-export const songsByDeity = (slug: string) =>
-  allSongs.filter((s) => s.deity === slug).sort(byPopularity);
+const deityCache = new Map<string, Song[]>();
+export const songsByDeity = (slug: string) => {
+  let list = deityCache.get(slug);
+  if (!list) { list = allSongs.filter((s) => s.deity === slug).sort(byPopularity); deityCache.set(slug, list); }
+  return list;
+};
 
 export const songsByLanguage = (code: LanguageCode | string) =>
   allSongs.filter((s) => s.language === code).sort(byPopularity);
@@ -72,7 +87,15 @@ export const songsByArtist = (id: string) =>
 
 export const songsByAlbum = (id: string) => allSongs.filter((s) => s.albumId === id);
 
+const playlistCache = new Map<string, Song[]>();
 export function playlistSongs(p: Playlist): Song[] {
+  const hit = playlistCache.get(p.slug);
+  if (hit) return hit;
+  const list = computePlaylistSongs(p);
+  playlistCache.set(p.slug, list);
+  return list;
+}
+function computePlaylistSongs(p: Playlist): Song[] {
   const fixed = (p.songIds ?? []).map(getSong).filter(Boolean) as Song[];
   const ruled = p.rule ? songsForRule(p.rule).filter((s) => !fixed.includes(s)) : [];
   return [...fixed, ...ruled];
@@ -106,10 +129,13 @@ export function relatedSongs(song: Song, n = 8): Song[] {
 }
 
 /** Artists that appear on a deity's songs, most frequent first. */
+/** True when the song credits a named singer rather than only the uploading label. */
+export const hasSinger = (song: Song) => song.artistIds.some((id) => !getArtist(id)?.label);
+
 export function artistsForDeity(slug: string): Artist[] {
   const count = new Map<string, number>();
   for (const s of songsByDeity(slug)) for (const a of s.artistIds) count.set(a, (count.get(a) ?? 0) + 1);
-  return [...count.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => getArtist(id)).filter(Boolean) as Artist[];
+  return [...count.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => getArtist(id)).filter((a) => a && !a.label) as Artist[];
 }
 
 export const playlistsForDeity = (slug: string) =>

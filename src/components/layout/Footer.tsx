@@ -1,44 +1,55 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
-import { deities, languages } from '../../services/catalog';
+import { LanguageToggle } from './Header';
+import { collections, deities, languages } from '../../services/catalog';
+import { useLocale } from '../../context/LocaleContext';
 
 export function Footer() {
+  const L = useLocale();
+  const { t } = L;
+  const ml = L.locale === 'ml';
+  const link = 'transition hover:text-gold-light';
   return (
-    <footer className="mt-20 border-t border-gold/20 bg-maroon-night text-white/75">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-6">
+    <footer className="relative mt-24 overflow-hidden bg-maroon-night text-white/75">
+      <div aria-hidden className="h-1 bg-gradient-to-r from-saffron via-gold-light to-saffron" />
+      <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-saffron/10 blur-3xl" />
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo tone="dark" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Your daily dose of devotion – Malayalam devotional songs, bhajans and mantras from across Kerala and India, in one peaceful place.
-          </p>
+          <p className={`mt-4 max-w-xs text-sm leading-relaxed ${ml ? 'ml' : ''}`}>{t('footer.tagline')}</p>
+          <div className="mt-5 flex items-center gap-3">
+            <span className="text-xs uppercase tracking-[0.18em] text-white/45">{t('footer.languageLabel')}</span>
+            <LanguageToggle tone="dark" />
+          </div>
         </div>
         <div>
-          <h2 className="mb-3 font-display text-lg font-bold text-gold-light">Deities</h2>
-          <ul className="space-y-1.5 text-sm">
-            {deities.slice(0, 6).map((d) => <li key={d.slug}><Link to={`/deities/${d.slug}`} className="hover:text-white">{d.shortName} songs</Link></li>)}
-            <li><Link to="/deities" className="hover:text-white">All deities</Link></li>
+          <h2 className="mb-3 font-display text-lg font-bold text-gold-light">{t('footer.deities')}</h2>
+          <ul className={`space-y-1.5 text-sm ${ml ? 'ml' : ''}`}>
+            {deities.filter((d) => d.slug !== 'others').map((d) => <li key={d.slug}><Link to={`/deities/${d.slug}`} className={link}>{t('footer.songsOf', { deity: L.deityShort(d) })}</Link></li>)}
+            <li><Link to="/deities" className={link}>{t('footer.allDeities')}</Link></li>
           </ul>
         </div>
         <div>
-          <h2 className="mb-3 font-display text-lg font-bold text-gold-light">Languages</h2>
-          <ul className="space-y-1.5 text-sm">
-            {languages.map((l) => <li key={l.code}><Link to={`/language/${l.code}`} className="hover:text-white">{l.name} devotional songs</Link></li>)}
+          <h2 className="mb-3 font-display text-lg font-bold text-gold-light">{t('footer.collections')}</h2>
+          <ul className={`space-y-1.5 text-sm ${ml ? 'ml' : ''}`}>
+            {collections.map((p) => <li key={p.slug}><Link to={`/playlists/${p.slug}`} className={link}>{L.playlistTitle(p)}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h2 className="mb-3 font-display text-lg font-bold text-gold-light">BhaktiSwaram</h2>
-          <ul className="space-y-1.5 text-sm">
-            <li><Link to="/explore" className="hover:text-white">Explore music</Link></li>
-            <li><Link to="/playlists" className="hover:text-white">Playlists</Link></li>
-            <li><Link to="/library" className="hover:text-white">Your library</Link></li>
-            <li><Link to="/about" className="hover:text-white">About & content policy</Link></li>
+          <h2 className="mb-3 font-display text-lg font-bold text-gold-light">{t('footer.site')}</h2>
+          <ul className={`space-y-1.5 text-sm ${ml ? 'ml' : ''}`}>
+            <li><Link to="/explore" className={link}>{t('nav.explore')}</Link></li>
+            <li><Link to="/library" className={link}>{t('nav.library')}</Link></li>
+            <li><Link to="/search" className={link}>{t('search.title')}</Link></li>
+            <li><Link to="/about" className={link}>{t('footer.policy')}</Link></li>
+            {languages.slice(0, 3).map((l) => <li key={l.code}><Link to={`/language/${l.code}`} className={link}>{ml ? l.nativeName : `${l.name} devotional songs`}</Link></li>)}
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/50 md:flex-row md:justify-between md:px-6">
-          <p>© {new Date().getFullYear()} BhaktiSwaram. Videos are streamed from YouTube via its official embedded player; rights belong to their owners.</p>
-          <p>Tracks marked “Demo” are original placeholder audio, not actual devotional recordings.</p>
+          <p>© {new Date().getFullYear()} BhaktiSwaram · ഭക്തിസ്വരം</p>
+          <p className={ml ? 'ml' : ''}>{t('footer.rights')}</p>
         </div>
       </div>
     </footer>

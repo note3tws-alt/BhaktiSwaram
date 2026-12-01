@@ -4,9 +4,9 @@ import { LoaderCircle, Pause, Play, TvMinimalPlay } from 'lucide-react';
 import type { Song } from '../../types/catalog';
 import { artistNames, coverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
+import { useLocale } from '../../context/LocaleContext';
 import { formatTime } from '../../lib/format';
 import { Artwork } from '../ui/Artwork';
-import { DemoBadge } from '../ui/DemoBadge';
 import { Equalizer } from '../ui/Equalizer';
 import { FavouriteButton } from './FavouriteButton';
 import { SongMenu } from './SongMenu';
@@ -27,6 +27,9 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
   const isLoading = isCurrent && player.status === 'loading';
   const deity = getDeity(song.deity);
   const lang = getLanguage(song.language);
+  const L = useLocale();
+  const title = L.songTitle(song);
+  const langName = L.locale === 'ml' ? lang?.nativeName : lang?.name;
 
   return (
     <li
@@ -48,21 +51,20 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <Link to={`/song/${song.id}`} className={`truncate font-semibold hover:underline ${isCurrent ? 'text-maroon' : 'text-ink'}`}>
-            {song.title}
+            {title}
           </Link>
-          {song.isDemo && <DemoBadge />}
           {song.youtubeId && <TvMinimalPlay size={14} className="shrink-0 text-muted" aria-label="Plays from YouTube" />}
         </div>
         <p className="truncate text-sm text-muted">
           {artistNames(song)}
-          {showDeity && deity && <> · <Link to={`/deities/${deity.slug}`} className="hover:text-maroon hover:underline">{deity.shortName}</Link></>}
-          <span className="md:hidden"> · {lang?.name}</span>
+          {showDeity && deity && <> · <Link to={`/deities/${deity.slug}`} className="hover:text-maroon hover:underline">{L.deityShort(deity)}</Link></>}
+          <span className="tabular-nums md:hidden"> · {formatTime(song.durationSec)}</span>
         </p>
       </div>
-      <Link to={`/language/${song.language}`} className="hidden truncate text-sm text-muted hover:text-maroon md:block">{lang?.name}</Link>
+      <Link to={`/language/${song.language}`} className="hidden truncate text-sm text-muted hover:text-maroon md:block">{langName}</Link>
       <span className="hidden text-right text-sm tabular-nums text-muted md:block">{formatTime(song.durationSec)}</span>
       <div className="flex items-center">
-        <FavouriteButton songId={song.id} title={song.title} className="hidden sm:grid" />
+        <FavouriteButton songId={song.id} title={title} className="hidden sm:grid" />
         <SongMenu song={song} onRemove={onRemove} removeLabel={removeLabel} />
       </div>
     </li>
@@ -75,6 +77,7 @@ export function SongList({ songs, context, showDeity, numbered = true, onRemove,
   /** Rows shown before "Show more"; long catalogues render in pages to stay fast on phones. */
   pageSize?: number;
 }) {
+  const { t } = useLocale();
   const [shown, setShown] = useState(pageSize);
   useEffect(() => setShown(pageSize), [songs, pageSize]);
   const visible = songs.length > shown ? songs.slice(0, shown) : songs;
@@ -97,7 +100,7 @@ export function SongList({ songs, context, showDeity, numbered = true, onRemove,
         <div className="flex justify-center p-3">
           <button type="button" onClick={() => setShown((n) => n + pageSize)}
             className="rounded-full border border-sand-dark bg-ivory px-5 py-2 text-sm font-semibold text-maroon hover:bg-sand">
-            Show more ({songs.length - shown} more)
+            {t('action.showMore', { n: songs.length - shown })}
           </button>
         </div>
       )}

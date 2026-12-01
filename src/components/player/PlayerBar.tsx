@@ -4,11 +4,12 @@ import { ChevronUp, ListMusic, RotateCcw, SkipForward, TvMinimalPlay, Maximize2 
 import { usePlayer, usePlayerTime } from '../../context/PlayerContext';
 import { artistNames, coverFor, getDeity, deityThumb } from '../../services/catalog';
 import { Artwork } from '../ui/Artwork';
-import { DemoBadge } from '../ui/DemoBadge';
 import { FavouriteButton } from '../music/FavouriteButton';
 import { PlayPauseButton, TransportControls } from './Controls';
 import { SeekBar } from './SeekBar';
 import { VolumeControl } from './VolumeControl';
+import { SleepTimer } from './SleepTimer';
+import { useLocale } from '../../context/LocaleContext';
 
 function MobileProgress() {
   const { currentTime, duration } = usePlayerTime();
@@ -24,6 +25,7 @@ function MobileProgress() {
 export function PlayerBar() {
   const p = usePlayer();
   const song = p.current;
+  const L = useLocale();
 
   useEffect(() => {
     document.documentElement.classList.toggle('has-player', !!song);
@@ -32,6 +34,7 @@ export function PlayerBar() {
   if (!song) return null;
   const deity = getDeity(song.deity);
   const isYT = p.source === 'youtube';
+  const title = L.songTitle(song);
 
   return (
     <div
@@ -47,8 +50,7 @@ export function PlayerBar() {
           <Artwork src={coverFor(song)} alt="" fallback={deityThumb(deity)} className="size-11 rounded-lg" size={88} />
           <span className="min-w-0">
             <span className="flex items-center gap-1.5">
-              <span className="truncate text-sm font-semibold">{song.title}</span>
-              {song.isDemo && <DemoBadge className="bg-gold-pale/90" />}
+              <span className="truncate text-sm font-semibold">{title}</span>
             </span>
             <span className="block truncate text-xs text-white/60">
               {p.status === 'error' ? <span className="text-[#ffb4a8]">Couldn’t play – tap retry</span> : artistNames(song)}
@@ -72,12 +74,11 @@ export function PlayerBar() {
           </button>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Link to={`/song/${song.id}`} className="truncate font-semibold hover:underline">{song.title}</Link>
-              {song.isDemo && <DemoBadge className="bg-gold-pale/90" />}
+              <Link to={`/song/${song.id}`} className="truncate font-semibold hover:underline">{title}</Link>
             </div>
             <p className="truncate text-sm text-white/60">
               {artistNames(song)}
-              {deity && <> · <Link to={`/deities/${deity.slug}`} className="hover:text-white hover:underline">{deity.shortName}</Link></>}
+              {deity && <> · <Link to={`/deities/${deity.slug}`} className="hover:text-white hover:underline">{L.deityShort(deity)}</Link></>}
             </p>
             {p.status === 'error' && (
               <p className="flex items-center gap-2 truncate text-xs text-[#ffb4a8]" role="alert">
@@ -114,6 +115,7 @@ export function PlayerBar() {
           >
             <ListMusic size={18} />
           </button>
+          <SleepTimer />
           <VolumeControl />
           <button onClick={() => p.setNowPlayingOpen(true)} aria-label="Open full-screen player" className="grid size-9 place-items-center rounded-full text-white/75 hover:text-white">
             <Maximize2 size={17} />

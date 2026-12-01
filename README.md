@@ -8,24 +8,25 @@ Built with **React 19 + Vite + TypeScript + Tailwind CSS 4 + React Router + Luci
 
 ## Features
 
-- **Persistent music player** – play/pause, previous/next, seek, volume/mute, repeat (off/all/one), shuffle, queue (reorder, remove, clear), continuous playback, keyboard shortcuts (Space, Shift+←/→), lock-screen/headset controls (Media Session), loading and error states with retry/auto-skip. Playback never restarts when you change pages.
-- **YouTube playback inside the site** – songs stream through YouTube’s official IFrame Player API. The video stays visible in a docked mini player (≥ 356×200, as YouTube’s terms require) and expands in the full-screen “Now playing” view. Hiding the video pauses playback.
-- **Self-hosted audio fallback** – any song can use a licensed audio file (`audioUrl`) instead of YouTube.
-- **Remembers you** – last song, queue, position, volume and repeat mode survive reloads; “Continue listening” on the home page.
-- **Library without sign-up** – favourites, recently played, custom playlists (create, rename, delete, add/remove songs), recent searches. Stored in `localStorage` behind a `LibraryRepository` interface so cloud accounts can be added later.
-- **Real search** – songs, deities (with aliases like *Ganesha → Ganapathi*, *Sastha → Ayyappa*), singers, albums, languages and playlists; typo-tolerant, Malayalam titles, live suggestions, recent & popular searches, helpful empty states. Press `/` or `Ctrl/⌘+K` anywhere.
-- **Pages** – Home (hero, today’s devotion, continue listening, browse by deity, popular, playlists, seasonal spotlight, recently added, languages), Gods & Deities, a dedicated page per deity (banner, intro, popular songs, collections such as Harivarasanam / Sabarimala / bhajans / mantras, playlists, singers, related deities), Explore with filters & sorting, Language pages, Playlists, Song pages, Search, Your Library, About.
-- **Daily engagement** – deterministic “song of the day”, time-of-day greeting in Malayalam, automatic festival spotlight (Mandala season, Shivaratri, Vishu, Ramayana month, Onam, Navaratri).
-- **SEO** – every route is prerendered at build time with a unique title, description, canonical URL, Open Graph/Twitter tags, JSON-LD (WebSite + SearchAction, CollectionPage, MusicPlaylist, MusicRecording, BreadcrumbList) and crawlable fallback content; `sitemap.xml` and `robots.txt` are generated. Demo tracks are `noindex`.
-- **Performance & accessibility** – route-level code splitting, lazy images, self-hosted fonts, small SVG artwork, skip link, landmarks, ARIA labels, focus styles, reduced-motion support.
+- **Premium home page** – “Let Devotion Fill Your Day.” hero with a **Listen Now** button, today’s devotion, continue listening, the 10 devotional collections, browse by deity, a seasonal spotlight, popular songs, Malayalam bhajans, languages and an English + Malayalam introduction.
+- **Malayalam / English switch** – the EN ⇄ മലയാളം button in the header, mobile menu and footer changes navigation, buttons, headings, deity names and intros, collection names, player labels and song titles (where a Malayalam title exists). The choice is remembered on the device. Malayalam uses Noto Sans Malayalam with comfortable line height and safe wrapping.
+- **Devotional collections** – Morning Devotion, Evening Prayer, Sabarimala Special, Malayalam Bhajans, Mantras, Vishu Special, Onam Special, Navaratri Special, Shivaratri Special and Mandala Kalam Special, plus deity playlists. Each is a rule over song tags, categories, deities and languages (`src/content/playlists.json`), so new songs join automatically.
+- **Deity pages** – traditional public-domain painting, English and Malayalam introduction, popular songs, themed sub-collections, every song for that deity (paged), related collections, singers and other deities.
+- **Persistent music player** – play/pause, previous/next, seek, volume/mute, repeat (off/all/one), shuffle, queue, **sleep timer** (15–90 minutes or end of song), keyboard shortcuts, lock-screen controls (Media Session), loading/error states with retry and auto-skip. Playback continues while you move between pages; on phones a mini player sits above the bottom navigation.
+- **YouTube playback inside the site** – songs stream through YouTube’s official IFrame Player API from official label/artist channels. The video stays visible (≥ 200×200, as YouTube’s terms require); hiding it pauses playback.
+- **Sharing** – **WhatsApp** share (wa.me link with the song name, singer and page link) from every song menu, song page and the full-screen player, plus native share / copy link.
+- **Library without sign-up** – favourites, recently played, personal playlists, recent searches, all saved in `localStorage`.
+- **Search** – songs, deities, singers, playlists and languages in English **or Malayalam** (e.g. അയ്യപ്പൻ, ഗുരുവായൂരപ്പൻ, ഹരിവരാസനം, ഭജന), typo-tolerant, with live suggestions.
+- **SEO** – every route (3,800+) is prerendered with a unique title, description, canonical URL, Open Graph/Twitter tags, JSON-LD (WebSite, CollectionPage, MusicPlaylist, MusicRecording, BreadcrumbList) and crawlable content; `sitemap.xml` and `robots.txt` are generated.
+- **Performance** – route-level code splitting, song data in its own long-cached chunk, search index built on first use, lazy images with smaller YouTube thumbnails in lists, WebP deity paintings, self-hosted fonts with `font-display: swap` and Malayalam loaded only when needed, long cache headers for hashed assets.
 
 ## Content & licensing
 
 | What | Status |
 | --- | --- |
-| **15 YouTube songs** | Real recordings, each verified to be an embeddable upload from an official label or artist channel (Saregama, T-Series, MC Audios, Strumm Spiritual, CL Records, Sargam, Inreco, Ashwini, and artists’ own channels). Streamed via the official embed – views go to the owner. |
-| **41 demo tracks** | Clearly badged **DEMO** everywhere. Their audio is *original* music synthesised by `scripts/generate-demo-audio.py` (tanpura drone, flute/veena-style melodies, bells – no samples), released CC0. They are placeholders and never presented as real devotional recordings. Replace them with licensed songs before launch. |
-| **Artwork** | Original symbolic deity art (Sabarimala steps, Ganapathi, flute & peacock feather, trishul, lotus, vel, chakra, bow, gada, nilavilakku) generated by `scripts/generate-art.mjs`. |
+| **3,767 YouTube songs** | Collected from an allowlist of official label and artist channels (MC Audios, T-Series Bhakti Sagar, Manorama Music, CL Records, Saregama, Sargam, Giri Bhakti, Rajshri Soul and others). Each video was checked to allow embedding. Deity, language, category and singer were assigned automatically from video titles, so a few may need correcting in `songs.json`. Singers are only credited when named in the upload; otherwise the uploading label is shown. |
+| **Deity paintings** | Public-domain works (mostly Raja Ravi Varma and Ravi Varma Press prints) from Wikimedia Commons, credited on the About page. |
+| **Demo tracks** | Removed. |
 
 ## Getting started
 
@@ -39,6 +40,10 @@ npm run preview      # serve the production build
 Requires Node 20+ (Netlify uses Node 22).
 
 ## Deploying to Netlify
+
+**Quickest (no build needed):** open [app.netlify.com/drop](https://app.netlify.com/drop) and drag the **`dist`** folder from this ZIP onto the page. It is already built and includes the `_redirects` routing rule.
+
+**Recommended (automatic builds):**
 
 1. Push this repository to GitHub (already done if you are reading this there).
 2. In Netlify: **Add new site → Import an existing project → GitHub →** pick `BhaktiSwaram`.
@@ -100,7 +105,6 @@ Add an object to `src/content/songs.json`:
 
 `npm run build` runs `scripts/validate-content.mjs` first and stops on unknown deities/artists, malformed YouTube IDs, missing audio files or duplicate IDs.
 
-**Removing demo content:** delete the entries with `"isDemo": true` from `songs.json` (and the demo artists/albums), plus `public/audio/demo/` if no longer used.
 
 ### Playlists & deity collections
 
@@ -118,8 +122,8 @@ src/
   seo/         shared page metadata used by both the app and the prerenderer
   pages/       one file per route (lazy-loaded)
   hooks/       useSeo
-scripts/       content validation, SEO prerender, add-song helper, artwork / OG image / demo audio generators
-public/        artwork, OG images, demo audio, favicon, manifest
+scripts/       content validation, SEO prerender, add-song helper, artwork and OG image generators, YouTube import classifier (`scripts/import/`)
+public/        deity paintings, artwork, OG images, favicon, manifest
 ```
 
 ### Built for growth

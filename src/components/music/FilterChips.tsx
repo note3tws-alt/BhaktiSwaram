@@ -1,9 +1,12 @@
+import { useLocale } from '../../context/LocaleContext';
+
 interface Option { value: string; label: string }
 
 export function FilterChips({ label, options, value, onChange }: { label: string; options: Option[]; value: string; onChange: (v: string) => void }) {
+  const { t } = useLocale();
   return (
     <div role="group" aria-label={label} className="scroll-row !gap-2 -mx-4 px-4 md:mx-0 md:flex md:flex-wrap md:px-0">
-      {[{ value: '', label: 'All' }, ...options].map((o) => {
+      {[{ value: '', label: t('explore.all') }, ...options].map((o) => {
         const active = value === o.value;
         return (
           <button key={o.value || 'all'} onClick={() => onChange(o.value)} aria-pressed={active}

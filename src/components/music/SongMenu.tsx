@@ -6,6 +6,9 @@ import { usePlayer } from '../../context/PlayerContext';
 import { useUI } from '../../context/UIContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { useLocale } from '../../context/LocaleContext';
+import { shareSong, whatsappUrl } from '../../lib/share';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 interface Props {
   song: Song;
@@ -21,6 +24,8 @@ export function SongMenu({ song, onRemove, removeLabel = 'Remove from playlist',
   const ui = useUI();
   const lib = useLibrary();
   const toast = useToast();
+  const L = useLocale();
+  const { t } = L;
 
   useEffect(() => {
     if (!open) return;
@@ -33,12 +38,8 @@ export function SongMenu({ song, onRemove, removeLabel = 'Remove from playlist',
   }, [open]);
 
   const share = async () => {
-    const url = `${window.location.origin}/song/${song.id}`;
     setOpen(false);
-    try {
-      if (navigator.share) await navigator.share({ title: song.title, text: `Listen to ${song.title} on BhaktiSwaram`, url });
-      else { await navigator.clipboard.writeText(url); toast('Link copied', 'success'); }
-    } catch { /* user cancelled */ }
+    if ((await shareSong(song)) === 'copied') toast(t('action.linkCopied'), 'success');
   };
 
   const fav = lib.isFavourite(song.id);
@@ -55,15 +56,16 @@ export function SongMenu({ song, onRemove, removeLabel = 'Remove from playlist',
         <Ellipsis size={18} />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-10 z-40 w-56 overflow-hidden rounded-xl border border-sand-dark bg-ivory py-1 shadow-lift animate-fade-up">
-          <button role="menuitem" className={item} onClick={() => { player.playNext(song); setOpen(false); }}><ListStart size={16} /> Play next</button>
-          <button role="menuitem" className={item} onClick={() => { player.addToQueue(song); setOpen(false); }}><ListEnd size={16} /> Add to queue</button>
-          <button role="menuitem" className={item} onClick={() => { ui.openAddToPlaylist(song.id); setOpen(false); }}><ListPlus size={16} /> Add to playlist</button>
+        <div role="menu" className="absolute right-0 top-10 z-40 w-60 overflow-hidden rounded-xl border border-sand-dark bg-ivory py-1 shadow-lift animate-fade-up">
+          <button role="menuitem" className={item} onClick={() => { player.playNext(song); setOpen(false); }}><ListStart size={16} /> {t('action.playNext')}</button>
+          <button role="menuitem" className={item} onClick={() => { player.addToQueue(song); setOpen(false); }}><ListEnd size={16} /> {t('action.addToQueue')}</button>
+          <button role="menuitem" className={item} onClick={() => { ui.openAddToPlaylist(song.id); setOpen(false); }}><ListPlus size={16} /> {t('action.addToPlaylist')}</button>
           <button role="menuitem" className={item} onClick={() => { lib.toggleFavourite(song.id); setOpen(false); }}>
-            <Heart size={16} className={fav ? 'fill-maroon text-maroon' : ''} /> {fav ? 'Remove from favourites' : 'Add to favourites'}
+            <Heart size={16} className={fav ? 'fill-maroon text-maroon' : ''} /> {fav ? t('action.removeFav') : t('action.addFav')}
           </button>
-          <Link role="menuitem" className={item} to={`/song/${song.id}`} onClick={() => setOpen(false)}><Disc3 size={16} /> Song details</Link>
-          <button role="menuitem" className={item} onClick={share}><Share2 size={16} /> Share</button>
+          <Link role="menuitem" className={item} to={`/song/${song.id}`} onClick={() => setOpen(false)}><Disc3 size={16} /> {t('action.details')}</Link>
+          <a role="menuitem" className={item} href={whatsappUrl(song, L.locale)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><WhatsAppIcon className="text-[#1f9d52]" /> {t('action.whatsapp')}</a>
+          <button role="menuitem" className={item} onClick={share}><Share2 size={16} /> {t('action.share')}</button>
           {onRemove && (
             <button role="menuitem" className={`${item} text-maroon`} onClick={() => { onRemove(); setOpen(false); }}><Trash size={16} /> {removeLabel}</button>
           )}

@@ -151,3 +151,8 @@ html.has-player { --player-h: 64px; }
 @media (min-width: 768px) {
   html.has-player { --player-h: 88px; }
 }
+
+/* Malayalam UI: Noto Sans Malayalam first, a little more line height, and safe wrapping for long words */
+html[data-locale="ml"] body { font-family: var(--font-ml); }
+html[data-locale="ml"] h1, html[data-locale="ml"] h2, html[data-locale="ml"] h3 { line-height: 1.3; }
+.ml, [lang="ml"], html[data-locale="ml"] p { overflow-wrap: anywhere; }

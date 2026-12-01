@@ -9,6 +9,7 @@ import { readJSON, writeJSON } from '../services/storage';
 import type { Song } from '../types/catalog';
 import { useLibrary } from './LibraryContext';
 import { useToast } from './ToastContext';
+import { useLocale } from './LocaleContext';
 
 export type RepeatMode = 'off' | 'all' | 'one';
 export type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
@@ -62,6 +63,8 @@ function shuffled<T>(arr: T[]): T[] {
   return a;
 }
 
+export interface SleepState { mode: 'off' | 'timer' | 'end'; endsAt: number | null; minutes: number | null }
+
 export interface PlayerApi extends State {
   current: Song | null;
   source: 'youtube' | 'audio' | null;
@@ -89,6 +92,9 @@ export interface PlayerApi extends State {
   setQueueOpen: (open: boolean) => void;
   registerVideoHost: (el: HTMLDivElement | null) => void;
   retry: () => void;
+  /** Sleep timer: pause after N minutes, or at the end of the current song. */
+  sleep: SleepState;
+  setSleep: (mode: 'off' | 'end' | number) => void;
 }
 
 interface TimeState { currentTime: number; duration: number }
@@ -102,6 +108,12 @@ const sourceOf = (s: Song | null | undefined) => (s?.youtubeId ? 'youtube' : s?.
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const library = useLibrary();
   const toast = useToast();
+  const { t } = useLocale();
+  const tRef = useRef(t);
+  tRef.current = t;
+  const [sleep, setSleepState] = useState<SleepState>({ mode: 'off', endsAt: null, minutes: null });
+  const sleepRef = useRef(sleep);
+  sleepRef.current = sleep;
   const saved = useRef(readJSON<Partial<Persisted>>(PERSIST_KEY, {})).current;
   const validQueue = (saved.queue ?? []).filter((id) => getSong(id));
 
@@ -143,7 +155,16 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const callbacks = useCallback((kind: 'youtube' | 'audio'): EngineCallbacks => ({
     onState: (st) => {
       if (activeRef.current?.kind !== kind) return;
-      if (st === 'ended') { advanceRef.current(true); return; }
+      if (st === 'ended') {
+        if (sleepRef.current.mode === 'end') {
+          setSleepState({ mode: 'off', endsAt: null, minutes: null });
+          dispatch({ type: 'status', status: 'paused' });
+          toast(tRef.current('player.sleepDone'), 'info');
+          return;
+        }
+        advanceRef.current(true);
+        return;
+      }
       dispatch({ type: 'status', status: st });
       if (st === 'playing') {
         const id = loadedIdRef.current;
@@ -455,6 +476,25 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [togglePlay, advance, prev]);
 
+  // Sleep timer countdown
+  useEffect(() => {
+    if (sleep.mode !== 'timer' || !sleep.endsAt) return;
+    const id = window.setInterval(() => {
+      if (Date.now() >= (sleepRef.current.endsAt ?? Infinity)) {
+        activeRef.current?.pause();
+        setSleepState({ mode: 'off', endsAt: null, minutes: null });
+        toast(tRef.current('player.sleepDone'), 'info');
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [sleep.mode, sleep.endsAt, toast]);
+
+  const setSleep = useCallback((mode: 'off' | 'end' | number) => {
+    if (mode === 'off') setSleepState({ mode: 'off', endsAt: null, minutes: null });
+    else if (mode === 'end') setSleepState({ mode: 'end', endsAt: null, minutes: null });
+    else setSleepState({ mode: 'timer', endsAt: Date.now() + mode * 60_000, minutes: mode });
+  }, []);
+
   const api = useMemo<PlayerApi>(() => ({
     ...state, current, source, resumePosition: resumeRef.current,
     playSong, playQueue, togglePlay, play, pause, next: () => advance(false), prev, seek, setVolume, toggleMute,
@@ -462,8 +502,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setVideoHidden,
     setNowPlayingOpen: (open) => dispatch({ type: 'ui', patch: { nowPlayingOpen: open } }),
     setQueueOpen: (open) => dispatch({ type: 'ui', patch: { queueOpen: open } }),
-    registerVideoHost, retry,
-  }), [state, current, source, playSong, playQueue, togglePlay, play, pause, advance, prev, seek, setVolume,
+    registerVideoHost, retry, sleep, setSleep,
+  }), [sleep, setSleep, state, current, source, playSong, playQueue, togglePlay, play, pause, advance, prev, seek, setVolume,
     toggleMute, cycleRepeat, toggleShuffle, addToQueue, playNext, removeFromQueue, moveInQueue, clearUpcoming,
     jumpTo, setVideoHidden, registerVideoHost, retry]);
 

@@ -12,7 +12,13 @@
         "manikandan",
         "swami",
         "sabarimala",
-        "hariharaputra"
+        "hariharaputra",
+        "അയ്യപ്പ",
+        "അയ്യപ്പസ്വാമി",
+        "ശബരിമല",
+        "മണികണ്ഠൻ",
+        "ശാസ്താവ്",
+        "സ്വാമി"
       ],
       "tagline": "Swamiye Saranam Ayyappa",
       "intro": "Lord Ayyappa, the presiding deity of Sabarimala, is revered across Kerala and South India. His devotees observe the 41-day Mandala vratham and climb the eighteen holy steps chanting “Swamiye Saranam Ayyappa”. Explore Ayyappa songs, bhajans, mantras and Sabarimala devotional music for the pilgrimage season and every day.",
@@ -70,7 +76,9 @@
         "credit": "Ayyappa Swamy, bazaar art print (c. 1950s), unknown artist",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayyappa_Swamy_bazaar_art,_c.1950%27s.jpg"
-      }
+      },
+      "taglineMl": "സ്വാമിയേ ശരണമയ്യപ്പ",
+      "introMl": "ശബരിമലയിലെ പ്രതിഷ്ഠയായ അയ്യപ്പസ്വാമി കേരളത്തിലും ദക്ഷിണേന്ത്യയിലുമുള്ള ഭക്തരുടെ ആരാധനാമൂർത്തിയാണ്. 41 ദിവസത്തെ മണ്ഡലവ്രതമെടുത്ത് ഇരുമുടിക്കെട്ടുമായി പതിനെട്ടാംപടി ചവിട്ടുന്ന ഭക്തർക്കായി അയ്യപ്പ ഭക്തിഗാനങ്ങളും ഭജനകളും ശരണംവിളികളും ഹരിവരാസനവും ഇവിടെ കേൾക്കാം."
     },
     {
       "slug": "ganapathi",
@@ -84,11 +92,15 @@
         "vinayaka",
         "vigneshwara",
         "pillaiyar",
-        "gajanana"
+        "gajanana",
+        "ഗണേശൻ",
+        "വിനായകൻ",
+        "വിഘ്നേശ്വരൻ",
+        "ഗണപതി"
       ],
       "tagline": "Remover of obstacles",
       "intro": "Every auspicious beginning in Kerala starts with a prayer to Lord Ganapathi – from the morning Ganapathi homam to the first letters of Vidyarambham. Listen to Ganapathi devotional songs, bhajans and mantras to begin your day with blessings.",
-      "seoTitle": "Ganapathi Devotional Songs Malayalam – Ganesha Bhajans & Mantras",
+      "seoTitle": "Ganapathi Songs Malayalam – Ganesha Devotional Songs, Bhajans & Mantras",
       "seoDescription": "Ganapathi songs in Malayalam, Ganesha bhajans, Vinayaka mantras and morning prayers to begin every auspicious day. Listen free on BhaktiSwaram.",
       "image": "/images/deities/ganapathi.svg",
       "accent": "#7A1F12",
@@ -132,7 +144,9 @@
         "credit": "Sri Mangalmurthy, Ravi Varma Press (1900s)",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Mangalmurthy.jpg"
-      }
+      },
+      "taglineMl": "ഓം ഗം ഗണപതയേ നമഃ",
+      "introMl": "ഏത് ശുഭകാര്യത്തിന്റെയും തുടക്കത്തിൽ വന്ദിക്കുന്ന വിഘ്നേശ്വരനാണ് ഗണപതി. പഴവങ്ങാടി, കൊട്ടാരക്കര തുടങ്ങിയ ക്ഷേത്രങ്ങളുടെ നാട്ടിൽ നിന്ന് ഗണപതി ഭക്തിഗാനങ്ങളും മന്ത്രങ്ങളും സ്തോത്രങ്ങളും."
     },
     {
       "slug": "krishna",
@@ -148,7 +162,12 @@
         "unnikannan",
         "govinda",
         "gopala",
-        "hare krishna"
+        "hare krishna",
+        "കൃഷ്ണൻ",
+        "ഗുരുവായൂരപ്പൻ",
+        "ഉണ്ണിക്കണ്ണൻ",
+        "കണ്ണൻ",
+        "ഗോവിന്ദൻ"
       ],
       "tagline": "Guruvayurappa Saranam",
       "intro": "From the divine child Unnikannan to Guruvayurappan, Lord Krishna holds a special place in every Kerala home. Discover Krishna devotional songs in Malayalam, bhajans, Hare Krishna kirtans and melodies inspired by Guruvayur.",
@@ -196,7 +215,9 @@
         "credit": "Krishna, popular print (c. 1895), British Museum collection",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Popular_print,_album_(BM_2003,1022,0.69).jpg"
-      }
+      },
+      "taglineMl": "ഗുരുവായൂരപ്പാ ശരണം",
+      "introMl": "ഗുരുവായൂരപ്പനായും ഉണ്ണിക്കണ്ണനായും മലയാളികളുടെ മനസ്സിൽ നിറയുന്ന ശ്രീകൃഷ്ണന്റെ ഭക്തിഗാനങ്ങൾ, ഹരിനാമകീർത്തനങ്ങൾ, ഭജനകൾ – നിത്യപ്രാർത്ഥനയ്ക്കും വിഷുവിനും അഷ്ടമിരോഹിണിക്കും."
     },
     {
       "slug": "shiva",
@@ -211,11 +232,16 @@
         "shankara",
         "nataraja",
         "vaikathappan",
-        "om namah shivaya"
+        "om namah shivaya",
+        "ശിവൻ",
+        "മഹാദേവൻ",
+        "ശങ്കരൻ",
+        "വൈക്കത്തപ്പൻ",
+        "പരമശിവൻ"
       ],
       "tagline": "Om Namah Shivaya",
       "intro": "Lord Shiva is worshipped in great temples across Kerala, from Vaikom to Vadakkunnathan. Listen to Shiva devotional songs, Shiva bhajans and powerful mantras like Om Namah Shivaya for meditation, Pradosham and Shivaratri.",
-      "seoTitle": "Shiva Devotional Songs – Malayalam Shiva Bhajans & Mantras",
+      "seoTitle": "Shiva Devotional Songs Malayalam – Shiva Bhajans & Mantras",
       "seoDescription": "Shiva devotional songs in Malayalam and Sanskrit, Om Namah Shivaya chants, Shiva bhajans for Shivaratri and Pradosham. Listen on BhaktiSwaram.",
       "image": "/images/deities/shiva.svg",
       "accent": "#1B2433",
@@ -250,7 +276,9 @@
         "credit": "Shankar, Ravi Varma Press (c. 1910s)",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_version_from_the_Ravi_Varma_press-_%22Shankar,%22_c.1910%27s.jpg"
-      }
+      },
+      "taglineMl": "ഓം നമഃ ശിവായ",
+      "introMl": "വൈക്കത്തപ്പനായും ഏറ്റുമാനൂരപ്പനായും വടക്കുന്നാഥനായും കേരളം ആരാധിക്കുന്ന പരമശിവന്റെ ഭക്തിഗാനങ്ങളും പഞ്ചാക്ഷരി മന്ത്രങ്ങളും ശിവരാത്രി ഗാനങ്ങളും."
     },
     {
       "slug": "devi",
@@ -268,7 +296,16 @@
         "chottanikkara",
         "attukal",
         "mookambika",
-        "parvati"
+        "parvati",
+        "ദേവി",
+        "അമ്മ",
+        "ഭഗവതി",
+        "ദുർഗ്ഗ",
+        "ആറ്റുകാലമ്മ",
+        "ചോറ്റാനിക്കരയമ്മ",
+        "മൂകാംബിക",
+        "ലക്ഷ്മി",
+        "സരസ്വതി"
       ],
       "tagline": "Amme Narayana, Devi Narayana",
       "intro": "The Divine Mother is worshipped as Bhagavathi in countless Kerala kavus and temples – Chottanikkara, Attukal, Kodungallur and Mookambika. Listen to Devi devotional songs, bhajans and stotrams for Navaratri and daily prayer.",
@@ -317,7 +354,9 @@
         "credit": "Goddess Lakshmi, Raja Ravi Varma (1896)",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Goddess_Lakshmi,_1896.jpg"
-      }
+      },
+      "taglineMl": "അമ്മേ നാരായണ, ദേവീ നാരായണ",
+      "introMl": "ആറ്റുകാലമ്മ, ചോറ്റാനിക്കരയമ്മ, കൊടുങ്ങല്ലൂരമ്മ, മൂകാംബിക – ദേവിയുടെ എല്ലാ ഭാവങ്ങൾക്കുമുള്ള ഭക്തിഗാനങ്ങളും സ്തോത്രങ്ങളും നവരാത്രി ഗാനങ്ങളും."
     },
     {
       "slug": "murugan",
@@ -332,7 +371,11 @@
         "shanmukha",
         "velayudha",
         "palani",
-        "kumara"
+        "kumara",
+        "മുരുകൻ",
+        "സുബ്രഹ്മണ്യൻ",
+        "കാർത്തികേയൻ",
+        "പഴനി"
       ],
       "tagline": "Vel Muruga, Vetrivel Muruga",
       "intro": "Lord Murugan, beloved as Subramanya in Kerala and Tamil Nadu, is the youthful god of wisdom and valour. Listen to Murugan devotional songs in Malayalam and Tamil, Kavadi songs for Thaipooyam and Skanda mantras.",
@@ -370,7 +413,9 @@
         "credit": "Murugan, Raja Ravi Varma",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murugan_by_Raja_Ravi_Varma.jpg"
-      }
+      },
+      "taglineMl": "വേൽ മുരുകാ ഹരോ ഹര",
+      "introMl": "പഴനിയാണ്ടവനായും ഹരിപ്പാട് സുബ്രഹ്മണ്യനായും ആരാധിക്കുന്ന മുരുകന്റെ ഭക്തിഗാനങ്ങളും കാവടി പാട്ടുകളും സ്തോത്രങ്ങളും."
     },
     {
       "slug": "vishnu",
@@ -384,7 +429,11 @@
         "hari",
         "venkateswara",
         "balaji",
-        "vishnu sahasranamam"
+        "vishnu sahasranamam",
+        "വിഷ്ണു",
+        "നാരായണൻ",
+        "പത്മനാഭൻ",
+        "വെങ്കിടേശ്വരൻ"
       ],
       "tagline": "Om Namo Narayanaya",
       "intro": "Lord Vishnu, the preserver, is worshipped as Sree Padmanabha in Thiruvananthapuram and in countless Vishnu temples across Kerala. Listen to Vishnu devotional songs, Narayana nama japam and stotrams.",
@@ -423,7 +472,9 @@
         "credit": "Seshanarayana, Raja Ravi Varma (oleograph)",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Seshanarayana_(Oleographic_print).jpg"
-      }
+      },
+      "taglineMl": "ഓം നമോ നാരായണായ",
+      "introMl": "ശ്രീപത്മനാഭനായും തിരുപ്പതി വെങ്കടേശനായും ആരാധിക്കുന്ന മഹാവിഷ്ണുവിന്റെ ഭക്തിഗാനങ്ങളും വിഷ്ണുസഹസ്രനാമവും നാരായണ മന്ത്രങ്ങളും."
     },
     {
       "slug": "rama",
@@ -438,7 +489,10 @@
         "ramayana",
         "ramayanam",
         "karkidakam",
-        "ram nam"
+        "ram nam",
+        "ശ്രീരാമൻ",
+        "രാമൻ",
+        "രാമായണം"
       ],
       "tagline": "Sree Rama Jayam",
       "intro": "During Karkidakam, Kerala homes echo with the Ramayana. Listen to Rama devotional songs, Rama nama bhajans and chants celebrating the ideal king of Ayodhya.",
@@ -477,7 +531,9 @@
         "credit": "Ramapanchayan, Ravi Varma Press",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramapanchayan,_Ravi_Varma_Press.jpg"
-      }
+      },
+      "taglineMl": "ശ്രീരാമ ജയരാമ",
+      "introMl": "രാമായണമാസത്തിലും നിത്യപ്രാർത്ഥനയിലും പാടുന്ന ശ്രീരാമ ഭക്തിഗാനങ്ങളും രാമനാമ ജപവും തൃപ്രയാറപ്പൻ ഗാനങ്ങളും."
     },
     {
       "slug": "hanuman",
@@ -490,7 +546,10 @@
         "maruti",
         "bajrangbali",
         "pavanputra",
-        "hanuman chalisa"
+        "hanuman chalisa",
+        "ഹനുമാൻ",
+        "ആഞ്ജനേയൻ",
+        "മാരുതി"
       ],
       "tagline": "Jai Sree Hanuman",
       "intro": "Lord Hanuman, the devoted servant of Sri Rama, is a symbol of strength, courage and devotion. Listen to Hanuman devotional songs, bhajans and chants for Tuesdays, Saturdays and Hanuman Jayanthi.",
@@ -529,7 +588,9 @@
         "credit": "Bhaktha Hanuman, Ravi Varma Press (1930)",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhaktha_Hanuman.jpg"
-      }
+      },
+      "taglineMl": "ജയ് ഹനുമാൻ",
+      "introMl": "ധൈര്യത്തിന്റെയും ഭക്തിയുടെയും പ്രതീകമായ ഹനുമാൻ സ്വാമിയുടെ ഭക്തിഗാനങ്ങളും ഹനുമാൻ ചാലീസയും സ്തോത്രങ്ങളും."
     },
     {
       "slug": "others",
@@ -544,7 +605,9 @@
         "temple",
         "festival",
         "onam",
-        "vishu"
+        "vishu",
+        "സായിബാബ",
+        "നാഗദേവത"
       ],
       "tagline": "Many forms, one devotion",
       "intro": "Kerala's spiritual life embraces many forms of the divine – Nagaraja, Surya, the Navagrahas and more – along with festival songs for Vishu and Onam. Explore devotional music beyond the major deities.",
@@ -582,7 +645,9 @@
         "credit": "Dattatreya, Ravi Varma Press (c. 1910)",
         "license": "Public domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dattatrey,_Ravi_Varma_Press.jpg"
-      }
+      },
+      "taglineMl": "സർവ്വം ഈശ്വരമയം",
+      "introMl": "സായിബാബ, ദത്താത്രേയൻ, നാഗദേവതകൾ, നവഗ്രഹങ്ങൾ എന്നിങ്ങനെ മറ്റ് ദേവതകൾക്കുള്ള ഭക്തിഗാനങ്ങൾ."
     }
   ]
 }

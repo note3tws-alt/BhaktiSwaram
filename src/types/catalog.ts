@@ -64,6 +64,9 @@ export interface Deity {
   aliases: string[];
   tagline: string;
   intro: string;
+  /** Malayalam intro and tagline for the language switcher. */
+  taglineMl?: string;
+  introMl?: string;
   seoTitle: string;
   seoDescription: string;
   /** Symbolic artwork (original). */
@@ -78,6 +81,8 @@ export interface Deity {
 export interface Artist {
   id: string;
   name: string;
+  /** A record label or channel, used when the singer isn't named in the upload. */
+  label?: boolean;
   bio?: string;
   isDemo?: boolean;
 }
@@ -95,6 +100,12 @@ export interface Playlist {
   slug: string;
   title: string;
   description: string;
+  titleMl?: string;
+  descriptionMl?: string;
+  /** 'collection' = one of the devotional collections shown on the home page. */
+  kind?: 'collection' | 'playlist';
+  seoTitle?: string;
+  seoDescription?: string;
   theme: DeitySlug;
   mood?: string;
   /** Either a fixed song list, a rule, or both (fixed songs first). */

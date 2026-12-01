@@ -4,6 +4,7 @@ import { LibraryProvider } from './context/LibraryContext';
 import { PlayerProvider } from './context/PlayerContext';
 import { ToastProvider } from './context/ToastContext';
 import { UIProvider } from './context/UIContext';
+import { LocaleProvider } from './context/LocaleContext';
 import { Layout } from './components/layout/Layout';
 import HomePage from './pages/HomePage';
 
@@ -23,6 +24,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 export default function App() {
   return (
+    <LocaleProvider>
     <ToastProvider>
       <LibraryProvider>
         <PlayerProvider>
@@ -48,5 +50,6 @@ export default function App() {
         </PlayerProvider>
       </LibraryProvider>
     </ToastProvider>
+    </LocaleProvider>
   );
 }

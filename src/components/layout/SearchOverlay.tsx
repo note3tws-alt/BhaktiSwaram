@@ -6,11 +6,13 @@ import { useLibrary } from '../../context/LibraryContext';
 import { usePlayer } from '../../context/PlayerContext';
 import { search, trendingSearches } from '../../services/search';
 import { artistNames, coverFor, getDeity, deityThumb } from '../../services/catalog';
+import { useLocale } from '../../context/LocaleContext';
 import { Artwork } from '../ui/Artwork';
 
 type Item = { key: string; label: string; sub: string; img?: string; icon?: typeof ListMusic; action: () => void };
 
 export function SearchOverlay() {
+  const { t } = useLocale();
   const { searchOpen, closeSearch } = useUI();
   const lib = useLibrary();
   const player = usePlayer();
@@ -82,7 +84,7 @@ export function SearchOverlay() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
-            placeholder="Search songs, deities, singers, albums…"
+            placeholder={t('search.placeholder')}
             className="h-11 flex-1 bg-transparent text-lg outline-none placeholder:text-muted/70"
             role="combobox"
             aria-expanded={items.length > 0}
@@ -92,7 +94,7 @@ export function SearchOverlay() {
             enterKeyHint="search"
           />
           {q && <button onClick={() => setQ('')} aria-label="Clear search" className="grid size-8 place-items-center rounded-full text-muted hover:bg-sand"><X size={16} /></button>}
-          <button onClick={closeSearch} className="rounded-full px-3 py-1.5 text-sm font-semibold text-maroon hover:bg-sand">Close</button>
+          <button onClick={closeSearch} className="rounded-full px-3 py-1.5 text-sm font-semibold text-maroon hover:bg-sand">{t('search.close')}</button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-3">
@@ -101,8 +103,8 @@ export function SearchOverlay() {
               {lib.recentSearches.length > 0 && (
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted">Recent searches</h2>
-                    <button onClick={lib.clearRecentSearches} className="text-xs font-semibold text-maroon hover:underline">Clear</button>
+                    <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted">{t('search.recent')}</h2>
+                    <button onClick={lib.clearRecentSearches} className="text-xs font-semibold text-maroon hover:underline">{t('search.clear')}</button>
                   </div>
                   <ul className="flex flex-wrap gap-2">
                     {lib.recentSearches.map((s) => (
@@ -112,7 +114,7 @@ export function SearchOverlay() {
                 </div>
               )}
               <div>
-                <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">Popular searches</h2>
+                <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">{t('search.popular')}</h2>
                 <ul className="flex flex-wrap gap-2">
                   {trendingSearches.map((s) => (
                     <li key={s}><button onClick={() => setQ(s)} className="inline-flex items-center gap-1.5 rounded-full border border-sand-dark px-3.5 py-1.5 text-sm hover:border-gold hover:text-maroon"><TrendingUp size={13} /> {s}</button></li>

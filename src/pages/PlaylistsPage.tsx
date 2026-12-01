@@ -1,4 +1,5 @@
-import { playlists } from '../services/catalog';
+import { collections, playlists } from '../services/catalog';
+import { useLocale } from '../context/LocaleContext';
 import { useLibrary } from '../context/LibraryContext';
 import { useSeo } from '../hooks/useSeo';
 import { playlistsMeta } from '../seo/meta';
@@ -13,13 +14,20 @@ const meta = playlistsMeta();
 export default function PlaylistsPage() {
   useSeo(meta);
   const lib = useLibrary();
+  const { t } = useLocale();
+  const others = playlists.filter((p) => p.kind !== 'collection');
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6">
-      <PageHeader eyebrow="Playlists" title="Devotional Playlists" subtitle="Curated collections for every moment of prayer – and your own playlists." />
-      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-        {playlists.map((p) => <PlaylistCard key={p.slug} playlist={p} className="!w-full" />)}
+      <PageHeader eyebrow="Collections" title={t('playlists.title')} subtitle={t('playlists.subtitle')} />
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+        {collections.map((p) => <PlaylistCard key={p.slug} playlist={p} className="!w-full" />)}
       </div>
-      <Section title="Your Playlists" subtitle="Saved on this device – no sign-up needed." id="your-playlists">
+      <Section title={t('nav.playlists')} id="deity-playlists">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          {others.map((p) => <PlaylistCard key={p.slug} playlist={p} className="!w-full" />)}
+        </div>
+      </Section>
+      <Section title={t('playlists.yours')} subtitle={t('playlists.yoursSub')} id="your-playlists">
         <CreatePlaylistForm />
         {lib.playlists.length > 0 && (
           <div className="scroll-row mt-6 -mx-4 px-4 md:mx-0 md:px-0">{lib.playlists.map((p) => <UserPlaylistCard key={p.id} playlist={p} />)}</div>

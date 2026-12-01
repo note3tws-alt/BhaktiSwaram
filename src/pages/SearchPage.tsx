@@ -12,11 +12,13 @@ import { DeityCard } from '../components/music/DeityCard';
 import { PlaylistCard } from '../components/music/PlaylistCard';
 import { Section } from '../components/ui/Section';
 import { EmptyState } from '../components/ui/EmptyState';
+import { useLocale } from '../context/LocaleContext';
 import { PlayAllBar } from '../components/music/PlayAllBar';
 
 const meta = searchMeta();
 
 export default function SearchPage() {
+  const { t } = useLocale();
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const [input, setInput] = useState(q);
@@ -35,17 +37,17 @@ export default function SearchPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 md:px-6 md:pt-12">
-      <h1 className="font-display text-4xl font-bold text-maroon-deep md:text-5xl">{q ? <>Results for “{q}”</> : 'Search'}</h1>
+      <h1 className="font-display text-4xl font-bold text-maroon-deep md:text-5xl">{q ? t('search.resultsFor', { q }) : t('search.title')}</h1>
       <form onSubmit={submit} role="search" className="mt-5 flex max-w-2xl items-center gap-2 rounded-full border border-sand-dark bg-ivory px-4 py-1.5 shadow-card focus-within:border-gold">
         <SearchIcon size={20} className="text-gold" aria-hidden />
         <label htmlFor="search-page" className="sr-only">Search songs, deities, singers, albums, languages or playlists</label>
-        <input id="search-page" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Song, deity, singer, album, language…" className="h-11 flex-1 bg-transparent outline-none" enterKeyHint="search" />
-        <button className="rounded-full bg-maroon px-5 py-2 text-sm font-semibold text-white">Search</button>
+        <input id="search-page" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('search.placeholder')} className="h-11 flex-1 bg-transparent outline-none" enterKeyHint="search" />
+        <button className="rounded-full bg-maroon px-5 py-2 text-sm font-semibold text-white">{t('search.button')}</button>
       </form>
 
       {!q && (
         <div className="mt-8">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted">Popular searches</h2>
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted">{t('search.popular')}</h2>
           <ul className="flex flex-wrap gap-2">
             {trendingSearches.map((s) => <li key={s}><Link to={`/search?q=${encodeURIComponent(s)}`} className="rounded-full bg-ivory px-4 py-2 text-sm font-semibold ring-1 ring-sand-dark hover:ring-gold">{s}</Link></li>)}
           </ul>
@@ -63,7 +65,7 @@ export default function SearchPage() {
       {q && r.total > 0 && (
         <div className="mt-10">
           {r.deities.length > 0 && (
-            <Section title="Deities" as="h2">
+            <Section title={t('search.deities')} as="h2">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{r.deities.map((d) => <DeityCard key={d.slug} deity={d} />)}</div>
             </Section>
           )}
@@ -74,7 +76,7 @@ export default function SearchPage() {
             </Section>
           )}
           {(r.artists.length > 0 || r.albums.length > 0) && (
-            <Section title="Singers & Albums" as="h2">
+            <Section title={t('search.singersAlbums')} as="h2">
               <ul className="flex flex-wrap gap-3">
                 {r.artists.map((a) => (
                   <li key={a.id}>
@@ -96,12 +98,12 @@ export default function SearchPage() {
             </Section>
           )}
           {r.playlists.length > 0 && (
-            <Section title="Playlists" as="h2">
+            <Section title={t('search.playlists')} as="h2">
               <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">{r.playlists.map((p) => <PlaylistCard key={p.slug} playlist={p} />)}</div>
             </Section>
           )}
           {r.languages.length > 0 && (
-            <Section title="Languages" as="h2">
+            <Section title={t('search.languages')} as="h2">
               <ul className="flex flex-wrap gap-2">{r.languages.map((l) => <li key={l.code}><Link to={`/language/${l.code}`} className="rounded-full bg-maroon px-4 py-2 text-sm font-semibold text-white">{l.name} devotional songs</Link></li>)}</ul>
             </Section>
           )}

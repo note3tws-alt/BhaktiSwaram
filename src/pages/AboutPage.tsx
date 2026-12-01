@@ -45,7 +45,6 @@ export default function AboutPage() {
           <li>Most songs play through YouTube’s official embedded player, streamed directly from the uploader’s YouTube channel. Views count for the original creator, and all rights remain with them. As YouTube requires, the video stays visible while it plays.</li>
           <li>We prefer official uploads from music labels, artists and temple devasvoms. If you own a video and want it removed or credited differently, contact us and we will act promptly.</li>
           <li>Some songs may be self-hosted audio that is original, public-domain or licensed to BhaktiSwaram.</li>
-          <li>Tracks marked <strong className="text-gold-light">Demo</strong> are original placeholder audio synthesised for this website. They are not actual devotional recordings and will be replaced by licensed music.</li>
           <li>Deity paintings are public-domain works (mostly Raja Ravi Varma and Ravi Varma Press prints) from Wikimedia Commons. Credits are listed below.</li>
         </ul>
       </section>

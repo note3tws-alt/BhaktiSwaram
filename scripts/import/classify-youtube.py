@@ -6,6 +6,7 @@ from collections import Counter
 
 ROOT = __file__.rsplit('/scripts/', 1)[0]
 raw = json.load(open(sys.argv[1]))
+SKIP_CHANNELS = {'Amma - Topic', 'Release - Topic'}
 
 DEITY_KW = {
  'ayyappa': r'ayyapp|ayyapan|ayyan\b|sabari|harivarasanam|manikand|pamba|sannidhanam|sast(h)?a\b|swamiye|saranam|makara ?vilakk|karuppu ?swam|അയ്യപ്പ|അയ്യൻ|ശബരി|ஐயப்ப|అయ్యప్ప|ಅಯ್ಯಪ್ಪ',
@@ -15,14 +16,15 @@ DEITY_KW = {
  'murugan': r'murug|subramany|subrahman|karthikey|kartikey|skand|palani|\bvel\b|shanmukh|kandha|kanda\b|arumuga|thiruchendur|swamimalai|മുരുക|சுப்ரமண|முருக|கந்த|வேல|ಸುಬ್ರಹ್ಮಣ್ಯ|మురుగ|సుబ్రహ్మణ్య',
  'hanuman': r'hanum|anjaney|bajrang|maruti|maruthi|ഹനുമാ|அனும|ஹனும|ஆஞ்சநேய|హనుమ|ఆంజనేయ|ಹನುಮ|ಆಂಜನೇಯ|हनुमान|बजरंग',
  'rama': r'\bs?sree ?rama\b|\bsri ?rama\b|\brama\b|\bram\b|\braman\b|raghu|ramayan|sita ?ram|ayodhya|രാമ|ராம|రామ|ರಾಮ|राम',
- 'vishnu': r'vishnu|narayan|padmanabh|venkatesw|venkatesh|balaji|srinivas|narasimh|narasimha|tirupati|thirupathi|perumal|sudarshan|govinda ?govinda|വിഷ്ണു|നാരായണ|பெருமாள்|வெங்கட|నారాయణ|వెంకటేశ|శ్రీనివాస|నరసింహ|ವೆಂಕಟೇಶ|विष्णु|नारायण',
+ 'vishnu': r'thrikkakkar|vamana|വാമന|തൃക്കാക്കര|vishnu|narayan|padmanabh|venkatesw|venkatesh|balaji|srinivas|narasimh|narasimha|tirupati|thirupathi|perumal|sudarshan|govinda ?govinda|വിഷ്ണു|നാരായണ|பெருமாள்|வெங்கட|నారాయణ|వెంకటేశ|శ్రీనివాస|నరసింహ|ವೆಂಕಟೇಶ|विष्णु|नारायण',
  'devi': r'devi|\bamma\b|ammae|amme|bhagavat|bhagwat|durga|\bkali|bhadrakal|chottanikk|attukal|aattukal|kodungall|mookambik|lakshmi|laxmi|saraswat|parvat|ambika|ambe\b|amman\b|mariamm|meenaksh|kamaksh|karumari|\bmata\b|\bmaa\b|sherawal|vaishno|chamund|lalitha|navarath|navaratri|kadampuzha|kadambuzha|mahishasura|aigiri|annapoorn|ദേവി|അമ്മ|ഭഗവതി|அம்ம|தேவி|அம்பிகை|దేవి|అమ్మ|లక్ష్మ|ದೇವಿ|ಅಮ್ಮ|माँ|माता|दुर्गा|लक्ष्मी',
- 'others': r'\bsai\b|saibaba|shirdi|dattat|nagaraj|naga ?devat|navagrah|guru ?vandan|shani|surya|ayyanar|karuppa|muthappan|sai ram|साई|ಸಾಯಿ|సాయి|சாய்',
+ 'others': r'onam|ഓണ|maveli|mahabali|മാവേലി|vishu|വിഷു|\bsai\b|saibaba|shirdi|dattat|nagaraj|naga ?devat|navagrah|guru ?vandan|shani|surya|ayyanar|karuppa|muthappan|sai ram|साई|ಸಾಯಿ|సాయి|சாய்',
 }
 QUERY_DEITY = {'sabarimala':'ayyappa','guruvayurappan':'krishna','attukal':'devi','chottanikkara':'devi','bhagavathi':'devi','saraswathi':'devi','lakshmi':'devi','kodungallur':'devi','narasimha':'vishnu','sai baba':'others','nagaraja':'others','dattatreya':'others','sree rama':'rama'}
 NON_HINDU = r'jesus|christ|church|yesu|mathav|kristh|allah|mappila|islam|\bnabi\b|eesho|ക്രിസ്|യേശു'
-DEVOTIONAL = r'devotion|bhakt|bhajan|bhakti|bakthi|mantra|stotra|sthothr|stuti|sthuthi|aarti|aarathi|harathi|kirtan|keerth|chalisa|suprabhat|ashtak|kavach|namavali|sahasranam|slok|shlok|god|swamy|swami|temple|kshethra|kshetra|bhagavan|bhagwan|prayer|pooja|puja|harinam|nama|' + '|'.join(DEITY_KW.values())
-FILM = r'\bmovie\b|\bfilm\b|full video song|trailer|teaser|official video|item song|\bbgm\b|remix|dj\b|bass boosted|lofi|slowed|8d audio|#shorts'
+DEVOTIONAL = r'onam|ഓണ|vishu|വിഷു|maveli|kani|devotion|bhakt|bhajan|bhakti|bakthi|mantra|stotra|sthothr|stuti|sthuthi|aarti|aarathi|harathi|kirtan|keerth|chalisa|suprabhat|ashtak|kavach|namavali|sahasranam|slok|shlok|god|swamy|swami|temple|kshethra|kshetra|bhagavan|bhagwan|prayer|pooja|puja|harinam|nama|' + '|'.join(DEITY_KW.values())
+FILM = r'\(from |banger|\bindie\b|pranaya|\bmovie\b|\bfilm\b|full video song|trailer|teaser|official video|item song|\bbgm\b|remix|dj\b|bass boosted|lofi|slowed|8d audio|#shorts'
+SECULAR_LABELS = {'Muzik247','Satyam Audios','Saregama Malayalam','Saina Music','Manorama Music Songs','Sony Music Malayalam','T-Series','Think Music India','East Coast Audio Entertainments','Millennium Audios','Goodwill Entertainments','Mathrubhumi Music','Johny Sagariga Malayalam'}
 GENERAL_CHANNELS = {'Muzik247','T-Series','Think Music India','Sony Music Malayalam','Saregama Tamil','Ayngaran Music','Tips Bhakti Prem','Saregama Carnatic Classical'}
 
 SINGERS = [
@@ -95,6 +97,25 @@ LABEL = {
  'MC Audios And Videos Malayalam':('mc-audios','MC Audios'),'mcaudiosindia':('mc-audios','MC Audios'),'MC Audios Ayyappa Devotional Songs':('mc-audios','MC Audios'),'MC Audios Devotional Songs':('mc-audios','MC Audios'),'mcvideostamil':('mc-audios','MC Audios'),
  'CL Records Bhakthi Malar':('cl-records','CL Records'),'CL Records Music Company':('cl-records','CL Records'),'CL Records Indian Devotional Songs':('cl-records','CL Records'),
 }
+COLLECTION_TAGS = {
+ 'morning': r'suprabhat|morning|pulari|പുലരി|ഉണരൂ|unaroo|kaikoopi|dawn|usha ?pooja|ഉഷഃ|nirmalyam|നിർമ്മാല്യ|prabhatha',
+ 'evening': r'sandhya|സന്ധ്യ|evening|deeparadhana|ദീപാരാധന|namajap|നാമജപ|lullaby|harivarasanam|ഹരിവരാസനം|aarti|aarathi|arati|harathi|ആരതി',
+ 'sabarimala': r'sabari|ശബരി|sannidhan|സന്നിധാന|pamba|പമ്പ|erumeli|എരുമേലി|makara ?vilak|makara ?jyothi|മകരവിളക്ക|pathinettam|18 steps|പതിനെട്ടാം|irumudi|ഇരുമുടി|swamiye saranam|ponnambalamedu|kanni ?swam|mala ?kayar|മലകയറ|harivarasanam|ഹരിവരാസനം',
+ 'mandala': r'mandala|മണ്ഡല|vratham|വ്രത|kettu ?nira|irumudi|ഇരുമുടി|\bmaala\b|മാലയിട|kanni ?swam',
+ 'vishu': r'vishu|വിഷു|kani ?kan|vishukkani|കണികാ|kanikkonna|konna ?poo|കൊന്നപ്പൂ',
+ 'onam': r'onam|ഓണ|thiruvonam|vamana|വാമന|maveli|mahabali|മാവേലി|thrikkakkara|തൃക്കാക്കര|athappoo|pookkalam',
+ 'navaratri': r'navarat|നവരാത്രി|saraswat|സരസ്വതി|vidyarambh|വിദ്യാരംഭ|durga|ദുർഗ|mookambika|മൂകാംബിക|vijayadashami|dussehra|golu|mahishasura|aigiri|chamundi|navadurga',
+ 'shivaratri': r'shivarat|sivarat|ശിവരാത്രി|mahashiv|maha shiv|tandav|panchakshar|namah ?shiva|namashivaya|നമഃശിവായ|rudra|bilva|lingashtak',
+ 'bhajan': r'bhajan|ഭജന|namajap|നാമജപ|keerthan|കീർത്തന|kirtan|sankeerth|harinam|hare rama hare krishna',
+ 'harivarasanam': r'harivarasanam|ഹരിവരാസനം',
+}
+def collection_tags(text, deity, lang):
+    tl = text.lower()
+    tags = {k for k, p in COLLECTION_TAGS.items() if re.search(p, tl)}
+    if deity == 'ayyappa' and lang == 'malayalam': tags.add('mandala')
+    if 'harivarasanam' in tags: tags.add('sabarimala')
+    return tags
+
 def slug(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
@@ -176,6 +197,8 @@ out, skipped = [], Counter()
 seen_titles = Counter()
 for vid, t, ch, chId, sec, q in raw:
     if vid in existing_yt: skipped['dup'] += 1; continue
+    if ch in SKIP_CHANNELS: skipped['unverifiable topic channel'] += 1; continue
+    existing_yt.add(vid)
     tl = t.lower()
     if re.search(NON_HINDU, tl): skipped['non-hindu'] += 1; continue
     if re.search(FILM, tl): skipped['film/remix'] += 1; continue
@@ -190,13 +213,14 @@ for vid, t, ch, chId, sec, q in raw:
         singers = [(lid, lname)]
     for i, n in singers:
         if i not in artist_ids and i not in new_artists: new_artists[i] = n
+    lang = lang_of(t, ch, q)
+    cat = category_of(tl)
     base = slug(title)[:48] or f'{deity}-song'
     sid = f'{base}-{vid[:6].lower().replace("_","x").replace("-","x")}'
     while sid in used_ids: sid += 'x'
     used_ids.add(sid)
-    lang = lang_of(t, ch, q)
-    cat = category_of(tl)
-    tags = sorted({w for w in re.findall(r'[a-z]{4,}', tl) if w in {'sabarimala','guruvayur','guruvayoor','attukal','chottanikkara','kodungallur','mookambika','palani','tirupati','shivaratri','navaratri','vishu','onam','janmashtami','ganesh','chaturthi','mandala','makaravilakku','ekadashi','thaipusam','pongal','diwali','karthika','harivarasanam','morning','evening','lullaby','temple','classical','carnatic','folk'}})
+    if ch in SECULAR_LABELS and deity == 'others': skipped['secular festival song'] += 1; continue
+    tags = sorted(collection_tags(t, deity, lang) | {w for w in re.findall(r'[a-z]{4,}', tl) if w in {'sabarimala','guruvayur','guruvayoor','attukal','chottanikkara','kodungallur','mookambika','palani','tirupati','shivaratri','navaratri','vishu','onam','janmashtami','ganesh','chaturthi','mandala','makaravilakku','ekadashi','thaipusam','pongal','diwali','karthika','harivarasanam','morning','evening','lullaby','temple','classical','carnatic','folk'}})
     out.append({
         'id': sid, 'title': title, **({'titleNative': native} if native and native != title else {}),
         'deity': deity, 'artistIds': [i for i, _ in singers], 'language': lang, 'durationSec': int(sec),

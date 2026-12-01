@@ -14,7 +14,7 @@ export interface SearchResults {
 }
 
 export const normalize = (s: string) =>
-  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ')
+  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ').trim();
 
 const tokenize = (s: string) => normalize(s).split(' ').filter(Boolean);
@@ -53,6 +53,15 @@ function fieldScore(qTokens: string[], text: string): number {
   return score;
 }
 
+/** Malayalam words for categories, languages and festival tags so Malayalam queries find them. */
+const ML_WORDS: Record<string, string> = {
+  song: 'ഗാനം ഭക്തിഗാനം പാട്ട്', bhajan: 'ഭജന ഭജൻ', mantra: 'മന്ത്രം ജപം', stotram: 'സ്തോത്രം സ്തുതി', aarti: 'ആരതി',
+  keerthanam: 'കീർത്തനം', suprabhatam: 'സുപ്രഭാതം', malayalam: 'മലയാളം', tamil: 'തമിഴ്', hindi: 'ഹിന്ദി', sanskrit: 'സംസ്കൃതം',
+  telugu: 'തെലുങ്ക്', kannada: 'കന്നഡ', sabarimala: 'ശബരിമല', mandala: 'മണ്ഡലകാലം മണ്ഡലം', vishu: 'വിഷു വിഷുക്കണി',
+  onam: 'ഓണം തിരുവോണം', navaratri: 'നവരാത്രി', shivaratri: 'ശിവരാത്രി', morning: 'പ്രഭാതം രാവിലെ', evening: 'സന്ധ്യ നാമജപം',
+  harivarasanam: 'ഹരിവരാസനം', guruvayur: 'ഗുരുവായൂർ', attukal: 'ആറ്റുകാൽ', chottanikkara: 'ചോറ്റാനിക്കര', mookambika: 'മൂകാംബിക',
+};
+
 const deityText = (d: Deity) => [d.name, d.shortName, d.nativeName, ...d.aliases].join(' ');
 
 function songHaystack(s: Song) {
@@ -62,10 +71,12 @@ function songHaystack(s: Song) {
     deity: d ? deityText(d) : s.deity,
     artist: artistNames(s),
     album: s.albumId ? getAlbum(s.albumId)?.title ?? '' : '',
-    meta: [s.language, s.category, ...s.tags].join(' '),
+    meta: [s.language, s.category, ML_WORDS[s.category] ?? '', ML_WORDS[s.language] ?? '', ...s.tags, ...s.tags.map((t) => ML_WORDS[t] ?? '')].join(' '),
   };
 }
-const songIndex = songs.map((s) => ({ s, h: songHaystack(s) }));
+// Built on first search, not at startup, so the home page doesn't pay for it.
+let songIndexCache: { s: Song; h: ReturnType<typeof songHaystack> }[] | null = null;
+const getSongIndex = () => (songIndexCache ??= songs.map((s) => ({ s, h: songHaystack(s) })));
 
 export function search(query: string, limit = 50): SearchResults {
   const q = tokenize(query);
@@ -73,7 +84,7 @@ export function search(query: string, limit = 50): SearchResults {
   if (!q.length) return empty;
 
   // Song scoring: a song matches if *all* query tokens appear across its fields.
-  const scored = songIndex
+  const scored = getSongIndex()
     .map(({ s, h }) => {
       const all = [h.title, h.deity, h.artist, h.album, h.meta].join(' ');
       const any = fieldScore(q, all);
@@ -92,7 +103,7 @@ export function search(query: string, limit = 50): SearchResults {
   const res: SearchResults = {
     songs: scored.slice(0, limit).map((x) => x.s),
     deities: rank(deities, deityText),
-    playlists: rank(playlists, (p) => `${p.title} ${p.description} ${p.mood ?? ''}`),
+    playlists: rank(playlists, (p) => `${p.title} ${p.titleMl ?? ''} ${p.description} ${p.descriptionMl ?? ''} ${p.mood ?? ''} ${(p.rule?.tags ?? []).join(' ')}`),
     artists: rank(artists, (a) => a.name),
     albums: rank(albums, (a) => a.title),
     languages: rank(languages, (l) => `${l.name} ${l.nativeName}`),
