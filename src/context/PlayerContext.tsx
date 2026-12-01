@@ -1,7 +1,7 @@
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode,
 } from 'react';
-import { artistNames, coverFor, getSong } from '../services/catalog';
+import { artistNames, coverFor, getSong, resolveSongId } from '../services/catalog';
 import { AudioEngine } from '../services/player/audioEngine';
 import { YouTubeEngine } from '../services/player/youtubeEngine';
 import type { EngineCallbacks, PlaybackEngine } from '../services/player/types';
@@ -10,6 +10,7 @@ import type { Song } from '../types/catalog';
 import { useLibrary } from './LibraryContext';
 import { useToast } from './ToastContext';
 import { useLocale } from './LocaleContext';
+import type { StringKey } from '../i18n/strings';
 
 export type RepeatMode = 'off' | 'all' | 'one';
 export type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
@@ -56,6 +57,11 @@ interface Persisted {
   queue: string[]; index: number; position: number; volume: number; muted: boolean; repeat: RepeatMode; shuffle: boolean;
 }
 const PERSIST_KEY = 'player:v1';
+/** Songs whose video YouTube refused to play (removed, private, embedding disabled). Re-checked after 3 days. */
+const UNAVAILABLE_KEY = 'unavailable:v1';
+const UNAVAILABLE_TTL = 3 * 24 * 3600 * 1000;
+/** If a song is still "loading" after this long, stop pretending and ask the listener to tap play. */
+const LOADING_TIMEOUT = 15_000;
 
 function shuffled<T>(arr: T[]): T[] {
   const a = arr.slice();
@@ -95,6 +101,8 @@ export interface PlayerApi extends State {
   /** Sleep timer: pause after N minutes, or at the end of the current song. */
   sleep: SleepState;
   setSleep: (mode: 'off' | 'end' | number) => void;
+  /** True when YouTube recently refused to play this song on other websites. */
+  isUnavailable: (id: string) => boolean;
 }
 
 interface TimeState { currentTime: number; duration: number }
@@ -115,7 +123,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const sleepRef = useRef(sleep);
   sleepRef.current = sleep;
   const saved = useRef(readJSON<Partial<Persisted>>(PERSIST_KEY, {})).current;
-  const validQueue = (saved.queue ?? []).filter((id) => getSong(id));
+  const validQueue = [...new Set((saved.queue ?? []).filter((id) => getSong(id)).map(resolveSongId))];
 
   const [state, dispatch] = useReducer(reducer, {
     queue: validQueue,
@@ -151,6 +159,22 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const recordedRef = useRef<string | null>(null);
   const advanceRef = useRef<(auto: boolean) => void>(() => {});
   const errorTimer = useRef<number | undefined>(undefined);
+  const loadingTimer = useRef<number | undefined>(undefined);
+  const [unavailable, setUnavailable] = useState<Record<string, number>>(() => {
+    const now = Date.now();
+    return Object.fromEntries(Object.entries(readJSON<Record<string, number>>(UNAVAILABLE_KEY, {})).filter(([, at]) => now - at < UNAVAILABLE_TTL));
+  });
+  const unavailableRef = useRef(unavailable);
+  unavailableRef.current = unavailable;
+  const markUnavailable = useCallback((id: string, bad: boolean) => {
+    setUnavailable((u) => {
+      if (bad === id in u) return u;
+      const next = { ...u };
+      if (bad) next[id] = Date.now(); else delete next[id];
+      writeJSON(UNAVAILABLE_KEY, next);
+      return next;
+    });
+  }, []);
 
   const callbacks = useCallback((kind: 'youtube' | 'audio'): EngineCallbacks => ({
     onState: (st) => {
@@ -168,6 +192,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       dispatch({ type: 'status', status: st });
       if (st === 'playing') {
         const id = loadedIdRef.current;
+        if (id) markUnavailable(id, false);
         if (id && recordedRef.current !== id) { recordedRef.current = id; library.addRecent(id); }
       }
     },
@@ -175,17 +200,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       if (activeRef.current?.kind !== kind) return;
       setTime({ currentTime, duration: Number.isFinite(duration) ? duration : 0 });
     },
-    onError: (message) => {
+    onError: (key, _recoverable, permanent) => {
       if (activeRef.current?.kind !== kind) return;
+      const message = tRef.current(key as StringKey);
+      if (permanent && loadedIdRef.current) markUnavailable(loadedIdRef.current, true);
       dispatch({ type: 'status', status: 'error', error: message });
       const s = stateRef.current;
       const hasNext = s.index < s.queue.length - 1 || s.repeat === 'all';
-      toast(hasNext ? `${message} Skipping to the next song…` : message, 'error');
+      toast(hasNext ? `${message} ${tRef.current('player.skipping')}` : message, 'error');
       window.clearTimeout(errorTimer.current);
       if (hasNext && s.queue.length > 1) errorTimer.current = window.setTimeout(() => advanceRef.current(true), 2500);
     },
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [library.addRecent, toast]);
+  }), [library.addRecent, toast, markUnavailable]);
 
   const getEngine = useCallback((kind: 'youtube' | 'audio'): PlaybackEngine | null => {
     if (kind === 'audio') {
@@ -202,9 +229,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const loadSong = useCallback((song: Song, autoplay: boolean, startAt = 0) => {
     window.clearTimeout(errorTimer.current);
     const kind = sourceOf(song);
-    if (!kind) { dispatch({ type: 'status', status: 'error', error: 'No playable source for this song yet.' }); return; }
+    if (!kind) { dispatch({ type: 'status', status: 'error', error: tRef.current('player.err.noSource') }); return; }
     const engine = getEngine(kind);
-    if (!engine) { dispatch({ type: 'status', status: 'error', error: 'Player is still starting – please try again.' }); return; }
+    if (!engine) { dispatch({ type: 'status', status: 'error', error: tRef.current('player.err.starting') }); return; }
     if (activeRef.current && activeRef.current !== engine) activeRef.current.stop();
     activeRef.current = engine;
     engine.setVolume(stateRef.current.volume);
@@ -234,6 +261,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       return;
     }
     let nextIndex = s.index + 1;
+    // skip songs YouTube already refused to play, when moving on automatically
+    while (auto && nextIndex < s.queue.length && unavailableRef.current[s.queue[nextIndex]]) nextIndex++;
     if (nextIndex >= s.queue.length) {
       if (s.repeat === 'all') nextIndex = 0;
       else {
@@ -359,7 +388,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const id = idOf(song);
     if (!s.queue.length) { playQueue([id]); return; }
     dispatch({ type: 'setQueue', queue: [...s.queue, id], index: s.index });
-    toast('Added to queue', 'success');
+    toast(tRef.current('player.addedToQueue'), 'success');
   }, [playQueue, toast]);
 
   const playNext = useCallback((song: Song | string) => {
@@ -369,7 +398,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const q = s.queue.slice();
     q.splice(s.index + 1, 0, id);
     dispatch({ type: 'setQueue', queue: q, index: s.index });
-    toast('Will play next', 'success');
+    toast(tRef.current('player.willPlayNext'), 'success');
   }, [playQueue, toast]);
 
   const removeFromQueue = useCallback((i: number) => {
@@ -416,6 +445,21 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const song = getSong(s.queue[s.index]);
     if (song) loadSong(song, true);
   }, [loadSong]);
+
+  // ---- loading watchdog ---------------------------------------------------
+  // Browsers can block autoplay, or a slow connection can stall the video.
+  // Never show a spinner forever: after a while, pause and ask for a tap.
+  useEffect(() => {
+    window.clearTimeout(loadingTimer.current);
+    if (state.status !== 'loading') return;
+    loadingTimer.current = window.setTimeout(() => {
+      if (stateRef.current.status !== 'loading') return;
+      activeRef.current?.pause();
+      dispatch({ type: 'status', status: 'paused' });
+      toast(tRef.current('player.tapToStart'), 'info');
+    }, LOADING_TIMEOUT);
+    return () => window.clearTimeout(loadingTimer.current);
+  }, [state.status, state.index, toast]);
 
   // ---- persistence -------------------------------------------------------
   useEffect(() => {
@@ -503,7 +547,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setNowPlayingOpen: (open) => dispatch({ type: 'ui', patch: { nowPlayingOpen: open } }),
     setQueueOpen: (open) => dispatch({ type: 'ui', patch: { queueOpen: open } }),
     registerVideoHost, retry, sleep, setSleep,
-  }), [sleep, setSleep, state, current, source, playSong, playQueue, togglePlay, play, pause, advance, prev, seek, setVolume,
+    isUnavailable: (id: string) => id in unavailable,
+  }), [unavailable, sleep, setSleep, state, current, source, playSong, playQueue, togglePlay, play, pause, advance, prev, seek, setVolume,
     toggleMute, cycleRepeat, toggleShuffle, addToQueue, playNext, removeFromQueue, moveInQueue, clearUpcoming,
     jumpTo, setVideoHidden, registerVideoHost, retry]);
 

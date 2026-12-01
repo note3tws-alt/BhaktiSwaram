@@ -1,9 +1,11 @@
-import songsJson from '../content/songs.json';
+// Loaded as text and parsed once: a JSON string parses much faster than a large JS object literal.
+import songsText from '../content/songs.json?raw';
 import deitiesJson from '../content/deities.json';
 import artistsJson from '../content/artists.json';
 import albumsJson from '../content/albums.json';
 import playlistsJson from '../content/playlists.json';
 import languagesJson from '../content/languages.json';
+import aliasesJson from '../content/song-aliases.json';
 import type {
   Album, Artist, CollectionRule, Deity, DeitySlug, Language, LanguageCode, Playlist, Song,
 } from '../types/catalog';
@@ -19,7 +21,8 @@ const withDefaults = (s: RawSong): Song => ({
   ...s,
   license: s.license ?? (s.sourceChannel ? `Streamed via YouTube's official embedded player from the ${s.sourceChannel} channel. All rights belong to the owner.` : undefined),
 });
-const allSongs = (songsJson.songs as RawSong[]).map(withDefaults).filter((s) => s.published && (s.youtubeId || s.audioUrl));
+const songsJson = JSON.parse(songsText) as { songs: RawSong[] };
+const allSongs = songsJson.songs.map(withDefaults).filter((s) => s.published && (s.youtubeId || s.audioUrl));
 export const deities = (deitiesJson.deities as Deity[]).slice().sort((a, b) => a.order - b.order);
 export const artists = artistsJson.artists as Artist[];
 export const albums = albumsJson.albums as Album[];
@@ -32,7 +35,10 @@ const artistMap = new Map(artists.map((a) => [a.id, a]));
 const albumMap = new Map(albums.map((a) => [a.id, a]));
 
 export const songs = allSongs;
-export const getSong = (id: string) => songMap.get(id);
+const aliases = aliasesJson.aliases as Record<string, string>;
+/** Current id for a song id that may have been merged into another (duplicate clean-up). */
+export const resolveSongId = (id: string) => (songMap.has(id) ? id : aliases[id] ?? id);
+export const getSong = (id: string) => songMap.get(id) ?? songMap.get(aliases[id]);
 export const getDeity = (slug: string) => deityMap.get(slug as DeitySlug);
 export const getArtist = (id: string) => artistMap.get(id);
 export const getAlbum = (id: string) => albumMap.get(id);
@@ -50,10 +56,21 @@ export function collectionsForDeity(slug: string, limit = 6) {
     .map((x) => x.p);
 }
 
-export const artistNames = (song: Song) =>
-  song.artistIds.map((id) => getArtist(id)?.name ?? id).join(', ');
+let displayLocale: 'en' | 'ml' = 'en';
+/** Set by LocaleProvider so singer names follow the language switch. */
+export const setDisplayLocale = (l: 'en' | 'ml') => { displayLocale = l; };
+const artistLabel = (id: string) => {
+  const a = getArtist(id);
+  return a ? (displayLocale === 'ml' && a.nativeName ? a.nativeName : a.name) : id;
+};
+export const artistNames = (song: Song) => song.artistIds.map(artistLabel).join(', ');
 
-export const byPopularity = (a: Song, b: Song) => b.plays - a.plays;
+/** Malayalam first, then Sanskrit, then other languages – BhaktiSwaram is a Malayalam-first site. */
+const LANG_RANK: Record<string, number> = { malayalam: 0, sanskrit: 1 };
+const langRank = (s: Song) => LANG_RANK[s.language] ?? 2;
+/** Editorial order: hand-picked weight (plays), Malayalam first, featured first; otherwise catalog order. */
+export const byPopularity = (a: Song, b: Song) =>
+  b.plays - a.plays || langRank(a) - langRank(b) || Number(b.featured) - Number(a.featured);
 export const byNewest = (a: Song, b: Song) => b.addedAt.localeCompare(a.addedAt);
 
 export function matchRule(song: Song, rule: CollectionRule): boolean {

@@ -25,6 +25,7 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
   const isCurrent = player.current?.id === song.id;
   const isPlaying = isCurrent && player.status === 'playing';
   const isLoading = isCurrent && player.status === 'loading';
+  const unavailable = player.isUnavailable(song.id) && !(isCurrent && player.status === 'playing');
   const deity = getDeity(song.deity);
   const lang = getLanguage(song.language);
   const L = useLocale();
@@ -54,6 +55,11 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
             {title}
           </Link>
           {song.youtubeId && <TvMinimalPlay size={14} className="shrink-0 text-muted" aria-label="Plays from YouTube" />}
+          {unavailable && (
+            <span title={L.t('song.unavailableHint')} className="shrink-0 rounded-full bg-sand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted">
+              {L.t('song.unavailable')}
+            </span>
+          )}
         </div>
         <p className="truncate text-sm text-muted">
           {artistNames(song)}

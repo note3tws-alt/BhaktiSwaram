@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { en, ml, type StringKey } from '../i18n/strings';
 import { readJSON, writeJSON } from '../services/storage';
 import type { Deity, Playlist, Song } from '../types/catalog';
+import { setDisplayLocale } from '../services/catalog';
 
 export type Locale = 'en' | 'ml';
 const KEY = 'locale:v1';
@@ -39,6 +40,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const api = useMemo<LocaleApi>(() => {
     const isMl = locale === 'ml';
+    setDisplayLocale(locale);
     return {
       locale,
       setLocale,

@@ -81,6 +81,8 @@ export interface Deity {
 export interface Artist {
   id: string;
   name: string;
+  /** Name in Malayalam script, for display and search. */
+  nativeName?: string;
   /** A record label or channel, used when the singer isn't named in the upload. */
   label?: boolean;
   bio?: string;

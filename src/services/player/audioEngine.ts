@@ -21,7 +21,7 @@ export class AudioEngine implements PlaybackEngine {
     });
     el.addEventListener('error', () => {
       if (!el.getAttribute('src')) return;
-      cb.onError('This track could not be loaded. Check your connection or try another song.', true);
+      cb.onError('player.err.audio', true);
     });
     this.el = el;
   }
@@ -37,7 +37,7 @@ export class AudioEngine implements PlaybackEngine {
   play() {
     this.el.play().catch((err: DOMException) => {
       if (err.name === 'NotAllowedError') this.cb.onState('paused'); // autoplay blocked – wait for a tap
-      else if (err.name !== 'AbortError') this.cb.onError('Playback failed. Please try again.', true);
+      else if (err.name !== 'AbortError') this.cb.onError('player.err.generic', true);
     });
   }
   pause() { this.el.pause(); }

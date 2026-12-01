@@ -54,7 +54,23 @@ Requires Node 20+ (Netlify uses Node 22).
 4. **Environment variable** (Site configuration → Environment variables): set `VITE_SITE_URL` to your live URL, e.g. `https://bhaktiswaram.com` (no trailing slash). It is used for canonical URLs, Open Graph tags and the sitemap. Redeploy after changing it.
 5. After the first deploy, submit `https://<your-domain>/sitemap.xml` in Google Search Console.
 
+## Deploying to Hostinger (shared / Single Web Hosting)
+
+Shared hosting can't run `npm run build`, so the built site is published to a separate
+branch, **`hostinger`**, that contains only ready-to-serve files plus an `.htaccess`
+(page routing, 301s for merged songs, caching, compression and security headers – the
+Apache/LiteSpeed equivalent of `netlify.toml`).
+
+1. hPanel → **Websites → Manage → Advanced → Git**.
+2. Repository: `https://github.com/note3tws-alt/BhaktiSwaram.git`, Branch: `hostinger`, Directory: leave empty (`public_html`, which must be empty the first time).
+3. **Create**, then **Deploy**. Turn on **Auto Deployment** and add the webhook URL it shows to GitHub (repo → Settings → Webhooks) to update on every push.
+
+To refresh the branch after changing content: `npm run build`, then copy `dist/` (including `.htaccess`) into the `hostinger` branch and push.
+Set `VITE_SITE_URL` to your domain when building if Hostinger becomes the main address.
+
 ## Adding songs
+
+> Full field reference, the clean-up script and collection rules are in **[CONTENT.md](CONTENT.md)**.
 
 All content lives in `src/content/*.json`. Components never hard-code songs.
 

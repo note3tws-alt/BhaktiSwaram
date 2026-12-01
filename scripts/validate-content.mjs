@@ -20,6 +20,9 @@ const albumSet = new Set(albums.map((a) => a.id));
 const langSet = new Set(languages.map((l) => l.code));
 const categories = new Set(['song', 'bhajan', 'mantra', 'stotram', 'aarti', 'keerthanam', 'suprabhatam']);
 const ids = new Set();
+const videoIds = new Map();
+const titleKeys = new Map();
+const { aliases = {} } = existsSync(new URL('../src/content/song-aliases.json', import.meta.url)) ? load('song-aliases') : {};
 
 for (const s of songs) {
   const where = `song "${s.id}"`;
@@ -35,6 +38,16 @@ for (const s of songs) {
   if (s.albumId && !albumSet.has(s.albumId)) errors.push(`${where}: unknown album "${s.albumId}"`);
   if (!(s.durationSec > 0)) errors.push(`${where}: durationSec must be > 0`);
   if (s.youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(s.youtubeId)) errors.push(`${where}: youtubeId must be the 11-character video ID (not a full URL)`);
+  if (s.youtubeId) {
+    if (videoIds.has(s.youtubeId)) errors.push(`${where}: same YouTube video as "${videoIds.get(s.youtubeId)}" (duplicate)`);
+    videoIds.set(s.youtubeId, s.id);
+  }
+  if (aliases[s.id]) errors.push(`${where}: this id is an alias of "${aliases[s.id]}" in song-aliases.json – pick a new id`);
+  if (/^\s*sung\s+by\b/i.test(s.title ?? '')) errors.push(`${where}: title "${s.title}" is a singer credit, not a song title`);
+  const tk = `${(s.title ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}|${s.deity}`;
+  const twin = titleKeys.get(tk);
+  if (twin && Math.abs(twin.durationSec - s.durationSec) <= 12) warn.push(`${where}: looks like a duplicate of "${twin.id}" (same title, deity and length) – run npm run clean:catalog`);
+  titleKeys.set(tk, s);
   if (!s.youtubeId && !s.audioUrl) warn.push(`${where}: no youtubeId or audioUrl – it will be hidden`);
   if (s.audioUrl && s.audioUrl.startsWith('/') && !existsSync(new URL(`../public${s.audioUrl}`, import.meta.url)))
     errors.push(`${where}: audio file public${s.audioUrl} not found`);

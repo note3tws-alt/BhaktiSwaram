@@ -12,7 +12,8 @@ import { Artwork } from '../ui/Artwork';
 type Item = { key: string; label: string; sub: string; img?: string; icon?: typeof ListMusic; action: () => void };
 
 export function SearchOverlay() {
-  const { t } = useLocale();
+  const L = useLocale();
+  const { t } = L;
   const { searchOpen, closeSearch } = useUI();
   const lib = useLibrary();
   const player = usePlayer();
@@ -42,18 +43,18 @@ export function SearchOverlay() {
     if (!dq.trim()) return [];
     const r = search(dq, 6);
     return [
-      ...r.deities.slice(0, 2).map((d) => ({ key: `d-${d.slug}`, label: d.name, sub: 'Deity', img: deityThumb(d), action: () => go(`/deities/${d.slug}`) })),
+      ...r.deities.slice(0, 2).map((d) => ({ key: `d-${d.slug}`, label: L.deityName(d), sub: t('search.kind.deity'), img: deityThumb(d), action: () => go(`/deities/${d.slug}`) })),
       ...r.songs.slice(0, 6).map((s) => ({
-        key: `s-${s.id}`, label: s.title, sub: `Song · ${artistNames(s)} · ${getDeity(s.deity)?.shortName}`, img: coverFor(s),
+        key: `s-${s.id}`, label: L.songTitle(s), sub: `${t('search.kind.song')} · ${artistNames(s)} · ${L.deityShort(getDeity(s.deity))}`, img: coverFor(s),
         action: () => { lib.addRecentSearch(dq); player.playSong(s, r.songs); closeSearch(); },
       })),
-      ...r.playlists.slice(0, 2).map((p) => ({ key: `p-${p.slug}`, label: p.title, sub: 'Playlist', icon: ListMusic, img: deityThumb(getDeity(p.theme)), action: () => go(`/playlists/${p.slug}`) })),
-      ...r.artists.slice(0, 2).map((a) => ({ key: `a-${a.id}`, label: a.name, sub: 'Singer', icon: ListMusic, action: () => submit(a.name) })),
-      ...r.albums.slice(0, 2).map((a) => ({ key: `al-${a.id}`, label: a.title, sub: 'Album', icon: ListMusic, action: () => submit(a.title) })),
-      ...r.languages.slice(0, 1).map((l) => ({ key: `l-${l.code}`, label: `${l.name} devotional songs`, sub: 'Language', icon: ListMusic, action: () => go(`/language/${l.code}`) })),
+      ...r.playlists.slice(0, 2).map((p) => ({ key: `p-${p.slug}`, label: L.playlistTitle(p), sub: t('search.kind.collection'), icon: ListMusic, img: deityThumb(getDeity(p.theme)), action: () => go(`/playlists/${p.slug}`) })),
+      ...r.artists.slice(0, 2).map((a) => ({ key: `a-${a.id}`, label: L.locale === 'ml' && a.nativeName ? a.nativeName : a.name, sub: t('search.kind.singer'), icon: ListMusic, action: () => submit(a.name) })),
+      ...r.albums.slice(0, 2).map((a) => ({ key: `al-${a.id}`, label: a.title, sub: t('search.kind.album'), icon: ListMusic, action: () => submit(a.title) })),
+      ...r.languages.slice(0, 1).map((l) => ({ key: `l-${l.code}`, label: L.locale === 'ml' ? `${l.nativeName} ഭക്തിഗാനങ്ങൾ` : `${l.name} devotional songs`, sub: t('search.kind.language'), icon: ListMusic, action: () => go(`/language/${l.code}`) })),
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dq]);
+  }, [dq, L.locale]);
 
   useEffect(() => setActive(0), [dq]);
 

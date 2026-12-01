@@ -18,12 +18,13 @@ export function loadYouTubeApi(): Promise<typeof YT> {
   return apiPromise;
 }
 
+/** Translation keys (src/i18n/strings.ts) for YouTube's error codes. */
 const ERRORS: Record<number, string> = {
-  2: 'This video link is invalid.',
-  5: 'This video cannot be played in your browser.',
-  100: 'This video has been removed or made private on YouTube.',
-  101: 'The owner of this video does not allow it to be played on other websites.',
-  150: 'The owner of this video does not allow it to be played on other websites.',
+  2: 'player.err.invalid',
+  5: 'player.err.browser',
+  100: 'player.err.removed',
+  101: 'player.err.notEmbeddable',
+  150: 'player.err.notEmbeddable',
 };
 
 /**
@@ -64,12 +65,12 @@ export class YouTubeEngine implements PlaybackEngine {
             onStateChange: (e) => this.handleState(e.data),
             onError: (e) => {
               this.stopTimer();
-              this.cb.onError(ERRORS[e.data] ?? 'This video could not be played.', true);
+              this.cb.onError(ERRORS[e.data] ?? 'player.err.generic', true, [2, 100, 101, 150].includes(e.data));
             },
           },
         });
       })
-      .catch(() => this.cb.onError('YouTube could not be reached. Check your connection.', true));
+      .catch(() => this.cb.onError('player.err.offline', true));
     return true;
   }
 

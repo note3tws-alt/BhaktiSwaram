@@ -90,7 +90,7 @@ export function NowPlaying() {
         {p.status === 'error' && (
           <div role="alert" className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-white/10 px-4 py-3 text-sm">
             <span>{p.error}</span>
-            <button onClick={p.retry} className="inline-flex items-center gap-1 font-semibold text-gold-light"><RotateCcw size={15} /> Retry</button>
+            <button onClick={p.retry} className="inline-flex items-center gap-1 font-semibold text-gold-light"><RotateCcw size={15} /> {t('player.retry')}</button>
           </div>
         )}
 

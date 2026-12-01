@@ -156,3 +156,24 @@ html.has-player { --player-h: 64px; }
 html[data-locale="ml"] body { font-family: var(--font-ml); }
 html[data-locale="ml"] h1, html[data-locale="ml"] h2, html[data-locale="ml"] h3 { line-height: 1.3; }
 .ml, [lang="ml"], html[data-locale="ml"] p { overflow-wrap: anywhere; }
+
+/* Static, crawlable page content written at build time (scripts/prerender-seo.mjs).
+   Shown for a moment before the app starts, and to crawlers and no-JS visitors. */
+.ssr-shell { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; color: var(--color-ink, #2a1414); }
+.ssr-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 0; }
+.ssr-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--color-maroon); text-decoration: none; }
+.ssr-logo span { font-family: var(--font-ml); font-size: 0.8rem; color: var(--color-gold-dark, #9a7421); margin-left: 0.25rem; }
+.ssr-header nav { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 600; font-size: 0.9rem; }
+.ssr-header nav a { color: var(--color-maroon); text-decoration: none; }
+.ssr-crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 1rem 0 0; font-size: 0.8rem; color: var(--color-muted, #7a6560); }
+.ssr-crumbs li + li::before { content: '›'; margin-right: 0.4rem; }
+.ssr-crumbs a { color: inherit; }
+.ssr-shell h1 { font-family: var(--font-display); color: var(--color-maroon); font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; margin: 1rem 0 0.75rem; }
+.ssr-intro { max-width: 46rem; line-height: 1.7; overflow-wrap: anywhere; }
+.ssr-shell h2 { font-family: var(--font-display); color: var(--color-maroon); font-size: 1.5rem; margin: 2rem 0 0.75rem; }
+.ssr-shell section ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.ssr-shell section li { overflow-wrap: anywhere; }
+.ssr-shell section a { color: var(--color-maroon); font-weight: 600; text-decoration: none; }
+.ssr-shell section li span { color: var(--color-muted, #7a6560); font-size: 0.8rem; }
+.ssr-footer { margin-top: 3rem; font-size: 0.8rem; color: var(--color-muted, #7a6560); }
+.ssr-noscript { text-align: center; padding: 1rem; }

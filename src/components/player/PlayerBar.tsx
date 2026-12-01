@@ -53,12 +53,13 @@ export function PlayerBar() {
               <span className="truncate text-sm font-semibold">{title}</span>
             </span>
             <span className="block truncate text-xs text-white/60">
-              {p.status === 'error' ? <span className="text-[#ffb4a8]">Couldn’t play – tap retry</span> : artistNames(song)}
+              {p.status === 'error' ? <span className="text-[#ffb4a8]">{L.t('player.couldntPlay')}</span>
+                : p.status === 'loading' ? <span className="text-gold-light">{L.t('empty.loading')}</span> : artistNames(song)}
             </span>
           </span>
         </button>
         {p.status === 'error' ? (
-          <button onClick={p.retry} aria-label="Retry" className="grid size-10 place-items-center rounded-full text-white/80"><RotateCcw size={20} /></button>
+          <button onClick={p.retry} aria-label={L.t('player.retry')} className="grid size-10 place-items-center rounded-full text-white/80"><RotateCcw size={20} /></button>
         ) : (
           <PlayPauseButton size="sm" />
         )}
@@ -77,13 +78,14 @@ export function PlayerBar() {
               <Link to={`/song/${song.id}`} className="truncate font-semibold hover:underline">{title}</Link>
             </div>
             <p className="truncate text-sm text-white/60">
+              {p.status === 'loading' && <span className="text-gold-light">{L.t('empty.loading')} · </span>}
               {artistNames(song)}
               {deity && <> · <Link to={`/deities/${deity.slug}`} className="hover:text-white hover:underline">{L.deityShort(deity)}</Link></>}
             </p>
             {p.status === 'error' && (
               <p className="flex items-center gap-2 truncate text-xs text-[#ffb4a8]" role="alert">
                 {p.error}
-                <button onClick={p.retry} className="underline">Retry</button>
+                <button onClick={p.retry} className="underline">{L.t('player.retry')}</button>
               </p>
             )}
           </div>

@@ -3,7 +3,8 @@ export type EngineState = 'loading' | 'playing' | 'paused' | 'ended';
 export interface EngineCallbacks {
   onState: (state: EngineState) => void;
   onTime: (current: number, duration: number) => void;
-  onError: (message: string, recoverable: boolean) => void;
+  /** `message` is a translation key. `permanent` = the video itself can't be played here (removed, private, embedding off). */
+  onError: (message: string, recoverable: boolean, permanent?: boolean) => void;
 }
 
 /** A playback backend. The player UI never talks to YouTube/audio directly. */

@@ -6,6 +6,7 @@
   "description": "BhaktiSwaram – Kerala devotional music streaming platform",
   "scripts": {
     "dev": "vite",
+    "clean:catalog": "python3 scripts/catalog/clean-catalog.py",
     "build": "npm run validate:content && tsc -b && vite build && vite build --ssr src/seo/meta.ts --outDir .seo-build --emptyOutDir && node scripts/prerender-seo.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Flame, Headphones, Play, Sparkles } from 'lucide-react';
 import {
-  artistNames, collections, hasSinger, coverFor, dailySong, deities, deityPhoto, deityThumb, getDeity, getLanguage, getPlaylist,
+  artistNames, collections, collectionsForDeity, hasSinger, coverFor, dailySong, deities, deityPhoto, deityThumb, getDeity, getLanguage, getPlaylist,
   getSong, languages, playlistSongs, popularSongs, songs, songsByLanguage,
 } from '../services/catalog';
 import { currentSeason } from '../services/seasonal';
@@ -152,6 +152,32 @@ function ContinueListening() {
   );
 }
 
+/** Collections suggested from what this listener plays and saves most (stored only in their browser). */
+function SuggestedForYou() {
+  const lib = useLibrary();
+  const L = useLocale();
+  const { t } = L;
+  const picks = useMemo(() => {
+    const count = new Map<string, number>();
+    const add = (id: string, w: number) => { const s = getSong(id); if (s && s.deity !== 'others') count.set(s.deity, (count.get(s.deity) ?? 0) + w); };
+    lib.recent.slice(0, 30).forEach((r) => add(r.songId, 1));
+    lib.favourites.slice(0, 30).forEach((id) => add(id, 2));
+    const top = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([slug]) => getDeity(slug)!).filter(Boolean);
+    if (!top.length) return null;
+    const lists: Playlist[] = [];
+    for (const d of top.slice(0, 3)) for (const p of collectionsForDeity(d.slug, 3)) if (!lists.includes(p)) lists.push(p);
+    return { deity: top[0], lists: lists.slice(0, 4) };
+  }, [lib.recent, lib.favourites]);
+  if (!picks || !picks.lists.length) return null;
+  return (
+    <Section title={t('home.suggested')} subtitle={t('home.suggestedSub', { deity: L.deityShort(picks.deity) })} eyebrow={t('home.forYou')} id="suggested">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4">
+        {picks.lists.map((p) => <CollectionTile key={p.slug} p={p} />)}
+      </div>
+    </Section>
+  );
+}
+
 /** Large artwork tile for one devotional collection. */
 function CollectionTile({ p, big, className = '' }: { p: Playlist; big?: boolean; className?: string }) {
   const L = useLocale();
@@ -255,6 +281,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <DailyDevotion song={daily} />
         <ContinueListening />
+        <SuggestedForYou />
 
         <Section title={t('home.collections')} subtitle={t('home.collectionsSub')} eyebrow={t('nav.collections')} to="/playlists" linkLabel={t('action.seeAll')} id="collections">
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-5">
@@ -272,13 +299,13 @@ export default function HomePage() {
 
         <SeasonalBanner />
 
-        <Section title={t('home.popular')} subtitle={t('home.popularSub')} eyebrow="Trending" to="/explore" linkLabel={t('action.seeAll')} id="popular">
+        <Section title={t('home.popular')} subtitle={t('home.popularSub')} eyebrow={t('home.trending')} to="/explore" linkLabel={t('action.seeAll')} id="popular">
           <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">
             {popular.map((s) => <SongCard key={s.id} song={s} context={popular} />)}
           </div>
         </Section>
 
-        <Section title={t('home.malayalamBhajans')} subtitle={t('home.malayalamBhajansSub')} eyebrow="Malayalam" to="/playlists/malayalam-bhajans" linkLabel={t('action.seeAll')} id="bhajans">
+        <Section title={t('home.malayalamBhajans')} subtitle={t('home.malayalamBhajansSub')} eyebrow={t('home.malayalamEyebrow')} to="/playlists/malayalam-bhajans" linkLabel={t('action.seeAll')} id="bhajans">
           <div className="rounded-3xl bg-ivory p-2 shadow-card ring-1 ring-sand-dark/60 md:p-4">
             <SongList songs={bhajans.slice(0, 8)} context={bhajans} pageSize={8} />
           </div>

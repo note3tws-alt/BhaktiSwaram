@@ -3,8 +3,8 @@
  * build-time prerender script, so crawlers and users see identical tags.
  */
 import {
-  artistNames, deities, getDeity, getLanguage, languages, playlistSongs, playlists, songs, songsByDeity,
-  songsByLanguage, categoryLabel,
+  artistNames, collections, collectionsForDeity, deities, getDeity, getLanguage, hasSinger, languages, playlistSongs,
+  playlists, popularSongs, relatedSongs, songs, songsByDeity, songsByLanguage, categoryLabel,
 } from '../services/catalog';
 import type { Deity, Language, Playlist, Song } from '../types/catalog';
 import { SITE_NAME, SITE_URL, absUrl } from './site';
@@ -21,7 +21,22 @@ export interface PageMeta {
   h1?: string;
   intro?: string;
   links?: { href: string; label: string }[];
+  /** Extra crawlable sections (h2 + links) rendered into the static HTML. */
+  sections?: { h2: string; links: SeoLink[] }[];
+  /** Visible breadcrumb trail for the static HTML. */
+  crumbs?: [string, string][];
 }
+
+export interface SeoLink { href: string; label: string; meta?: string }
+
+/** ISO 639-1 codes for structured data. */
+export const LANG_ISO: Record<string, string> = { malayalam: 'ml', sanskrit: 'sa', tamil: 'ta', hindi: 'hi', telugu: 'te', kannada: 'kn' };
+const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+const songLink = (s: Song): SeoLink => ({
+  href: `/song/${s.id}`,
+  label: s.titleNative && s.titleNative !== s.title ? `${s.title} (${s.titleNative})` : s.title,
+  meta: [hasSinger(s) ? artistNames(s) : null, mmss(s.durationSec)].filter(Boolean).join(' · '),
+});
 
 const iso = (sec: number) => `PT${Math.floor(sec / 60)}M${Math.round(sec % 60)}S`;
 
@@ -32,11 +47,13 @@ const breadcrumb = (items: [string, string][]) => ({
 
 const recording = (s: Song) => ({
   '@type': 'MusicRecording', name: s.title, url: absUrl(`/song/${s.id}`), duration: iso(s.durationSec),
-  byArtist: { '@type': 'MusicGroup', name: artistNames(s) }, inLanguage: s.language,
+  byArtist: { '@type': hasSinger(s) ? 'Person' : 'MusicGroup', name: artistNames(s) }, inLanguage: LANG_ISO[s.language] ?? s.language,
   genre: 'Devotional', ...(s.youtubeId ? { sameAs: `https://www.youtube.com/watch?v=${s.youtubeId}` } : {}),
 });
 
-const songLinks = (list: Song[]) => list.slice(0, 30).map((s) => ({ href: `/song/${s.id}`, label: s.title }));
+const songLinks = (list: Song[], n = 30) => list.slice(0, n).map(songLink);
+const deityLinks = () => deities.filter((d) => d.slug !== 'others').map((d) => ({ href: `/deities/${d.slug}`, label: `${d.name} (${d.nativeName})` }));
+const collectionLinks = (list: Playlist[] = collections) => list.map((p) => ({ href: `/playlists/${p.slug}`, label: p.titleMl ? `${p.title} (${p.titleMl})` : p.title }));
 
 export function homeMeta(): PageMeta {
   return {
@@ -45,7 +62,11 @@ export function homeMeta(): PageMeta {
     path: '/',
     h1: 'Let Devotion Fill Your Day.',
     intro: 'Discover Malayalam devotional songs, bhajans and divine melodies. മലയാളം ഭക്തിഗാനങ്ങളും ഭജനകളും ഒരിടത്ത്.',
-    links: [...deities.map((d) => ({ href: `/deities/${d.slug}`, label: `${d.shortName} devotional songs` })), ...playlists.map((p) => ({ href: `/playlists/${p.slug}`, label: p.title }))],
+    sections: [
+      { h2: 'Devotional songs by deity', links: deityLinks() },
+      { h2: 'Devotional collections', links: collectionLinks() },
+      { h2: 'Popular devotional songs', links: songLinks(popularSongs(20)) },
+    ],
     jsonLd: [
       {
         '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/',
@@ -66,7 +87,12 @@ export function deityMeta(d: Deity): PageMeta {
     image: `/og/${d.slug}.jpg`,
     h1: `${d.name} Devotional Songs`,
     intro: `${d.intro}${d.introMl ? ` ${d.introMl}` : ''}`,
-    links: songLinks(list),
+    crumbs: [['Home', '/'], ['Gods & Deities', '/deities'], [d.name, `/deities/${d.slug}`]],
+    sections: [
+      { h2: `Popular ${d.shortName} songs`, links: songLinks(list, 40) },
+      { h2: `${d.shortName} collections`, links: collectionLinks(collectionsForDeity(d.slug)) },
+      { h2: 'Other deities', links: deityLinks().filter((l) => l.href !== `/deities/${d.slug}`) },
+    ],
     jsonLd: [
       {
         '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${d.name} Devotional Songs`, description: d.seoDescription,
@@ -84,7 +110,8 @@ export function deitiesMeta(): PageMeta {
     description: 'Browse devotional songs by deity: Lord Ayyappa, Ganapathi, Krishna, Shiva, Devi, Murugan, Vishnu, Rama, Hanuman and more. Malayalam bhakti songs, bhajans and mantras.',
     path: '/deities', h1: 'Gods & Deities',
     intro: 'Every deity has a dedicated home for songs, bhajans, mantras and curated playlists.',
-    links: deities.map((d) => ({ href: `/deities/${d.slug}`, label: d.name })),
+    crumbs: [['Home', '/'], ['Gods & Deities', '/deities']],
+    sections: [{ h2: 'Deities', links: deityLinks() }],
     jsonLd: [breadcrumb([['Home', '/'], ['Gods & Deities', '/deities']])],
   };
 }
@@ -93,7 +120,13 @@ export function exploreMeta(): PageMeta {
   return {
     title: 'Explore Devotional Music – Malayalam Bhakti Songs, Bhajans & Mantras',
     description: 'Explore Malayalam bhakti songs, Hindu devotional songs, bhajans, mantras and aartis. Filter by deity, language and category to find the perfect devotional music.',
-    path: '/explore', h1: 'Explore Devotional Music', links: songLinks(songs),
+    path: '/explore', h1: 'Explore Devotional Music',
+    intro: 'Filter devotional songs by deity, language and type – bhajans, mantras, stotrams, aartis and keerthanams.',
+    sections: [
+      { h2: 'Languages', links: languages.map((l) => ({ href: `/language/${l.code}`, label: `${l.name} devotional songs` })) },
+      { h2: 'Deities', links: deityLinks() },
+      { h2: 'Songs', links: songLinks(songs, 40) },
+    ],
   };
 }
 
@@ -101,8 +134,13 @@ export function playlistsMeta(): PageMeta {
   return {
     title: 'Devotional Collections – Sabarimala, Vishu, Onam, Navaratri & Mantras',
     description: 'Malayalam devotional collections: Morning Devotion, Evening Prayer, Sabarimala and Mandala Kalam specials, Malayalam bhajans, mantras, Vishu, Onam, Navaratri and Shivaratri songs.',
-    path: '/playlists', h1: 'Devotional Playlists',
-    links: playlists.map((p) => ({ href: `/playlists/${p.slug}`, label: p.title })),
+    path: '/playlists', h1: 'Devotional Collections',
+    intro: 'Hand-built collections for every part of the devotional year, from daily prayer to Sabarimala, Vishu, Onam, Navaratri and Shivaratri.',
+    crumbs: [['Home', '/'], ['Collections', '/playlists']],
+    sections: [
+      { h2: 'Collections', links: collectionLinks() },
+      { h2: 'Playlists', links: collectionLinks(playlists.filter((p) => p.kind !== 'collection')) },
+    ],
   };
 }
 
@@ -112,10 +150,15 @@ export function playlistMeta(p: Playlist): PageMeta {
     title: p.seoTitle ?? `${p.title} – Devotional Songs`,
     description: `${p.seoDescription ?? p.description} ${list.length} songs on BhaktiSwaram.`,
     path: `/playlists/${p.slug}`, image: `/og/${p.theme}.jpg`, type: 'music.playlist',
-    h1: p.title, intro: `${p.description}${p.descriptionMl ? ` ${p.descriptionMl}` : ''}`, links: songLinks(list),
+    h1: p.title, intro: `${p.description}${p.descriptionMl ? ` ${p.descriptionMl}` : ''}`,
+    crumbs: [['Home', '/'], ['Collections', '/playlists'], [p.title, `/playlists/${p.slug}`]],
+    sections: [
+      { h2: `Songs in ${p.title}`, links: songLinks(list, 50) },
+      { h2: 'More collections', links: collectionLinks().filter((l) => l.href !== `/playlists/${p.slug}`) },
+    ],
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'MusicPlaylist', name: p.title, description: p.description, url: absUrl(`/playlists/${p.slug}`), numTracks: list.length, track: list.slice(0, 20).map(recording) },
-      breadcrumb([['Home', '/'], ['Playlists', '/playlists'], [p.title, `/playlists/${p.slug}`]]),
+      breadcrumb([['Home', '/'], ['Collections', '/playlists'], [p.title, `/playlists/${p.slug}`]]),
     ],
   };
 }
@@ -124,7 +167,9 @@ export function languageMeta(l: Language): PageMeta {
   return {
     title: `${l.name} Devotional Songs – ${l.name} Bhakti Songs & Bhajans`,
     description: `${l.description} Listen to ${l.name} devotional songs for Ayyappa, Ganapathi, Krishna, Shiva, Devi and more on BhaktiSwaram.`,
-    path: `/language/${l.code}`, h1: `${l.name} Devotional Songs`, intro: l.description, links: songLinks(songsByLanguage(l.code)),
+    path: `/language/${l.code}`, h1: `${l.name} Devotional Songs`, intro: l.description,
+    crumbs: [['Home', '/'], ['Explore', '/explore'], [l.name, `/language/${l.code}`]],
+    sections: [{ h2: `${l.name} songs`, links: songLinks(songsByLanguage(l.code), 50) }, { h2: 'Deities', links: deityLinks() }],
     jsonLd: [breadcrumb([['Home', '/'], ['Explore', '/explore'], [l.name, `/language/${l.code}`]])],
   };
 }
@@ -136,7 +181,17 @@ export function songMeta(s: Song): PageMeta {
     title: `${s.title}${s.titleNative && s.titleNative !== s.title ? ` (${s.titleNative})` : ''} – ${d?.shortName ?? ''} Devotional ${categoryLabel[s.category] ?? 'Song'}, ${lang}`,
     description: `Listen to ${s.title}, a ${lang} ${d?.shortName ?? ''} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()} by ${artistNames(s)}, streamed from the official ${s.sourceChannel ?? 'YouTube'} channel on BhaktiSwaram.`,
     path: `/song/${s.id}`, image: s.youtubeId ? `https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg` : `/og/${s.deity}.jpg`, type: 'music.song',
-    h1: s.title, intro: `${d?.name} · ${artistNames(s)} · ${lang}`,
+    h1: s.titleNative && s.titleNative !== s.title ? `${s.title} (${s.titleNative})` : s.title,
+    intro: [
+      `${s.title} is a ${lang} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()} for ${d?.name ?? 'the Divine'}${hasSinger(s) ? `, sung by ${artistNames(s)}` : ''}.`,
+      `Length ${mmss(s.durationSec)}. It plays here through YouTube's official embedded player from the ${s.sourceChannel ?? 'uploader\'s'} channel; all rights belong to the owner.`,
+      d ? d.intro : '',
+    ].join(' '),
+    crumbs: [['Home', '/'], [d?.name ?? 'Deities', `/deities/${s.deity}`], [s.title, `/song/${s.id}`]],
+    sections: [
+      { h2: 'Related devotional songs', links: songLinks(relatedSongs(s, 12)) },
+      ...(d ? [{ h2: `More from ${d.name}`, links: [{ href: `/deities/${d.slug}`, label: `All ${d.shortName} devotional songs` }, ...collectionLinks(collectionsForDeity(d.slug, 3))] }] : []),
+    ],
     noindex: false,
     jsonLd: [
       { '@context': 'https://schema.org', ...recording(s) },

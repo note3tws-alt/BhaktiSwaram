@@ -1,6 +1,7 @@
 import {
-  albums, artistNames, artists, deities, getAlbum, getDeity, languages, playlists, songs,
+  albums, artists, deities, getAlbum, getArtist, getDeity, languages, playlists, songs,
 } from './catalog';
+import { phoneticKey } from './phonetic';
 import type { Album, Artist, Deity, Language, Playlist, Song } from '../types/catalog';
 
 export interface SearchResults {
@@ -69,26 +70,35 @@ function songHaystack(s: Song) {
   return {
     title: [s.title, s.titleNative ?? ''].join(' '),
     deity: d ? deityText(d) : s.deity,
-    artist: artistNames(s),
+    artist: s.artistIds.map((id) => { const a = getArtist(id); return a ? `${a.name} ${a.nativeName ?? ''}` : id; }).join(' '),
     album: s.albumId ? getAlbum(s.albumId)?.title ?? '' : '',
     meta: [s.language, s.category, ML_WORDS[s.category] ?? '', ML_WORDS[s.language] ?? '', ...s.tags, ...s.tags.map((t) => ML_WORDS[t] ?? '')].join(' '),
   };
 }
 // Built on first search, not at startup, so the home page doesn't pay for it.
-let songIndexCache: { s: Song; h: ReturnType<typeof songHaystack> }[] | null = null;
-const getSongIndex = () => (songIndexCache ??= songs.map((s) => ({ s, h: songHaystack(s) })));
+let songIndexCache: { s: Song; h: ReturnType<typeof songHaystack>; phon: string; phonTitle: string }[] | null = null;
+const getSongIndex = () => (songIndexCache ??= songs.map((s) => {
+  const h = songHaystack(s);
+  // Phonetic form of title, deity and singer, so Malayalam-script queries find English titles and vice versa.
+  return { s, h, phon: phoneticKey([h.title, h.deity, h.artist].join(' ')), phonTitle: phoneticKey(h.title) };
+}));
 
 export function search(query: string, limit = 50): SearchResults {
   const q = tokenize(query);
+  const qPhon = phoneticKey(query).split(' ').filter((t) => t.length > 1);
   const empty = { songs: [], deities: [], playlists: [], artists: [], albums: [], languages: [], total: 0 };
   if (!q.length) return empty;
 
   // Song scoring: a song matches if *all* query tokens appear across its fields.
   const scored = getSongIndex()
-    .map(({ s, h }) => {
+    .map(({ s, h, phon, phonTitle }) => {
       const all = [h.title, h.deity, h.artist, h.album, h.meta].join(' ');
       const any = fieldScore(q, all);
-      if (!any) return null;
+      if (!any) {
+        // fall back to sound-alike matching (Malayalam ↔ Manglish spellings)
+        const p = qPhon.length ? fieldScore(qPhon, phon) : 0;
+        return p ? { s, score: p + fieldScore(qPhon, phonTitle) * 3 + s.plays / 100000 } : null;
+      }
       const score = fieldScore(q, h.title) * 5 + fieldScore(q, h.deity) * 4 + fieldScore(q, h.artist) * 3 +
         fieldScore(q, h.album) * 3 + fieldScore(q, h.meta) * 2 + any + s.plays / 100000;
       return { s, score };
@@ -104,7 +114,7 @@ export function search(query: string, limit = 50): SearchResults {
     songs: scored.slice(0, limit).map((x) => x.s),
     deities: rank(deities, deityText),
     playlists: rank(playlists, (p) => `${p.title} ${p.titleMl ?? ''} ${p.description} ${p.descriptionMl ?? ''} ${p.mood ?? ''} ${(p.rule?.tags ?? []).join(' ')}`),
-    artists: rank(artists, (a) => a.name),
+    artists: rank(artists, (a) => `${a.name} ${a.nativeName ?? ''}`),
     albums: rank(albums, (a) => a.title),
     languages: rank(languages, (l) => `${l.name} ${l.nativeName}`),
     total: 0,

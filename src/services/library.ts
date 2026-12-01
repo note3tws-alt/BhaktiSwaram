@@ -1,4 +1,7 @@
 import { readJSON, writeJSON } from './storage';
+import { resolveSongId } from './catalog';
+
+const uniq = (ids: string[]) => [...new Set(ids.map(resolveSongId))];
 
 export interface UserPlaylist {
   id: string;
@@ -34,8 +37,17 @@ export const LIBRARY_KEY = 'library:v1';
 
 export class LocalLibraryRepository implements LibraryRepository {
   load(): LibraryData {
-    const data = readJSON<Partial<LibraryData>>(LIBRARY_KEY, {});
-    return { ...EMPTY_LIBRARY, ...data };
+    const data = { ...EMPTY_LIBRARY, ...readJSON<Partial<LibraryData>>(LIBRARY_KEY, {}) };
+    // Songs merged during duplicate clean-up keep working under their new id.
+    const seen = new Set<string>();
+    return {
+      ...data,
+      favourites: uniq(data.favourites),
+      recent: data.recent
+        .map((r) => ({ ...r, songId: resolveSongId(r.songId) }))
+        .filter((r) => !seen.has(r.songId) && seen.add(r.songId)),
+      playlists: data.playlists.map((p) => ({ ...p, songIds: uniq(p.songIds) })),
+    };
   }
   save(data: LibraryData) {
     writeJSON(LIBRARY_KEY, data);
