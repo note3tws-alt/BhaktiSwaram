@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LoaderCircle, Pause, Play, TvMinimalPlay } from 'lucide-react';
 import type { Song } from '../../types/catalog';
@@ -69,23 +69,38 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
   );
 });
 
-export function SongList({ songs, context, showDeity, numbered = true, onRemove, removeLabel }: {
+export function SongList({ songs, context, showDeity, numbered = true, onRemove, removeLabel, pageSize = 50 }: {
   songs: Song[]; context?: Song[]; showDeity?: boolean; numbered?: boolean;
   onRemove?: (song: Song) => void; removeLabel?: string;
+  /** Rows shown before "Show more"; long catalogues render in pages to stay fast on phones. */
+  pageSize?: number;
 }) {
+  const [shown, setShown] = useState(pageSize);
+  useEffect(() => setShown(pageSize), [songs, pageSize]);
+  const visible = songs.length > shown ? songs.slice(0, shown) : songs;
   return (
-    <ol className="space-y-0.5">
-      {songs.map((s, i) => (
-        <SongRow
-          key={s.id}
-          song={s}
-          index={numbered ? i : undefined}
-          context={context ?? songs}
-          showDeity={showDeity}
-          onRemove={onRemove ? () => onRemove(s) : undefined}
-          removeLabel={removeLabel}
-        />
-      ))}
-    </ol>
+    <>
+      <ol className="space-y-0.5">
+        {visible.map((s, i) => (
+          <SongRow
+            key={s.id}
+            song={s}
+            index={numbered ? i : undefined}
+            context={context ?? songs}
+            showDeity={showDeity}
+            onRemove={onRemove ? () => onRemove(s) : undefined}
+            removeLabel={removeLabel}
+          />
+        ))}
+      </ol>
+      {songs.length > shown && (
+        <div className="flex justify-center p-3">
+          <button type="button" onClick={() => setShown((n) => n + pageSize)}
+            className="rounded-full border border-sand-dark bg-ivory px-5 py-2 text-sm font-semibold text-maroon hover:bg-sand">
+            Show more ({songs.length - shown} more)
+          </button>
+        </div>
+      )}
+    </>
   );
 }

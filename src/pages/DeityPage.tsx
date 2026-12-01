@@ -75,6 +75,12 @@ function DeityView({ slug }: { slug: string }) {
           );
         })}
 
+        {all.length > 10 && (
+          <Section title={`All ${deity.shortName} Songs`} subtitle={`${all.length} songs from official YouTube channels`} id="all-songs" as="h2">
+            <div className="rounded-3xl bg-ivory p-2 shadow-card ring-1 ring-sand-dark/60 md:p-4"><SongList songs={all} showDeity={false} pageSize={30} /></div>
+          </Section>
+        )}
+
         {lists.length > 0 && (
           <Section title={`${deity.shortName} Playlists`} id="playlists">
             <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">{lists.map((p) => <PlaylistCard key={p.slug} playlist={p} />)}</div>

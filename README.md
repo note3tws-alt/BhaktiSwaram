@@ -134,3 +134,15 @@ public/        artwork, OG images, demo audio, favicon, manifest
 
 - On phones, YouTube may stop playback when the screen locks or the browser goes to the background – this is a YouTube restriction. Self-hosted licensed audio continues in the background where the browser allows.
 - Library data is per device/browser until accounts are added.
+
+## Bulk-importing songs from YouTube
+
+`scripts/import/classify-youtube.py` turns a list of YouTube videos (`[id, title, channel, channelId, seconds, searchQuery]`) into catalog entries.
+It keeps only uploads from an allowlist of official label and artist channels, drops film songs, remixes and non-matching content, and works out deity, language, category and singer from the title.
+Every video was checked with YouTube's oEmbed endpoint first, so only videos that allow embedding are included.
+
+```bash
+python3 scripts/import/classify-youtube.py raw-videos.json out.json
+```
+
+Imported songs leave out fields that hold their default values (`featured`, `published`, `isDemo`, `plays`, `tags`, `addedAt`, `license`); `services/catalog.ts` fills them in at load time.

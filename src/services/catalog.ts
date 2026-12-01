@@ -12,7 +12,14 @@ import type {
  * Catalog service – the single access point for content.
  * Today it reads bundled JSON; tomorrow it can call an API.
  */
-const allSongs = (songsJson.songs as Song[]).filter((s) => s.published && (s.youtubeId || s.audioUrl));
+/** Imported songs omit fields that hold their default value to keep the bundle small. */
+type RawSong = Partial<Song> & Pick<Song, 'id' | 'title' | 'deity' | 'artistIds' | 'language' | 'durationSec' | 'category'>;
+const withDefaults = (s: RawSong): Song => ({
+  featured: false, published: true, isDemo: false, plays: 0, tags: [], addedAt: '2026-12-01',
+  ...s,
+  license: s.license ?? (s.sourceChannel ? `Streamed via YouTube's official embedded player from the ${s.sourceChannel} channel. All rights belong to the owner.` : undefined),
+});
+const allSongs = (songsJson.songs as RawSong[]).map(withDefaults).filter((s) => s.published && (s.youtubeId || s.audioUrl));
 export const deities = (deitiesJson.deities as Deity[]).slice().sort((a, b) => a.order - b.order);
 export const artists = artistsJson.artists as Artist[];
 export const albums = albumsJson.albums as Album[];
