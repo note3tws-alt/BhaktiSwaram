@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /library
+Disallow: /search
+Disallow: /admin
+
+Sitemap: https://bhaktiswaram.netlify.app/sitemap.xml
