@@ -8,6 +8,7 @@ import {
 } from '../services/catalog';
 import type { Deity, Language, Playlist, Song } from '../types/catalog';
 import { SITE_NAME, SITE_URL, absUrl } from './site';
+import { infoPages, type PageSlug } from '../content/pages';
 
 export interface PageMeta {
   title: string;
@@ -22,7 +23,7 @@ export interface PageMeta {
   intro?: string;
   links?: { href: string; label: string }[];
   /** Extra crawlable sections (h2 + links) rendered into the static HTML. */
-  sections?: { h2: string; links: SeoLink[] }[];
+  sections?: { h2: string; links: SeoLink[]; text?: string[] }[];
   /** Visible breadcrumb trail for the static HTML. */
   crumbs?: [string, string][];
 }
@@ -73,7 +74,7 @@ export function homeMeta(): PageMeta {
         inLanguage: ['en-IN', 'ml-IN'],
         potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
       },
-      { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/', logo: absUrl('/favicon.svg') },
+      { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/', logo: absUrl('/brand/app-icon-512.png') },
     ],
   };
 }
@@ -180,7 +181,7 @@ export function songMeta(s: Song): PageMeta {
   return {
     title: `${s.title}${s.titleNative && s.titleNative !== s.title ? ` (${s.titleNative})` : ''} – ${d?.shortName ?? ''} Devotional ${categoryLabel[s.category] ?? 'Song'}, ${lang}`,
     description: `Listen to ${s.title}, a ${lang} ${d?.shortName ?? ''} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()} by ${artistNames(s)}, streamed from the official ${s.sourceChannel ?? 'YouTube'} channel on BhaktiSwaram.`,
-    path: `/song/${s.id}`, image: s.youtubeId ? `https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg` : `/og/${s.deity}.jpg`, type: 'music.song',
+    path: `/song/${s.id}`, image: `/og/${s.deity}.jpg`, type: 'music.song', // own artwork; YouTube thumbnails stay with the player
     h1: s.titleNative && s.titleNative !== s.title ? `${s.title} (${s.titleNative})` : s.title,
     intro: [
       `${s.title} is a ${lang} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()} for ${d?.name ?? 'the Divine'}${hasSinger(s) ? `, sung by ${artistNames(s)}` : ''}.`,
@@ -200,11 +201,17 @@ export function songMeta(s: Song): PageMeta {
   };
 }
 
-export const aboutMeta = (): PageMeta => ({
-  title: 'About BhaktiSwaram – Kerala Devotional Music Platform',
-  description: 'BhaktiSwaram is a peaceful home for Malayalam and Indian devotional music. Learn about our mission, how songs are streamed and our content and licensing policy.',
-  path: '/about', h1: 'About BhaktiSwaram',
-});
+/** About, Contact, Privacy, Terms, Copyright and Suggest-a-song pages (text in src/content/pages.ts). */
+export const infoMeta = (slug: PageSlug): PageMeta => {
+  const p = infoPages[slug];
+  return {
+    title: p.seoTitle, description: p.seoDescription, path: p.path, h1: p.en.title, intro: p.en.intro,
+    sections: p.en.blocks.map((b) => ({ h2: b.heading, links: [], text: [...(b.paragraphs ?? []), ...(b.list ?? [])] })),
+    crumbs: [['Home', '/'], [p.en.title, p.path]],
+    jsonLd: [breadcrumb([['Home', '/'], [p.en.title, p.path]])],
+  };
+};
+export const aboutMeta = () => infoMeta('about');
 
 export const searchMeta = (): PageMeta => ({
   title: 'Search Devotional Songs', description: 'Search devotional songs by name, deity, singer, album, language or playlist.', path: '/search', noindex: true,
@@ -217,7 +224,8 @@ export const libraryMeta = (): PageMeta => ({
 /** Every indexable route, used for prerendering and the sitemap. */
 export function allRouteMeta(): PageMeta[] {
   return [
-    homeMeta(), deitiesMeta(), exploreMeta(), playlistsMeta(), aboutMeta(),
+    homeMeta(), deitiesMeta(), exploreMeta(), playlistsMeta(),
+    ...(Object.keys(infoPages) as PageSlug[]).map(infoMeta),
     ...deities.map(deityMeta),
     ...playlists.map(playlistMeta),
     ...languages.map(languageMeta),

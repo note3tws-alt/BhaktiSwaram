@@ -123,6 +123,17 @@
     {"id":"shamika-bhide","name":"Shamika Bhide"},
     {"id":"pandits","name":"Pandits"},
     {"id":"tyagraj-khadilkar","name":"Tyagraj Khadilkar"},
-    {"id":"dp-sharma","name":"DP Sharma"}
+    {"id":"dp-sharma","name":"DP Sharma"},
+    {"id":"shyama","name":"Shyama"},
+    {"id":"amrutha-suresh","name":"Amrutha Suresh"},
+    {"id":"sankar-vinayak","name":"Sankar Vinayak"},
+    {"id":"ratheesh-thazhimattathil","name":"Ratheesh Thazhimattathil"},
+    {"id":"gopika-anil","name":"Gopika Anil"},
+    {"id":"vijesh-gopal","name":"Vijesh Gopal"},
+    {"id":"sithara-krishnakumar","name":"Sithara Krishnakumar"},
+    {"id":"harisanth","name":"Harisanth"},
+    {"id":"vinod-nellayi","name":"Vinod Nellayi"},
+    {"id":"arvind-venugopal","name":"Arvind Venugopal"},
+    {"id":"lakshmi-sridhar","name":"Lakshmi Sridhar"}
   ]
 }

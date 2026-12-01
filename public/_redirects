@@ -1,1 +1,3 @@
+/api/plays    /.netlify/functions/plays    200
+/api/feedback    /.netlify/functions/feedback    200
 /*    /app.html    200

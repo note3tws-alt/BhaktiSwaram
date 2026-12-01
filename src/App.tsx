@@ -19,7 +19,13 @@ const UserPlaylistPage = lazy(() => import('./pages/UserPlaylistPage'));
 const SongPage = lazy(() => import('./pages/SongPage'));
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const LibraryPage = lazy(() => import('./pages/LibraryPage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
+const info = () => import('./pages/InfoPage');
+const AboutPage = lazy(() => info().then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => info().then((m) => ({ default: m.ContactPage })));
+const SuggestPage = lazy(() => info().then((m) => ({ default: m.SuggestPage })));
+const PrivacyPage = lazy(() => info().then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => info().then((m) => ({ default: m.TermsPage })));
+const CopyrightPage = lazy(() => info().then((m) => ({ default: m.CopyrightPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 export default function App() {
@@ -43,6 +49,11 @@ export default function App() {
                 <Route path="/song/:id" element={<SongPage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/suggest-a-song" element={<SuggestPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/copyright" element={<CopyrightPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Layout>

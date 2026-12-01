@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { usePlayer } from '../../context/PlayerContext';
-import { artistNames, coverFor, getDeity, getSong, deityThumb } from '../../services/catalog';
+import { artistNames, smallCoverFor, getDeity, getSong, deityThumb } from '../../services/catalog';
 import { formatTime } from '../../lib/format';
 import { Artwork } from '../ui/Artwork';
 import { Equalizer } from '../ui/Equalizer';
@@ -17,7 +17,7 @@ export function QueueList({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
     return (
       <li className={`group flex items-center gap-3 rounded-xl px-2 py-2 ${hover}`}>
         <button onClick={() => !current && p.jumpTo(i)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={current ? `${s.title} (now playing)` : `Play ${s.title}`}>
-          <Artwork src={coverFor(s)} alt="" fallback={deityThumb(getDeity(s.deity))} className="size-10 shrink-0 rounded-md" size={80} />
+          <Artwork src={smallCoverFor(s)} alt="" fallback={deityThumb(getDeity(s.deity))} className="size-10 shrink-0 rounded-md" size={80} />
           <span className="min-w-0 flex-1">
             <span className={`block truncate text-sm font-semibold ${current ? 'text-gold-light' : ''}`}>{s.title}</span>
             <span className={`block truncate text-xs ${muted}`}>{artistNames(s)}</span>

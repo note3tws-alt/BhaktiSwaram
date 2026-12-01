@@ -162,6 +162,7 @@ html[data-locale="ml"] h1, html[data-locale="ml"] h2, html[data-locale="ml"] h3 
 .ssr-shell { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; color: var(--color-ink, #2a1414); }
 .ssr-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 0; }
 .ssr-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--color-maroon); text-decoration: none; }
+.ssr-logo img { display: block; height: 30px; width: auto; }
 .ssr-logo span { font-family: var(--font-ml); font-size: 0.8rem; color: var(--color-gold-dark, #9a7421); margin-left: 0.25rem; }
 .ssr-header nav { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 600; font-size: 0.9rem; }
 .ssr-header nav a { color: var(--color-maroon); text-decoration: none; }

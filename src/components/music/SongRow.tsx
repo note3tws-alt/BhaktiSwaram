@@ -2,7 +2,7 @@ import { memo, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LoaderCircle, Pause, Play, TvMinimalPlay } from 'lucide-react';
 import type { Song } from '../../types/catalog';
-import { artistNames, coverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
+import { artistNames, smallCoverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
 import { useLocale } from '../../context/LocaleContext';
 import { formatTime } from '../../lib/format';
@@ -10,6 +10,7 @@ import { Artwork } from '../ui/Artwork';
 import { Equalizer } from '../ui/Equalizer';
 import { FavouriteButton } from './FavouriteButton';
 import { SongMenu } from './SongMenu';
+import { PlayCount } from './PlayCount';
 
 interface Props {
   song: Song;
@@ -44,7 +45,7 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
         className="relative size-12 shrink-0 overflow-hidden rounded-lg shadow-card md:size-11"
         aria-label={isPlaying ? `Pause ${song.title}` : `Play ${song.title}`}
       >
-        <Artwork src={coverFor(song)} alt="" fallback={deityThumb(deity)} className="size-full" size={96} />
+        <Artwork src={smallCoverFor(song)} alt="" fallback={deityThumb(deity)} className="size-full" size={96} />
         <span className={`absolute inset-0 grid place-items-center bg-maroon-night/55 text-white transition ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'}`}>
           {isLoading ? <LoaderCircle size={18} className="animate-spin" /> : isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
         </span>
@@ -65,6 +66,7 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
           {artistNames(song)}
           {showDeity && deity && <> · <Link to={`/deities/${deity.slug}`} className="hover:text-maroon hover:underline">{L.deityShort(deity)}</Link></>}
           <span className="tabular-nums md:hidden"> · {formatTime(song.durationSec)}</span>
+          <PlayCount songId={song.id} className="before:content-['_·_']" />
         </p>
       </div>
       <Link to={`/language/${song.language}`} className="hidden truncate text-sm text-muted hover:text-maroon md:block">{langName}</Link>

@@ -40,6 +40,8 @@ export interface Song {
   sourceChannel?: string;
   license?: string;
   description?: string;
+  /** Why an unpublished song is waiting for a human check (not shown to visitors). */
+  review?: string;
 }
 
 export interface CollectionRule {

@@ -60,6 +60,27 @@ for (const p of playlists) {
   if (!p.songIds?.length && !p.rule) errors.push(`playlist "${p.slug}": needs songIds or a rule`);
 }
 
+// Music rights register (scripts/rights/build-rights.py): every song needs a record, and a
+// song whose review status is "disabled" must not be published.
+if (existsSync(new URL('../src/content/rights.json', import.meta.url))) {
+  const rights = new Map(load('rights').songs.map((r) => [r.id, r]));
+  const PERM = new Set(['not-requested', 'requested', 'granted', 'refused', 'not-required']);
+  const REVIEW = new Set(['needs-verification', 'questionable', 'verified', 'disabled']);
+  let missing = 0;
+  for (const s of songs) {
+    const r = rights.get(s.id);
+    if (!r) { missing++; continue; }
+    if (!PERM.has(r.permissionStatus)) errors.push(`rights "${s.id}": unknown permissionStatus "${r.permissionStatus}"`);
+    if (!REVIEW.has(r.reviewStatus)) errors.push(`rights "${s.id}": unknown reviewStatus "${r.reviewStatus}"`);
+    if ((r.reviewStatus === 'disabled' || r.permissionStatus === 'refused') && s.published !== false)
+      errors.push(`song "${s.id}": rights review says ${r.reviewStatus === 'disabled' ? 'disabled' : 'permission refused'} – set "published": false`);
+    if (r.permissionStatus === 'granted' && !r.permissionReference) errors.push(`rights "${s.id}": "granted" needs a permissionReference`);
+  }
+  if (missing) warn.push(`${missing} song(s) have no rights record – run python3 scripts/rights/build-rights.py`);
+} else {
+  warn.push('no rights register (src/content/rights.json) – run python3 scripts/rights/build-rights.py');
+}
+
 warn.forEach((w) => console.warn('⚠', w));
 if (errors.length) {
   errors.forEach((e) => console.error('✖', e));

@@ -12,6 +12,8 @@ import { useToast } from '../context/ToastContext';
 import { useSeo } from '../hooks/useSeo';
 import { songMeta } from '../seo/meta';
 import { formatTime } from '../lib/format';
+import { PlayCount } from '../components/music/PlayCount';
+import { usePlayCount } from '../services/plays';
 import { Artwork } from '../components/ui/Artwork';
 import { Breadcrumbs } from '../components/ui/PageHeader';
 import { Section } from '../components/ui/Section';
@@ -66,6 +68,7 @@ function SongView({ id }: { id: string }) {
               {' · '}{artistNames(song)}{' · '}
               <Link to={`/language/${song.language}`} className="hover:underline">{langName}</Link>
               {' · '}{formatTime(song.durationSec)}
+              <PlayCount songId={song.id} className="before:content-['_·_']" />
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button onClick={() => player.playSong(song, [song, ...related])} className={buttonClass('gold', 'px-7 py-3 text-base')}>
@@ -95,9 +98,10 @@ function SongView({ id }: { id: string }) {
             <div className="flex justify-between gap-4"><dt className="text-muted">{t('song.language')}</dt><dd className="text-right font-semibold">{langName}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted">{t('explore.type')}</dt><dd className="text-right font-semibold">{categoryLabel[song.category]}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted">{t('song.duration')}</dt><dd className="text-right font-semibold">{formatTime(song.durationSec)}</dd></div>
+            <PlaysRow songId={song.id} label={t('song.plays')} />
             <div className="flex justify-between gap-4"><dt className="text-muted">{t('song.source')}</dt><dd className="text-right font-semibold">
               {song.youtubeId ? (
-                <a href={`https://www.youtube.com/watch?v=${song.youtubeId}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-maroon hover:underline"><TvMinimalPlay size={14} /> {song.sourceChannel ?? 'YouTube'}</a>
+                <a href={`https://www.youtube.com/watch?v=${song.youtubeId}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-maroon hover:underline"><TvMinimalPlay size={14} /> {song.sourceChannel ? `YouTube · ${song.sourceChannel}` : 'YouTube'}</a>
               ) : 'BhaktiSwaram audio'}
             </dd></div>
           </dl>
@@ -106,9 +110,22 @@ function SongView({ id }: { id: string }) {
               {song.tags.map((tag) => <li key={tag}><Link to={`/search?q=${encodeURIComponent(tag)}`} className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brown hover:bg-sand-dark">#{tag}</Link></li>)}
             </ul>
           )}
-          {song.license && <p className="mt-5 border-t border-sand-dark pt-4 text-xs text-muted">{song.license}</p>}
+          <div className="mt-5 border-t border-sand-dark pt-4 text-xs text-muted">
+            {song.license && <p>{song.license}</p>}
+            <p className="mt-2"><Link to={`/copyright?type=copyright&song=${song.id}#request`} className="font-semibold text-maroon hover:underline">{t('song.reportIssue')}</Link></p>
+          </div>
         </aside>
       </div>
     </>
+  );
+}
+
+/** Details row for the real play count; hidden when the counter can't be reached. */
+function PlaysRow({ songId, label }: { songId: string; label: string }) {
+  const n = usePlayCount(songId);
+  if (n === undefined) return null;
+  return (
+    <div className="flex justify-between gap-4"><dt className="text-muted">{label}</dt>
+      <dd className="text-right font-semibold"><PlayCount songId={songId} showZero /></dd></div>
   );
 }

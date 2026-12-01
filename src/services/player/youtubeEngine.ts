@@ -53,7 +53,8 @@ export class YouTubeEngine implements PlaybackEngine {
           host: 'https://www.youtube-nocookie.com',
           playerVars: {
             autoplay: autoplay ? 1 : 0, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 1,
-            controls: 0, start: Math.floor(startAt), origin: window.location.origin,
+            // YouTube's own controls stay on; the site's buttons drive the same player through the API.
+            controls: 1, start: Math.floor(startAt), origin: window.location.origin,
           },
           events: {
             onReady: () => {

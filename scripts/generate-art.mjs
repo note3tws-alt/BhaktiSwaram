@@ -191,15 +191,5 @@ const hero = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" pre
 `;
 writeFileSync('public/images/hero-lamp.svg', hero);
 
-// Favicon / logo mark
-const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A8"/><stop offset="1" stop-color="#C9952B"/></linearGradient></defs>
-  <rect width="64" height="64" rx="16" fill="#4A0D18"/>
-  <path d="M32 12 C28 18 29 23 32 26 C35 23 36 18 32 12z" fill="#FFB547"/>
-  <path d="M20 30 C20 34 44 34 44 30z" fill="url(#g)"/>
-  <path d="M32 33 V44" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M22 52 C22 45 42 45 42 52z" fill="url(#g)"/>
-</svg>
-`;
-writeFileSync('public/favicon.svg', logo);
+// The logo and favicon live in public/brand/ (scripts/brand/build-brand.py).
 console.log('Artwork generated');

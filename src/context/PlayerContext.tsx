@@ -4,6 +4,7 @@ import {
 import { artistNames, coverFor, getSong, resolveSongId } from '../services/catalog';
 import { AudioEngine } from '../services/player/audioEngine';
 import { YouTubeEngine } from '../services/player/youtubeEngine';
+import { PLAY_SECONDS, recordPlay } from '../services/plays';
 import type { EngineCallbacks, PlaybackEngine } from '../services/player/types';
 import { readJSON, writeJSON } from '../services/storage';
 import type { Song } from '../types/catalog';
@@ -157,6 +158,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const activeRef = useRef<PlaybackEngine | null>(null);
   const loadedIdRef = useRef<string | null>(null);
   const recordedRef = useRef<string | null>(null);
+  /** Song whose play has been counted for this listen (see services/plays.ts). */
+  const countedRef = useRef<string | null>(null);
   const advanceRef = useRef<(auto: boolean) => void>(() => {});
   const errorTimer = useRef<number | undefined>(undefined);
   const loadingTimer = useRef<number | undefined>(undefined);
@@ -180,10 +183,16 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     onState: (st) => {
       if (activeRef.current?.kind !== kind) return;
       if (st === 'ended') {
+        countedRef.current = null;
         if (sleepRef.current.mode === 'end') {
           setSleepState({ mode: 'off', endsAt: null, minutes: null });
           dispatch({ type: 'status', status: 'paused' });
           toast(tRef.current('player.sleepDone'), 'info');
+          return;
+        }
+        // YouTube's rules: no automatic playback while the player is not visible (background tab, locked screen).
+        if (kind === 'youtube' && document.visibilityState === 'hidden') {
+          dispatch({ type: 'status', status: 'paused' });
           return;
         }
         advanceRef.current(true);
@@ -199,6 +208,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     onTime: (currentTime, duration) => {
       if (activeRef.current?.kind !== kind) return;
       setTime({ currentTime, duration: Number.isFinite(duration) ? duration : 0 });
+      const id = loadedIdRef.current;
+      if (id && currentTime >= PLAY_SECONDS && countedRef.current !== id && stateRef.current.status === 'playing') {
+        countedRef.current = id;
+        recordPlay(id);
+      }
     },
     onError: (key, _recoverable, permanent) => {
       if (activeRef.current?.kind !== kind) return;
@@ -238,6 +252,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     engine.setMuted(stateRef.current.muted);
     loadedIdRef.current = song.id;
     recordedRef.current = null;
+    countedRef.current = null;
     setTime({ currentTime: startAt, duration: song.durationSec });
     dispatch({ type: 'status', status: autoplay ? 'loading' : 'paused', error: null });
     if (kind === 'youtube' && autoplay) dispatch({ type: 'ui', patch: { videoHidden: false } });
@@ -483,9 +498,18 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // ---- Media Session (lock screen / headset controls) --------------------
+  // Lock-screen controls are offered only for self-hosted audio. YouTube videos must not be
+  // played from a background player (YouTube API Developer Policies III.I.9).
+  const currentIsYT = sourceOf(current) === 'youtube';
   useEffect(() => {
     if (!('mediaSession' in navigator) || !current) return;
+    const actions: MediaSessionAction[] = ['play', 'pause', 'previoustrack', 'nexttrack', 'seekto'];
     try {
+      if (currentIsYT) {
+        navigator.mediaSession.metadata = null;
+        for (const a of actions) navigator.mediaSession.setActionHandler(a, null);
+        return;
+      }
       const cover = coverFor(current);
       const abs = cover.startsWith('http') ? cover : window.location.origin + cover;
       navigator.mediaSession.metadata = new MediaMetadata({
@@ -499,7 +523,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       ];
       for (const [a, fn] of h) navigator.mediaSession.setActionHandler(a, fn);
     } catch { /* unsupported action */ }
-  }, [current, play, pause, prev, advance, seek]);
+  }, [current, currentIsYT, play, pause, prev, advance, seek]);
+
+  // A YouTube video pauses when the page is hidden (tab switched, screen locked):
+  // the embedded player must stay visible while it plays.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState !== 'hidden') return;
+      const st = stateRef.current;
+      if (sourceOf(getSong(st.queue[st.index])) === 'youtube' && (st.status === 'playing' || st.status === 'loading')) activeRef.current?.pause();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   useEffect(() => {
     if ('mediaSession' in navigator) {

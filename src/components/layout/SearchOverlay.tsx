@@ -5,7 +5,7 @@ import { useUI } from '../../context/UIContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { usePlayer } from '../../context/PlayerContext';
 import { search, trendingSearches } from '../../services/search';
-import { artistNames, coverFor, getDeity, deityThumb } from '../../services/catalog';
+import { artistNames, smallCoverFor, getDeity, deityThumb } from '../../services/catalog';
 import { useLocale } from '../../context/LocaleContext';
 import { Artwork } from '../ui/Artwork';
 
@@ -45,7 +45,7 @@ export function SearchOverlay() {
     return [
       ...r.deities.slice(0, 2).map((d) => ({ key: `d-${d.slug}`, label: L.deityName(d), sub: t('search.kind.deity'), img: deityThumb(d), action: () => go(`/deities/${d.slug}`) })),
       ...r.songs.slice(0, 6).map((s) => ({
-        key: `s-${s.id}`, label: L.songTitle(s), sub: `${t('search.kind.song')} · ${artistNames(s)} · ${L.deityShort(getDeity(s.deity))}`, img: coverFor(s),
+        key: `s-${s.id}`, label: L.songTitle(s), sub: `${t('search.kind.song')} · ${artistNames(s)} · ${L.deityShort(getDeity(s.deity))}`, img: smallCoverFor(s),
         action: () => { lib.addRecentSearch(dq); player.playSong(s, r.songs); closeSearch(); },
       })),
       ...r.playlists.slice(0, 2).map((p) => ({ key: `p-${p.slug}`, label: L.playlistTitle(p), sub: t('search.kind.collection'), icon: ListMusic, img: deityThumb(getDeity(p.theme)), action: () => go(`/playlists/${p.slug}`) })),

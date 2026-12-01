@@ -71,7 +71,25 @@ const langRank = (s: Song) => LANG_RANK[s.language] ?? 2;
 /** Editorial order: hand-picked weight (plays), Malayalam first, featured first; otherwise catalog order. */
 export const byPopularity = (a: Song, b: Song) =>
   b.plays - a.plays || langRank(a) - langRank(b) || Number(b.featured) - Number(a.featured);
-export const byNewest = (a: Song, b: Song) => b.addedAt.localeCompare(a.addedAt);
+/** Position in songs.json: songs are appended as they are added, so a later position means newer. */
+const catalogOrder = new Map(allSongs.map((s, i) => [s.id, i]));
+export const byNewest = (a: Song, b: Song) =>
+  b.addedAt.localeCompare(a.addedAt) || (catalogOrder.get(b.id) ?? 0) - (catalogOrder.get(a.id) ?? 0);
+
+/** Length buckets used by the Explore filter. */
+export type DurationBucket = 'short' | 'medium' | 'long';
+export const durationBucket = (s: Song): DurationBucket =>
+  s.durationSec < 300 ? 'short' : s.durationSec <= 600 ? 'medium' : 'long';
+
+/** Named singers (not labels) with at least `min` songs, most songs first. */
+export function singersByCount(min = 3): { artist: Artist; count: number }[] {
+  const count = new Map<string, number>();
+  for (const s of allSongs) for (const id of s.artistIds) count.set(id, (count.get(id) ?? 0) + 1);
+  return [...count.entries()]
+    .map(([id, n]) => ({ artist: getArtist(id)!, count: n }))
+    .filter((x) => x.artist && !x.artist.label && x.count >= min)
+    .sort((a, b) => b.count - a.count || a.artist.name.localeCompare(b.artist.name));
+}
 
 export function matchRule(song: Song, rule: CollectionRule): boolean {
   if (rule.deities?.length && !rule.deities.includes(song.deity)) return false;
@@ -168,6 +186,12 @@ export function coverFor(song: Song): string {
   if (song.youtubeId) return `https://i.ytimg.com/vi/${song.youtubeId}/hqdefault.jpg`;
   return deityThumb(getDeity(song.deity));
 }
+
+/**
+ * Artwork for small spots (under 120 px). YouTube's rules require a video thumbnail that starts
+ * playback to be at least 120 px wide, so small rows use the song's own cover or the deity painting.
+ */
+export const smallCoverFor = (song: Song): string => song.coverImage ?? deityThumb(getDeity(song.deity));
 
 export const categoryLabel: Record<string, string> = {
   song: 'Song', bhajan: 'Bhajan', mantra: 'Mantra', stotram: 'Stotram', aarti: 'Aarti',

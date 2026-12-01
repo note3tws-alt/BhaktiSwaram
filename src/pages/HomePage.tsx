@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Flame, Headphones, Play, Sparkles } from 'lucide-react';
 import {
-  artistNames, collections, collectionsForDeity, hasSinger, coverFor, dailySong, deities, deityPhoto, deityThumb, getDeity, getLanguage, getPlaylist,
-  getSong, languages, playlistSongs, popularSongs, songs, songsByLanguage,
+  artistNames, smallCoverFor, collections, collectionsForDeity, hasSinger, coverFor, dailySong, deities, deityPhoto, deityThumb, getDeity, getLanguage, getPlaylist,
+  getSong, languages, playlistSongs, popularSongs, recentlyAdded, singersByCount, songs, songsByLanguage,
 } from '../services/catalog';
 import { currentSeason } from '../services/seasonal';
 import { usePlayer, usePlayerTime } from '../context/PlayerContext';
@@ -19,6 +19,7 @@ import { SongList } from '../components/music/SongRow';
 import { Artwork } from '../components/ui/Artwork';
 import { buttonClass } from '../components/ui/Button';
 import type { Playlist, Song } from '../types/catalog';
+import { mostPlayed, usePlayCounts } from '../services/plays';
 
 const meta = homeMeta();
 const heroDeities = ['ayyappa', 'krishna', 'devi'].map((s) => getDeity(s)!);
@@ -99,7 +100,7 @@ function DailyDevotion({ song }: { song: Song }) {
       <div className="relative overflow-hidden rounded-3xl bg-ivory p-4 shadow-lift ring-1 ring-gold/25 md:flex md:items-center md:gap-8 md:p-6">
         <div aria-hidden className="bg-kolam pointer-events-none absolute inset-0 opacity-60" />
         <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-saffron via-gold to-maroon" />
-        <Artwork src={coverFor(song)} alt={`${song.title} artwork`} fallback={deityThumb(deity)} eager className="relative float-left mr-4 aspect-square w-24 rounded-2xl shadow-card sm:w-32 md:float-none md:mr-0 md:w-52" size={416} />
+        <Artwork src={coverFor(song)} alt={`${song.title} artwork`} fallback={deityThumb(deity)} eager className="relative float-left mr-4 aspect-square w-[7.5rem] rounded-2xl shadow-card sm:w-32 md:float-none md:mr-0 md:w-52" size={416} />
         <div className="relative min-w-0 md:flex-1">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-saffron"><Flame size={14} /> {t('home.today')} · {today}</p>
           <h2 id="daily-title" className={`mt-1 font-bold leading-tight text-maroon-deep ${L.locale === 'ml' && song.titleNative ? 'ml text-2xl md:text-4xl' : 'font-display text-[1.7rem] md:text-5xl'}`}>{L.songTitle(song)}</h2>
@@ -127,27 +128,67 @@ function ContinueListening() {
   const lib = useLibrary();
   const L = useLocale();
   const { t } = L;
-  const recent = useMemo(() => lib.recent.map((r) => getSong(r.songId)).filter(Boolean) as Song[], [lib.recent]);
-  const resumable = player.current && player.status !== 'playing' && player.status !== 'loading' ? player.current : null;
-  if (!resumable && !recent.length) return null;
+  const last = lib.recent.length ? getSong(lib.recent[0].songId) : undefined;
+  const paused = player.current && player.status !== 'playing' && player.status !== 'loading' ? player.current : null;
+  // Nothing loaded yet in this visit: offer the last song this device played.
+  const song = paused ?? (!player.current ? last : undefined);
+  if (!song) return null;
+  const resume = () => (paused ? player.play() : player.playSong(song, [song]));
   return (
     <Section title={t('home.continue')} eyebrow={t('home.welcomeBack')} to="/library?tab=recent" linkLabel={t('home.history')} id="continue">
-      {resumable && (
-        <button onClick={player.play} className="mb-5 flex w-full items-center gap-4 rounded-2xl bg-gradient-to-r from-maroon-deep to-maroon p-3 text-left text-white shadow-lift transition hover:brightness-110 md:max-w-xl">
-          <Artwork src={coverFor(resumable)} alt="" fallback={deityThumb(getDeity(resumable.deity))} className="size-16 rounded-xl" size={128} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-gold-light">{t('home.resume')}</span>
-            <span className="block truncate font-semibold">{L.songTitle(resumable)}</span>
-            <span className="block text-xs text-white/60">{currentTime > 1 ? `${formatTime(currentTime)} / ${formatTime(resumable.durationSec)}` : artistNames(resumable)}</span>
-          </span>
-          <span className="grid size-12 place-items-center rounded-full bg-gold-light text-maroon-night"><Play size={20} fill="currentColor" className="ml-0.5" /></span>
-        </button>
-      )}
-      {recent.length > 0 && (
-        <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">
-          {recent.slice(0, 12).map((s) => <SongCard key={s.id} song={s} context={recent} />)}
-        </div>
-      )}
+      <button onClick={resume} className="flex w-full items-center gap-4 rounded-2xl bg-gradient-to-r from-maroon-deep to-maroon p-3 text-left text-white shadow-lift transition hover:brightness-110 md:max-w-xl">
+        <Artwork src={smallCoverFor(song)} alt="" fallback={deityThumb(getDeity(song.deity))} className="size-16 rounded-xl" size={128} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-semibold uppercase tracking-wider text-gold-light">{t('home.resume')}</span>
+          <span className="block truncate font-semibold">{L.songTitle(song)}</span>
+          <span className="block text-xs text-white/60">{paused && currentTime > 1 ? `${formatTime(currentTime)} / ${formatTime(song.durationSec)}` : artistNames(song)}</span>
+        </span>
+        <span className="grid size-12 place-items-center rounded-full bg-gold-light text-maroon-night"><Play size={20} fill="currentColor" className="ml-0.5" /></span>
+      </button>
+    </Section>
+  );
+}
+
+/** Songs this device played before (kept only in the visitor's browser). */
+function RecentlyPlayed() {
+  const lib = useLibrary();
+  const { t } = useLocale();
+  const recent = useMemo(() => lib.recent.map((r) => getSong(r.songId)).filter(Boolean) as Song[], [lib.recent]);
+  if (recent.length < 2) return null;
+  return (
+    <Section title={t('home.recentlyPlayed')} subtitle={t('home.recentlyPlayedSub')} to="/library?tab=recent" linkLabel={t('action.seeAll')} id="recently-played">
+      <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">
+        {recent.slice(0, 12).map((s) => <SongCard key={s.id} song={s} context={recent} />)}
+      </div>
+    </Section>
+  );
+}
+
+/** Singers with the most songs; each card opens Explore filtered to that singer. */
+function BrowseBySinger() {
+  const L = useLocale();
+  const { t } = L;
+  const ml = L.locale === 'ml';
+  const top = useMemo(() => singersByCount(5).slice(0, 12), []);
+  if (!top.length) return null;
+  return (
+    <Section title={t('home.singers')} subtitle={t('home.singersSub')} eyebrow={t('home.singersEyebrow')} to="/explore" linkLabel={t('action.seeAll')} id="singers">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {top.map(({ artist, count }) => {
+          const name = (ml && artist.nativeName) || artist.name;
+          const initials = artist.name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+          return (
+            <li key={artist.id}>
+              <Link to={`/explore?singer=${artist.id}`}
+                className="group flex h-full flex-col items-center rounded-2xl bg-ivory p-4 text-center shadow-card ring-1 ring-sand-dark/70 transition hover:-translate-y-1 hover:shadow-lift hover:ring-gold">
+                <span aria-hidden className="grid size-16 place-items-center rounded-full bg-gradient-to-br from-maroon to-maroon-deep font-display text-xl font-bold text-gold-pale ring-2 ring-gold/50">{initials}</span>
+                <span className={`mt-3 block font-semibold leading-tight text-maroon-deep ${ml && artist.nativeName ? 'ml' : ''}`}>{name}</span>
+                <span className="mt-1 block text-xs text-muted">{t('unit.songs', { n: count })}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 }
@@ -267,8 +308,24 @@ export default function HomePage() {
   const { t } = L;
   const player = usePlayer();
   const daily = useMemo(() => dailySong(), []);
-  const popular = useMemo(() => popularSongs(14), []);
-  const bhajans = useMemo(() => playlistSongs(getPlaylist('malayalam-bhajans')!), []);
+  const { counts } = usePlayCounts();
+  // Each song appears in only one home-page section: earlier sections take precedence.
+  const { top, popular, bhajans, fresh } = useMemo(() => {
+    const used = new Set<string>([daily.id]);
+    const take = (list: Song[], n: number) => {
+      const out: Song[] = [];
+      for (const s of list) { if (out.length >= n) break; if (!used.has(s.id)) { used.add(s.id); out.push(s); } }
+      return out;
+    };
+    const mp = mostPlayed(counts, 10).map((x) => x.song);
+    const topList = mp.length >= 3 ? take(mp, 10) : [];
+    return {
+      top: topList,
+      popular: take(popularSongs(60), 14),
+      bhajans: take(playlistSongs(getPlaylist('malayalam-bhajans')!), 8),
+      fresh: take(recentlyAdded(60), 12),
+    };
+  }, [daily, counts]);
   const featured = collections.find((c) => c.slug === currentSeason().playlistSlug) ?? collections[0];
   const rest = collections.filter((c) => c !== featured);
   // two deity playlists round the grid out to full rows
@@ -281,6 +338,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <DailyDevotion song={daily} />
         <ContinueListening />
+        <RecentlyPlayed />
         <SuggestedForYou />
 
         <Section title={t('home.collections')} subtitle={t('home.collectionsSub')} eyebrow={t('nav.collections')} to="/playlists" linkLabel={t('action.seeAll')} id="collections">
@@ -299,6 +357,8 @@ export default function HomePage() {
 
         <SeasonalBanner />
 
+        <MostPlayed top={top} />
+
         <Section title={t('home.popular')} subtitle={t('home.popularSub')} eyebrow={t('home.trending')} to="/explore" linkLabel={t('action.seeAll')} id="popular">
           <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">
             {popular.map((s) => <SongCard key={s.id} song={s} context={popular} />)}
@@ -307,9 +367,17 @@ export default function HomePage() {
 
         <Section title={t('home.malayalamBhajans')} subtitle={t('home.malayalamBhajansSub')} eyebrow={t('home.malayalamEyebrow')} to="/playlists/malayalam-bhajans" linkLabel={t('action.seeAll')} id="bhajans">
           <div className="rounded-3xl bg-ivory p-2 shadow-card ring-1 ring-sand-dark/60 md:p-4">
-            <SongList songs={bhajans.slice(0, 8)} context={bhajans} pageSize={8} />
+            <SongList songs={bhajans} context={bhajans} pageSize={8} />
           </div>
         </Section>
+
+        <Section title={t('home.recent')} subtitle={t('home.recentSub')} eyebrow={t('home.recentEyebrow')} to="/explore?sort=newest" linkLabel={t('action.seeAll')} id="new-additions">
+          <div className="scroll-row -mx-4 px-4 md:mx-0 md:px-0">
+            {fresh.map((s) => <SongCard key={s.id} song={s} context={fresh} />)}
+          </div>
+        </Section>
+
+        <BrowseBySinger />
 
         <Section title={t('home.languages')} subtitle={t('home.languagesSub')} eyebrow={t('song.language')} id="languages">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -327,5 +395,18 @@ export default function HomePage() {
         <AboutBlock />
       </div>
     </>
+  );
+}
+
+/** Songs listeners actually play most on BhaktiSwaram (real counts; hidden until there are a few). */
+function MostPlayed({ top }: { top: Song[] }) {
+  const { t } = useLocale();
+  if (top.length < 3) return null;
+  return (
+    <Section title={t('home.mostPlayed')} subtitle={t('home.mostPlayedSub')} eyebrow={t('home.mostPlayedEyebrow')} id="most-played">
+      <div className="rounded-3xl bg-ivory p-2 shadow-card ring-1 ring-sand-dark/60 md:p-4">
+        <SongList songs={top} context={top} pageSize={10} />
+      </div>
+    </Section>
   );
 }
