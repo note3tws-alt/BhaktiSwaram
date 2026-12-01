@@ -1,0 +1,107 @@
+{
+  "playlists": [
+    {
+      "slug": "morning-devotion",
+      "title": "Morning Devotion",
+      "description": "Gentle songs and mantras to welcome the day with prayer.",
+      "theme": "ganapathi",
+      "mood": "morning",
+      "rule": {
+        "tags": [
+          "morning"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "ayyappa-special",
+      "title": "Ayyappa Special",
+      "description": "The best of Lord Ayyappa \u2013 songs, bhajans and saranam chants.",
+      "theme": "ayyappa",
+      "rule": {
+        "deities": [
+          "ayyappa"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "sabarimala-special",
+      "title": "Sabarimala Special",
+      "description": "For the Mandala\u2013Makaravilakku pilgrimage and the climb to Sannidhanam.",
+      "theme": "ayyappa",
+      "rule": {
+        "tags": [
+          "sabarimala",
+          "pilgrimage"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "ganapathi-bhajans",
+      "title": "Ganapathi Bhajans",
+      "description": "Joyful bhajans and mantras for the remover of obstacles.",
+      "theme": "ganapathi",
+      "rule": {
+        "deities": [
+          "ganapathi"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "krishna-devotional-collection",
+      "title": "Krishna Devotional Collection",
+      "description": "Guruvayurappan, Unnikannan and Hari nama kirtans.",
+      "theme": "krishna",
+      "rule": {
+        "deities": [
+          "krishna"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "evening-prayer",
+      "title": "Evening Prayer",
+      "description": "Sandhya songs and aartis for lamp-lighting time.",
+      "theme": "devi",
+      "mood": "evening",
+      "rule": {
+        "tags": [
+          "evening"
+        ],
+        "categories": [
+          "aarti"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "powerful-mantras",
+      "title": "Powerful Mantras",
+      "description": "Meditative chants for focus, peace and daily japa.",
+      "theme": "shiva",
+      "rule": {
+        "categories": [
+          "mantra",
+          "stotram"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "slug": "malayalam-devotional-classics",
+      "title": "Malayalam Devotional Classics",
+      "description": "A Malayalam-first collection across every deity.",
+      "theme": "others",
+      "rule": {
+        "languages": [
+          "malayalam"
+        ]
+      },
+      "featured": true
+    }
+  ]
+}

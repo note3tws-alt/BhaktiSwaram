@@ -1,0 +1,10 @@
+{
+  "name": "BhaktiSwaram – Devotional Music",
+  "short_name": "BhaktiSwaram",
+  "description": "Malayalam devotional songs, bhajans and mantras.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#4A0D18",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

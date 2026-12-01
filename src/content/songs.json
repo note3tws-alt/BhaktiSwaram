@@ -1,0 +1,1357 @@
+{
+  "songs": [
+    {
+      "id": "harivarasanam-yesudas",
+      "title": "Harivarasanam",
+      "titleNative": "ഹരിവരാസനം",
+      "deity": "ayyappa",
+      "artistIds": [
+        "kj-yesudas"
+      ],
+      "language": "sanskrit",
+      "durationSec": 178,
+      "category": "stotram",
+      "tags": [
+        "harivarasanam",
+        "sabarimala",
+        "evening",
+        "lullaby"
+      ],
+      "youtubeId": "GUWTs7JOAJc",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 20000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Saregama Malayalam",
+      "license": "Streamed via YouTube's official embedded player from the Saregama Malayalam channel. All rights belong to the owner."
+    },
+    {
+      "id": "harivarasanam-rahul-vellal",
+      "title": "Harivarasanam",
+      "titleNative": "ഹരിവരാസനം",
+      "deity": "ayyappa",
+      "artistIds": [
+        "rahul-vellal"
+      ],
+      "language": "sanskrit",
+      "durationSec": 466,
+      "category": "stotram",
+      "tags": [
+        "harivarasanam",
+        "sabarimala",
+        "evening"
+      ],
+      "youtubeId": "EEtJiDWdJoo",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 15000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Strumm Spiritual",
+      "license": "Streamed via YouTube's official embedded player from the Strumm Spiritual channel. All rights belong to the owner."
+    },
+    {
+      "id": "harivarasanam-raghuram-manikandan",
+      "title": "Harivarasanam",
+      "titleNative": "ഹരിവരാസനം",
+      "deity": "ayyappa",
+      "artistIds": [
+        "raghuram-manikandan"
+      ],
+      "language": "sanskrit",
+      "durationSec": 510,
+      "category": "stotram",
+      "tags": [
+        "harivarasanam",
+        "sabarimala",
+        "evening"
+      ],
+      "youtubeId": "jcdjPRc9d4c",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 12000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Raghuram Manikandan",
+      "license": "Streamed via YouTube's official embedded player from the Raghuram Manikandan channel. All rights belong to the owner."
+    },
+    {
+      "id": "harivarasanam-kannada-akhila-pajimannu",
+      "title": "Harivarasanam (Kannada)",
+      "titleNative": "ಹರಿವರಾಸನಂ",
+      "deity": "ayyappa",
+      "artistIds": [
+        "akhila-pajimannu"
+      ],
+      "language": "kannada",
+      "durationSec": 376,
+      "category": "song",
+      "tags": [
+        "harivarasanam",
+        "sabarimala"
+      ],
+      "youtubeId": "YAj_8AerJBU",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 9000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Ashwini Recording Co",
+      "license": "Streamed via YouTube's official embedded player from the Ashwini Recording Co channel. All rights belong to the owner."
+    },
+    {
+      "id": "pamba-ganapathi-mc-audios",
+      "title": "Pamba Ganapathi",
+      "titleNative": "പമ്പാഗണപതി",
+      "deity": "ganapathi",
+      "artistIds": [
+        "mc-audios"
+      ],
+      "language": "malayalam",
+      "durationSec": 249,
+      "category": "song",
+      "tags": [
+        "sabarimala",
+        "pamba",
+        "morning"
+      ],
+      "youtubeId": "9pLKlsP-pyY",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 14000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "MC Audios",
+      "license": "Streamed via YouTube's official embedded player from the MC Audios channel. All rights belong to the owner."
+    },
+    {
+      "id": "ayyappa-bhakthiganam-cl-records",
+      "title": "Kalikala Durithangalil – Ayyappa Song",
+      "titleNative": "കലികാല ദുരിതങ്ങളിൽ കാത്തുരക്ഷിക്കുന്ന അയ്യപ്പഭക്തിഗാനം",
+      "deity": "ayyappa",
+      "artistIds": [
+        "cl-records"
+      ],
+      "language": "malayalam",
+      "durationSec": 493,
+      "category": "song",
+      "tags": [
+        "sabarimala",
+        "mandala"
+      ],
+      "youtubeId": "_TpCWc7FKm8",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 11000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "CL Records Bhakthi Malar",
+      "license": "Streamed via YouTube's official embedded player from the CL Records Bhakthi Malar channel. All rights belong to the owner."
+    },
+    {
+      "id": "guruvayurappa-kavacham",
+      "title": "Guruvayurappa Kavacham",
+      "titleNative": "ഗുരുവായൂരപ്പ കവചം",
+      "deity": "krishna",
+      "artistIds": [
+        "cl-records"
+      ],
+      "language": "malayalam",
+      "durationSec": 636,
+      "category": "stotram",
+      "tags": [
+        "guruvayur",
+        "morning"
+      ],
+      "youtubeId": "ns3zG7QeUJY",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 10500,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "CL Records Bhakthi Malar",
+      "license": "Streamed via YouTube's official embedded player from the CL Records Bhakthi Malar channel. All rights belong to the owner."
+    },
+    {
+      "id": "guruvayur-ekadashi-thozhuvaan",
+      "title": "Guruvayur Ekadashi Thozhuvaan",
+      "titleNative": "ഗുരുവായൂർ ഏകാദശി തൊഴുവാൻ",
+      "deity": "krishna",
+      "artistIds": [
+        "hiranmayee-rajagopal"
+      ],
+      "language": "malayalam",
+      "durationSec": 266,
+      "category": "song",
+      "tags": [
+        "guruvayur",
+        "ekadashi"
+      ],
+      "youtubeId": "voc-gY2AeDY",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 13000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Hiranmayee Rajagopal",
+      "license": "Streamed via YouTube's official embedded player from the Hiranmayee Rajagopal channel. All rights belong to the owner."
+    },
+    {
+      "id": "azhagellam-murugane",
+      "title": "Azhagellam Murugane",
+      "titleNative": "அழகெல்லாம் முருகனே",
+      "deity": "murugan",
+      "artistIds": [
+        "soolamangalam-sisters"
+      ],
+      "language": "tamil",
+      "durationSec": 190,
+      "category": "song",
+      "tags": [
+        "thaipooyam",
+        "kavadi"
+      ],
+      "youtubeId": "0B7g_skrIkA",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 12500,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Saregama South Devotional",
+      "license": "Streamed via YouTube's official embedded player from the Saregama South Devotional channel. All rights belong to the owner."
+    },
+    {
+      "id": "amme-ninakkai",
+      "title": "Amme Ninakkai",
+      "titleNative": "അമ്മേ നിനക്കായ്",
+      "deity": "devi",
+      "artistIds": [
+        "swetha-ashok"
+      ],
+      "language": "malayalam",
+      "durationSec": 381,
+      "category": "song",
+      "tags": [
+        "chottanikkara",
+        "prayer"
+      ],
+      "youtubeId": "ua5Nem7GlhQ",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 11500,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Sargam Musics",
+      "license": "Streamed via YouTube's official embedded player from the Sargam Musics channel. All rights belong to the owner."
+    },
+    {
+      "id": "hanuman-chalisa-sachet-tandon",
+      "title": "Hanuman Chalisa",
+      "titleNative": "हनुमान चालीसा",
+      "deity": "hanuman",
+      "artistIds": [
+        "sachet-tandon"
+      ],
+      "language": "hindi",
+      "durationSec": 321,
+      "category": "stotram",
+      "tags": [
+        "tuesday",
+        "strength",
+        "chalisa"
+      ],
+      "youtubeId": "WFABZjZz1mc",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 16000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "T-Series",
+      "license": "Streamed via YouTube's official embedded player from the T-Series channel. All rights belong to the owner."
+    },
+    {
+      "id": "om-namah-shivaya-mg-sreekumar",
+      "title": "Om Namah Shivaya (Album)",
+      "titleNative": "ഓം നമഃശിവായ",
+      "deity": "shiva",
+      "artistIds": [
+        "mg-sreekumar"
+      ],
+      "language": "malayalam",
+      "durationSec": 2540,
+      "category": "song",
+      "tags": [
+        "pradosham",
+        "shivaratri",
+        "jukebox"
+      ],
+      "youtubeId": "_iHMn7aCYAs",
+      "featured": true,
+      "published": true,
+      "isDemo": false,
+      "plays": 12000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "MC Audios",
+      "license": "Streamed via YouTube's official embedded player from the MC Audios channel. All rights belong to the owner."
+    },
+    {
+      "id": "siddhi-ganapathi-mg-sreekumar",
+      "title": "Siddhi Ganapathi (Album)",
+      "titleNative": "സിദ്ധിഗണപതി",
+      "deity": "ganapathi",
+      "artistIds": [
+        "mg-sreekumar"
+      ],
+      "language": "malayalam",
+      "durationSec": 3188,
+      "category": "bhajan",
+      "tags": [
+        "chaturthi",
+        "jukebox"
+      ],
+      "youtubeId": "VccPfKm_l6k",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 9500,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "MC Audios",
+      "license": "Streamed via YouTube's official embedded player from the MC Audios channel. All rights belong to the owner."
+    },
+    {
+      "id": "soolamangalam-sisters-special",
+      "title": "Soolamangalam Sisters Special (Jukebox)",
+      "titleNative": "சூலமங்கலம் சகோதரிகள்",
+      "deity": "murugan",
+      "artistIds": [
+        "soolamangalam-sisters"
+      ],
+      "language": "tamil",
+      "durationSec": 1029,
+      "category": "bhajan",
+      "tags": [
+        "thaipooyam",
+        "jukebox"
+      ],
+      "youtubeId": "96HL6GkdgVc",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 8800,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Saregama South Devotional",
+      "license": "Streamed via YouTube's official embedded player from the Saregama South Devotional channel. All rights belong to the owner."
+    },
+    {
+      "id": "ammae-narayana-kalyani-menon",
+      "title": "Ammae Narayana Devi Narayana",
+      "titleNative": "അമ്മേ നാരായണ ദേവീ നാരായണ",
+      "deity": "devi",
+      "artistIds": [
+        "kalyani-menon"
+      ],
+      "language": "malayalam",
+      "durationSec": 1272,
+      "category": "bhajan",
+      "tags": [
+        "chottanikkara",
+        "navaratri",
+        "jukebox"
+      ],
+      "youtubeId": "cV72u-gBXC0",
+      "featured": false,
+      "published": true,
+      "isDemo": false,
+      "plays": 10000,
+      "addedAt": "2026-12-01",
+      "sourceChannel": "Inreco Malayala Gaanangal",
+      "license": "Streamed via YouTube's official embedded player from the Inreco Malayala Gaanangal channel. All rights belong to the owner."
+    },
+    {
+      "id": "ayyappa-mala-dawn",
+      "title": "Mala Dawn at Sannidhanam",
+      "deity": "ayyappa",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "malayalam",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "sabarimala",
+        "morning",
+        "mandala"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 9800,
+      "addedAt": "2026-11-03",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ayyappa-eighteen-steps",
+      "title": "Eighteen Steps",
+      "deity": "ayyappa",
+      "artistIds": [
+        "sopanam-strings",
+        "kshetra-rhythm"
+      ],
+      "language": "malayalam",
+      "durationSec": 78,
+      "category": "song",
+      "tags": [
+        "sabarimala",
+        "pilgrimage"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 9400,
+      "addedAt": "2026-11-05",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ayyappa-saranam-chant",
+      "title": "Saranam Chant Meditation",
+      "deity": "ayyappa",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "saranam",
+        "meditation",
+        "sabarimala"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 8700,
+      "addedAt": "2026-11-07",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ayyappa-pamba-evening",
+      "title": "Evening by the Pamba",
+      "deity": "ayyappa",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 90,
+      "category": "song",
+      "tags": [
+        "sabarimala",
+        "evening"
+      ],
+      "audioUrl": "/audio/demo/evening-hindolam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7600,
+      "addedAt": "2026-11-09",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ayyappa-bhajan-night",
+      "title": "Ayyappa Bhajan Night",
+      "deity": "ayyappa",
+      "artistIds": [
+        "bs-ensemble",
+        "kshetra-rhythm"
+      ],
+      "language": "malayalam",
+      "durationSec": 72,
+      "category": "bhajan",
+      "tags": [
+        "bhajan",
+        "mandala"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 8100,
+      "addedAt": "2026-11-12",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ayyappa-makara-jyothi",
+      "title": "Makara Jyothi Aarti",
+      "deity": "ayyappa",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "tamil",
+      "durationSec": 80,
+      "category": "aarti",
+      "tags": [
+        "sabarimala",
+        "makaravilakku"
+      ],
+      "audioUrl": "/audio/demo/aarti-madhyamavati.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 6900,
+      "addedAt": "2026-11-20",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ayyappa-irumudi-walk",
+      "title": "Irumudi Walk",
+      "deity": "ayyappa",
+      "artistIds": [
+        "sopanam-strings"
+      ],
+      "language": "kannada",
+      "durationSec": 78,
+      "category": "bhajan",
+      "tags": [
+        "pilgrimage",
+        "sabarimala"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5100,
+      "addedAt": "2026-11-26",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "mandala-sessions"
+    },
+    {
+      "id": "ganapathi-vinayaka-dawn",
+      "title": "Vinayaka Dawn",
+      "deity": "ganapathi",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "morning",
+        "new beginnings"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 8900,
+      "addedAt": "2026-11-02",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "vinayaka-dawn"
+    },
+    {
+      "id": "ganapathi-modaka-bhajan",
+      "title": "Modaka Bhajan",
+      "deity": "ganapathi",
+      "artistIds": [
+        "bs-ensemble",
+        "kshetra-rhythm"
+      ],
+      "language": "malayalam",
+      "durationSec": 72,
+      "category": "bhajan",
+      "tags": [
+        "chaturthi",
+        "festival"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7300,
+      "addedAt": "2026-11-06",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "vinayaka-dawn"
+    },
+    {
+      "id": "ganapathi-pranava-mantra",
+      "title": "Pranava Mantra for Ganapathi",
+      "deity": "ganapathi",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "morning",
+        "meditation"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 8200,
+      "addedAt": "2026-11-10",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "pranavam"
+    },
+    {
+      "id": "ganapathi-homam-strings",
+      "title": "Homam Strings",
+      "deity": "ganapathi",
+      "artistIds": [
+        "sopanam-strings"
+      ],
+      "language": "telugu",
+      "durationSec": 78,
+      "category": "song",
+      "tags": [
+        "morning"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 4600,
+      "addedAt": "2026-11-22",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "vinayaka-dawn"
+    },
+    {
+      "id": "krishna-guruvayur-evening",
+      "title": "Guruvayur Evening",
+      "deity": "krishna",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 90,
+      "category": "song",
+      "tags": [
+        "guruvayur",
+        "evening"
+      ],
+      "audioUrl": "/audio/demo/evening-hindolam.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 9600,
+      "addedAt": "2026-11-01",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "guruvayur-evenings"
+    },
+    {
+      "id": "krishna-unnikannan-lullaby",
+      "title": "Unnikannan Lullaby",
+      "deity": "krishna",
+      "artistIds": [
+        "murali-flute",
+        "sopanam-strings"
+      ],
+      "language": "malayalam",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "guruvayur",
+        "lullaby"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 8800,
+      "addedAt": "2026-11-04",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "guruvayur-evenings"
+    },
+    {
+      "id": "krishna-hari-nama-kirtan",
+      "title": "Hari Nama Kirtan",
+      "deity": "krishna",
+      "artistIds": [
+        "bs-ensemble",
+        "kshetra-rhythm"
+      ],
+      "language": "hindi",
+      "durationSec": 72,
+      "category": "bhajan",
+      "tags": [
+        "kirtan",
+        "bhajan"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7900,
+      "addedAt": "2026-11-08",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "guruvayur-evenings"
+    },
+    {
+      "id": "krishna-deepa-aarti",
+      "title": "Deepa Aarti for Kannan",
+      "deity": "krishna",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "malayalam",
+      "durationSec": 80,
+      "category": "aarti",
+      "tags": [
+        "guruvayur",
+        "evening"
+      ],
+      "audioUrl": "/audio/demo/aarti-madhyamavati.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 6400,
+      "addedAt": "2026-11-15",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "guruvayur-evenings"
+    },
+    {
+      "id": "krishna-govinda-meditation",
+      "title": "Govinda Meditation",
+      "deity": "krishna",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "meditation"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5800,
+      "addedAt": "2026-11-24",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "pranavam"
+    },
+    {
+      "id": "shiva-nada-meditation",
+      "title": "Nada Meditation for Mahadeva",
+      "deity": "shiva",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "meditation",
+        "pradosham"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 9100,
+      "addedAt": "2026-11-02",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shiva-nada"
+    },
+    {
+      "id": "shiva-pradosha-evening",
+      "title": "Pradosha Evening",
+      "deity": "shiva",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 90,
+      "category": "song",
+      "tags": [
+        "evening",
+        "pradosham"
+      ],
+      "audioUrl": "/audio/demo/evening-hindolam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7000,
+      "addedAt": "2026-11-11",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shiva-nada"
+    },
+    {
+      "id": "shiva-damaru-rhythm",
+      "title": "Damaru Rhythm",
+      "deity": "shiva",
+      "artistIds": [
+        "kshetra-rhythm",
+        "sopanam-strings"
+      ],
+      "language": "tamil",
+      "durationSec": 78,
+      "category": "bhajan",
+      "tags": [
+        "shivaratri"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 6200,
+      "addedAt": "2026-11-16",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shiva-nada"
+    },
+    {
+      "id": "shiva-ratri-aarti",
+      "title": "Shivaratri Aarti",
+      "deity": "shiva",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "hindi",
+      "durationSec": 80,
+      "category": "aarti",
+      "tags": [
+        "shivaratri"
+      ],
+      "audioUrl": "/audio/demo/aarti-madhyamavati.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5600,
+      "addedAt": "2026-11-27",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shiva-nada"
+    },
+    {
+      "id": "devi-amme-prarthana",
+      "title": "Amme Prarthana",
+      "deity": "devi",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "malayalam",
+      "durationSec": 80,
+      "category": "song",
+      "tags": [
+        "morning",
+        "prayer"
+      ],
+      "audioUrl": "/audio/demo/aarti-madhyamavati.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 8600,
+      "addedAt": "2026-11-03",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "devi-prarthana"
+    },
+    {
+      "id": "devi-navaratri-strings",
+      "title": "Navaratri Strings",
+      "deity": "devi",
+      "artistIds": [
+        "sopanam-strings",
+        "kshetra-rhythm"
+      ],
+      "language": "malayalam",
+      "durationSec": 72,
+      "category": "bhajan",
+      "tags": [
+        "navaratri",
+        "festival"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7700,
+      "addedAt": "2026-11-09",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "devi-prarthana"
+    },
+    {
+      "id": "devi-sandhya-deepam",
+      "title": "Sandhya Deepam",
+      "deity": "devi",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 90,
+      "category": "song",
+      "tags": [
+        "evening",
+        "navaratri"
+      ],
+      "audioUrl": "/audio/demo/evening-hindolam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7200,
+      "addedAt": "2026-11-13",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "devi-prarthana"
+    },
+    {
+      "id": "devi-shakti-mantra",
+      "title": "Shakti Mantra",
+      "deity": "devi",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "meditation",
+        "navaratri"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 6600,
+      "addedAt": "2026-11-21",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "pranavam"
+    },
+    {
+      "id": "devi-kavu-dawn",
+      "title": "Dawn at the Kavu",
+      "deity": "devi",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "kannada",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "morning"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 4200,
+      "addedAt": "2026-11-28",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "devi-prarthana"
+    },
+    {
+      "id": "murugan-vel-procession",
+      "title": "Vel Procession",
+      "deity": "murugan",
+      "artistIds": [
+        "kshetra-rhythm",
+        "bs-ensemble"
+      ],
+      "language": "tamil",
+      "durationSec": 72,
+      "category": "bhajan",
+      "tags": [
+        "thaipooyam",
+        "festival",
+        "kavadi"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 8300,
+      "addedAt": "2026-11-05",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shanmukha"
+    },
+    {
+      "id": "murugan-palani-dawn",
+      "title": "Palani Hill Dawn",
+      "deity": "murugan",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "tamil",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "morning"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 6100,
+      "addedAt": "2026-11-14",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shanmukha"
+    },
+    {
+      "id": "murugan-shanmukha-strings",
+      "title": "Shanmukha Strings",
+      "deity": "murugan",
+      "artistIds": [
+        "sopanam-strings"
+      ],
+      "language": "malayalam",
+      "durationSec": 78,
+      "category": "song",
+      "tags": [
+        "thaipooyam"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5400,
+      "addedAt": "2026-11-23",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "shanmukha"
+    },
+    {
+      "id": "vishnu-ananta-meditation",
+      "title": "Ananta Meditation",
+      "deity": "vishnu",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "meditation",
+        "narayana"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 7400,
+      "addedAt": "2026-11-06",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "ananta"
+    },
+    {
+      "id": "vishnu-padmanabha-dawn",
+      "title": "Padmanabha Dawn",
+      "deity": "vishnu",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "morning"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 7800,
+      "addedAt": "2026-11-10",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "ananta"
+    },
+    {
+      "id": "vishnu-narayana-bhajan",
+      "title": "Narayana Bhajan",
+      "deity": "vishnu",
+      "artistIds": [
+        "bs-ensemble",
+        "kshetra-rhythm"
+      ],
+      "language": "telugu",
+      "durationSec": 72,
+      "category": "bhajan",
+      "tags": [
+        "bhajan"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5900,
+      "addedAt": "2026-11-18",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "ananta"
+    },
+    {
+      "id": "rama-ramanama-evening",
+      "title": "Rama Nama Evening",
+      "deity": "rama",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "malayalam",
+      "durationSec": 80,
+      "category": "bhajan",
+      "tags": [
+        "karkidakam",
+        "evening"
+      ],
+      "audioUrl": "/audio/demo/aarti-madhyamavati.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 7100,
+      "addedAt": "2026-11-04",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "ramanama"
+    },
+    {
+      "id": "rama-ayodhya-strings",
+      "title": "Ayodhya Strings",
+      "deity": "rama",
+      "artistIds": [
+        "sopanam-strings"
+      ],
+      "language": "hindi",
+      "durationSec": 78,
+      "category": "song",
+      "tags": [
+        "ramayana"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5300,
+      "addedAt": "2026-11-17",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "ramanama"
+    },
+    {
+      "id": "rama-taraka-mantra",
+      "title": "Taraka Mantra Meditation",
+      "deity": "rama",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "meditation"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 4900,
+      "addedAt": "2026-11-25",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "ramanama"
+    },
+    {
+      "id": "hanuman-anjaneya-rhythm",
+      "title": "Anjaneya Rhythm",
+      "deity": "hanuman",
+      "artistIds": [
+        "kshetra-rhythm",
+        "sopanam-strings"
+      ],
+      "language": "hindi",
+      "durationSec": 78,
+      "category": "bhajan",
+      "tags": [
+        "strength",
+        "tuesday"
+      ],
+      "audioUrl": "/audio/demo/temple-steps.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 6800,
+      "addedAt": "2026-11-07",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "anjaneya"
+    },
+    {
+      "id": "hanuman-pavana-aarti",
+      "title": "Pavana Aarti",
+      "deity": "hanuman",
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "language": "malayalam",
+      "durationSec": 80,
+      "category": "aarti",
+      "tags": [
+        "saturday"
+      ],
+      "audioUrl": "/audio/demo/aarti-madhyamavati.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 5000,
+      "addedAt": "2026-11-19",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "anjaneya"
+    },
+    {
+      "id": "hanuman-courage-mantra",
+      "title": "Mantra for Courage",
+      "deity": "hanuman",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "meditation",
+        "strength"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 4500,
+      "addedAt": "2026-11-29",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "anjaneya"
+    },
+    {
+      "id": "others-vishu-kani",
+      "title": "Vishu Kani Morning",
+      "deity": "others",
+      "artistIds": [
+        "murali-flute",
+        "sopanam-strings"
+      ],
+      "language": "malayalam",
+      "durationSec": 84,
+      "category": "song",
+      "tags": [
+        "festival",
+        "vishu",
+        "morning"
+      ],
+      "audioUrl": "/audio/demo/dawn-mohanam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 6300,
+      "addedAt": "2026-11-08",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording."
+    },
+    {
+      "id": "others-onam-temple-festival",
+      "title": "Temple Festival Rhythm",
+      "deity": "others",
+      "artistIds": [
+        "kshetra-rhythm",
+        "bs-ensemble"
+      ],
+      "language": "malayalam",
+      "durationSec": 72,
+      "category": "song",
+      "tags": [
+        "festival",
+        "onam"
+      ],
+      "audioUrl": "/audio/demo/festival-kalyani.mp3",
+      "youtubeId": "",
+      "featured": true,
+      "published": true,
+      "isDemo": true,
+      "plays": 6700,
+      "addedAt": "2026-11-14",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording."
+    },
+    {
+      "id": "others-surya-namaskara",
+      "title": "Surya Dawn Chant",
+      "deity": "others",
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "language": "sanskrit",
+      "durationSec": 96,
+      "category": "mantra",
+      "tags": [
+        "morning",
+        "surya"
+      ],
+      "audioUrl": "/audio/demo/om-meditation.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 4400,
+      "addedAt": "2026-11-20",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording.",
+      "albumId": "pranavam"
+    },
+    {
+      "id": "others-nagaraja-evening",
+      "title": "Sarpakavu Evening",
+      "deity": "others",
+      "artistIds": [
+        "murali-flute"
+      ],
+      "language": "malayalam",
+      "durationSec": 90,
+      "category": "song",
+      "tags": [
+        "evening",
+        "nagaraja"
+      ],
+      "audioUrl": "/audio/demo/evening-hindolam.mp3",
+      "youtubeId": "",
+      "featured": false,
+      "published": true,
+      "isDemo": true,
+      "plays": 3900,
+      "addedAt": "2026-11-30",
+      "license": "Original synthesised demo audio by BhaktiSwaram (CC0). Replace with a licensed recording."
+    }
+  ]
+}

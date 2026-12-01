@@ -1,0 +1,32 @@
+import { Pause, Play, Shuffle } from 'lucide-react';
+import type { Song } from '../../types/catalog';
+import { usePlayer } from '../../context/PlayerContext';
+
+/** "Play all" + "Shuffle" controls for any collection of songs. */
+export function PlayAllBar({ songs, label = 'Play all', tone = 'light' }: { songs: Song[]; label?: string; tone?: 'light' | 'dark' }) {
+  const player = usePlayer();
+  const ids = songs.map((s) => s.id);
+  const playingThis = player.current && ids.includes(player.current.id) &&
+    player.queue.length === ids.length && player.queue.every((id) => ids.includes(id));
+  const isPlaying = playingThis && player.status === 'playing';
+  if (!songs.length) return null;
+  return (
+    <div className="flex items-center gap-3">
+      <button
+        onClick={() => (playingThis ? player.togglePlay() : player.playQueue(songs, 0, { shuffle: false }))}
+        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-gold-light to-gold py-3 pl-5 pr-6 text-sm font-bold text-maroon-night shadow-lift transition hover:brightness-105 active:scale-[0.98]"
+      >
+        {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+        {isPlaying ? 'Pause' : label}
+      </button>
+      <button
+        onClick={() => player.playQueue(songs, 0, { shuffle: true })}
+        className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
+          tone === 'dark' ? 'border border-white/30 text-white hover:bg-white/10' : 'border border-maroon/25 text-maroon hover:bg-maroon/5'
+        }`}
+      >
+        <Shuffle size={16} /> Shuffle
+      </button>
+    </div>
+  );
+}

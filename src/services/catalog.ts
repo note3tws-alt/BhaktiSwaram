@@ -1,0 +1,120 @@
+import songsJson from '../content/songs.json';
+import deitiesJson from '../content/deities.json';
+import artistsJson from '../content/artists.json';
+import albumsJson from '../content/albums.json';
+import playlistsJson from '../content/playlists.json';
+import languagesJson from '../content/languages.json';
+import type {
+  Album, Artist, CollectionRule, Deity, DeitySlug, Language, LanguageCode, Playlist, Song,
+} from '../types/catalog';
+
+/**
+ * Catalog service – the single access point for content.
+ * Today it reads bundled JSON; tomorrow it can call an API.
+ */
+const allSongs = (songsJson.songs as Song[]).filter((s) => s.published && (s.youtubeId || s.audioUrl));
+export const deities = (deitiesJson.deities as Deity[]).slice().sort((a, b) => a.order - b.order);
+export const artists = artistsJson.artists as Artist[];
+export const albums = albumsJson.albums as Album[];
+export const playlists = playlistsJson.playlists as Playlist[];
+export const languages = languagesJson.languages as Language[];
+
+const songMap = new Map(allSongs.map((s) => [s.id, s]));
+const deityMap = new Map(deities.map((d) => [d.slug, d]));
+const artistMap = new Map(artists.map((a) => [a.id, a]));
+const albumMap = new Map(albums.map((a) => [a.id, a]));
+
+export const songs = allSongs;
+export const getSong = (id: string) => songMap.get(id);
+export const getDeity = (slug: string) => deityMap.get(slug as DeitySlug);
+export const getArtist = (id: string) => artistMap.get(id);
+export const getAlbum = (id: string) => albumMap.get(id);
+export const getLanguage = (code: string) => languages.find((l) => l.code === code);
+export const getPlaylist = (slug: string) => playlists.find((p) => p.slug === slug);
+
+export const artistNames = (song: Song) =>
+  song.artistIds.map((id) => getArtist(id)?.name ?? id).join(', ');
+
+export const byPopularity = (a: Song, b: Song) => b.plays - a.plays;
+export const byNewest = (a: Song, b: Song) => b.addedAt.localeCompare(a.addedAt);
+
+export function matchRule(song: Song, rule: CollectionRule): boolean {
+  if (rule.deities?.length && !rule.deities.includes(song.deity)) return false;
+  if (rule.languages?.length && !rule.languages.includes(song.language)) return false;
+  // tags and categories are OR-ed together when both are given
+  const hasTagRule = !!rule.tags?.length;
+  const hasCatRule = !!rule.categories?.length;
+  if (!hasTagRule && !hasCatRule) return true;
+  const tagHit = hasTagRule && rule.tags!.some((t) => song.tags.includes(t));
+  const catHit = hasCatRule && rule.categories!.includes(song.category);
+  return tagHit || catHit;
+}
+
+export function songsForRule(rule: CollectionRule, pool: Song[] = allSongs) {
+  return pool.filter((s) => matchRule(s, rule)).sort(byPopularity);
+}
+
+export const songsByDeity = (slug: string) =>
+  allSongs.filter((s) => s.deity === slug).sort(byPopularity);
+
+export const songsByLanguage = (code: LanguageCode | string) =>
+  allSongs.filter((s) => s.language === code).sort(byPopularity);
+
+export const songsByArtist = (id: string) =>
+  allSongs.filter((s) => s.artistIds.includes(id)).sort(byPopularity);
+
+export const songsByAlbum = (id: string) => allSongs.filter((s) => s.albumId === id);
+
+export function playlistSongs(p: Playlist): Song[] {
+  const fixed = (p.songIds ?? []).map(getSong).filter(Boolean) as Song[];
+  const ruled = p.rule ? songsForRule(p.rule).filter((s) => !fixed.includes(s)) : [];
+  return [...fixed, ...ruled];
+}
+
+export const popularSongs = (n = 10) => allSongs.slice().sort(byPopularity).slice(0, n);
+export const recentlyAdded = (n = 10) => allSongs.slice().sort(byNewest).slice(0, n);
+export const featuredSongs = () => allSongs.filter((s) => s.featured);
+
+/** Deterministic "song of the day" – same for every visitor on a given date (IST). */
+export function dailySong(date = new Date()): Song {
+  const ist = new Date(date.getTime() + 5.5 * 3600 * 1000);
+  const key = ist.toISOString().slice(0, 10);
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const pool = featuredSongs().length ? featuredSongs() : allSongs;
+  return pool[h % pool.length];
+}
+
+export function relatedSongs(song: Song, n = 8): Song[] {
+  return allSongs
+    .filter((s) => s.id !== song.id)
+    .map((s) => ({
+      s,
+      score: (s.deity === song.deity ? 3 : 0) + (s.language === song.language ? 1 : 0) +
+        (s.category === song.category ? 1 : 0) + s.tags.filter((t) => song.tags.includes(t)).length,
+    }))
+    .sort((a, b) => b.score - a.score || b.s.plays - a.s.plays)
+    .slice(0, n)
+    .map((x) => x.s);
+}
+
+/** Artists that appear on a deity's songs, most frequent first. */
+export function artistsForDeity(slug: string): Artist[] {
+  const count = new Map<string, number>();
+  for (const s of songsByDeity(slug)) for (const a of s.artistIds) count.set(a, (count.get(a) ?? 0) + 1);
+  return [...count.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => getArtist(id)).filter(Boolean) as Artist[];
+}
+
+export const playlistsForDeity = (slug: string) =>
+  playlists.filter((p) => p.theme === slug || p.rule?.deities?.includes(slug as DeitySlug));
+
+export function coverFor(song: Song): string {
+  if (song.coverImage) return song.coverImage;
+  if (song.youtubeId) return `https://i.ytimg.com/vi/${song.youtubeId}/hqdefault.jpg`;
+  return getDeity(song.deity)?.image ?? '/images/deities/others.svg';
+}
+
+export const categoryLabel: Record<string, string> = {
+  song: 'Song', bhajan: 'Bhajan', mantra: 'Mantra', stotram: 'Stotram', aarti: 'Aarti',
+  keerthanam: 'Keerthanam', suprabhatam: 'Suprabhatam',
+};

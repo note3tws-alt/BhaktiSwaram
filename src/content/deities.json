@@ -1,0 +1,139 @@
+{
+  "deities": [
+    {
+      "slug": "ayyappa", "name": "Lord Ayyappa", "shortName": "Ayyappa", "nativeName": "അയ്യപ്പൻ",
+      "aliases": ["ayyappan", "sastha", "dharma sastha", "manikandan", "swami", "sabarimala", "hariharaputra"],
+      "tagline": "Swamiye Saranam Ayyappa",
+      "intro": "Lord Ayyappa, the presiding deity of Sabarimala, is revered across Kerala and South India. His devotees observe the 41-day Mandala vratham and climb the eighteen holy steps chanting “Swamiye Saranam Ayyappa”. Explore Ayyappa songs, bhajans, mantras and Sabarimala devotional music for the pilgrimage season and every day.",
+      "seoTitle": "Ayyappa Devotional Songs Malayalam – Sabarimala Songs, Bhajans & Mantras",
+      "seoDescription": "Listen to Ayyappa devotional songs in Malayalam, Sabarimala songs, Ayyappa bhajans, mantras and Harivarasanam collections on BhaktiSwaram.",
+      "image": "/images/deities/ayyappa.svg", "accent": "#4A1A3A", "order": 1,
+      "collections": [
+        { "key": "harivarasanam", "title": "Harivarasanam Collection", "description": "The sacred lullaby sung as the Sabarimala sanctum closes each night.", "match": { "tags": ["harivarasanam"] } },
+        { "key": "sabarimala", "title": "Sabarimala Devotional Songs", "description": "Songs for the Mandala–Makaravilakku pilgrimage.", "match": { "tags": ["sabarimala"] } },
+        { "key": "bhajans", "title": "Ayyappa Bhajans", "description": "Group bhajans for Ayyappa poojas and bhajan evenings.", "match": { "categories": ["bhajan"] } },
+        { "key": "mantras", "title": "Ayyappa Mantras", "description": "Saranam chants and mantras for daily prayer.", "match": { "categories": ["mantra", "stotram"] } }
+      ]
+    },
+    {
+      "slug": "ganapathi", "name": "Lord Ganapathi", "shortName": "Ganapathi", "nativeName": "ഗണപതി",
+      "aliases": ["ganesha", "ganesh", "ganapati", "vinayaka", "vigneshwara", "pillaiyar", "gajanana"],
+      "tagline": "Remover of obstacles",
+      "intro": "Every auspicious beginning in Kerala starts with a prayer to Lord Ganapathi – from the morning Ganapathi homam to the first letters of Vidyarambham. Listen to Ganapathi devotional songs, bhajans and mantras to begin your day with blessings.",
+      "seoTitle": "Ganapathi Devotional Songs Malayalam – Ganesha Bhajans & Mantras",
+      "seoDescription": "Ganapathi songs in Malayalam, Ganesha bhajans, Vinayaka mantras and morning prayers to begin every auspicious day. Listen free on BhaktiSwaram.",
+      "image": "/images/deities/ganapathi.svg", "accent": "#7A1F12", "order": 2,
+      "collections": [
+        { "key": "bhajans", "title": "Ganapathi Bhajans", "description": "Joyful bhajans for Vinayaka Chaturthi and every day.", "match": { "categories": ["bhajan"] } },
+        { "key": "mantras", "title": "Ganapathi Mantras", "description": "Mantras and stotrams for new beginnings.", "match": { "categories": ["mantra", "stotram"] } },
+        { "key": "morning", "title": "Morning Ganapathi Prayers", "description": "Start the day with Ganapathi.", "match": { "tags": ["morning"] } }
+      ]
+    },
+    {
+      "slug": "krishna", "name": "Lord Krishna", "shortName": "Krishna", "nativeName": "ശ്രീകൃഷ്ണൻ",
+      "aliases": ["sreekrishna", "sri krishna", "guruvayurappan", "guruvayur", "kannan", "unnikannan", "govinda", "gopala", "hare krishna"],
+      "tagline": "Guruvayurappa Saranam",
+      "intro": "From the divine child Unnikannan to Guruvayurappan, Lord Krishna holds a special place in every Kerala home. Discover Krishna devotional songs in Malayalam, bhajans, Hare Krishna kirtans and melodies inspired by Guruvayur.",
+      "seoTitle": "Krishna Devotional Songs Malayalam – Guruvayurappan Songs & Bhajans",
+      "seoDescription": "Listen to Krishna devotional songs in Malayalam, Guruvayurappan songs, Hare Krishna bhajans and Unnikannan melodies on BhaktiSwaram.",
+      "image": "/images/deities/krishna.svg", "accent": "#0E2E4A", "order": 3,
+      "collections": [
+        { "key": "guruvayur", "title": "Guruvayurappan Songs", "description": "Songs for the Lord of Guruvayur.", "match": { "tags": ["guruvayur"] } },
+        { "key": "bhajans", "title": "Krishna Bhajans", "description": "Kirtans and bhajans of Hari's names.", "match": { "categories": ["bhajan"] } },
+        { "key": "mantras", "title": "Krishna Mantras", "description": "Mantras and stotrams for Sri Krishna.", "match": { "categories": ["mantra", "stotram"] } }
+      ]
+    },
+    {
+      "slug": "shiva", "name": "Lord Shiva", "shortName": "Shiva", "nativeName": "ശിവൻ",
+      "aliases": ["siva", "shiv", "mahadeva", "mahadev", "shankara", "nataraja", "vaikathappan", "om namah shivaya"],
+      "tagline": "Om Namah Shivaya",
+      "intro": "Lord Shiva is worshipped in great temples across Kerala, from Vaikom to Vadakkunnathan. Listen to Shiva devotional songs, Shiva bhajans and powerful mantras like Om Namah Shivaya for meditation, Pradosham and Shivaratri.",
+      "seoTitle": "Shiva Devotional Songs – Malayalam Shiva Bhajans & Mantras",
+      "seoDescription": "Shiva devotional songs in Malayalam and Sanskrit, Om Namah Shivaya chants, Shiva bhajans for Shivaratri and Pradosham. Listen on BhaktiSwaram.",
+      "image": "/images/deities/shiva.svg", "accent": "#1B2433", "order": 4,
+      "collections": [
+        { "key": "mantras", "title": "Shiva Mantras", "description": "Chants for meditation and Pradosham.", "match": { "categories": ["mantra", "stotram"] } },
+        { "key": "bhajans", "title": "Shiva Bhajans", "description": "Devotional songs for Mahadeva.", "match": { "categories": ["bhajan", "song"] } }
+      ]
+    },
+    {
+      "slug": "devi", "name": "Goddess Devi", "shortName": "Devi", "nativeName": "ദേവി",
+      "aliases": ["amma", "bhagavathi", "durga", "lakshmi", "saraswathi", "kali", "bhadrakali", "chottanikkara", "attukal", "mookambika", "parvati"],
+      "tagline": "Amme Narayana, Devi Narayana",
+      "intro": "The Divine Mother is worshipped as Bhagavathi in countless Kerala kavus and temples – Chottanikkara, Attukal, Kodungallur and Mookambika. Listen to Devi devotional songs, bhajans and stotrams for Navaratri and daily prayer.",
+      "seoTitle": "Devi Devotional Songs Malayalam – Bhagavathi Songs & Navaratri Bhajans",
+      "seoDescription": "Listen to Devi devotional songs in Malayalam, Bhagavathi songs, Navaratri bhajans and Devi stotrams on BhaktiSwaram.",
+      "image": "/images/deities/devi.svg", "accent": "#6B0F1E", "order": 5,
+      "collections": [
+        { "key": "navaratri", "title": "Navaratri Collection", "description": "Nine nights of devotion to the Mother.", "match": { "tags": ["navaratri"] } },
+        { "key": "bhajans", "title": "Devi Bhajans", "description": "Songs for Bhagavathi.", "match": { "categories": ["bhajan", "song"] } },
+        { "key": "mantras", "title": "Devi Stotrams & Mantras", "description": "Chants for the Divine Mother.", "match": { "categories": ["mantra", "stotram"] } }
+      ]
+    },
+    {
+      "slug": "murugan", "name": "Lord Murugan", "shortName": "Murugan", "nativeName": "മുരുകൻ",
+      "aliases": ["subramanya", "subrahmanya", "karthikeya", "skanda", "shanmukha", "velayudha", "palani", "kumara"],
+      "tagline": "Vel Muruga, Vetrivel Muruga",
+      "intro": "Lord Murugan, beloved as Subramanya in Kerala and Tamil Nadu, is the youthful god of wisdom and valour. Listen to Murugan devotional songs in Malayalam and Tamil, Kavadi songs for Thaipooyam and Skanda mantras.",
+      "seoTitle": "Murugan Devotional Songs – Subramanya Songs Malayalam & Tamil",
+      "seoDescription": "Murugan devotional songs in Malayalam and Tamil, Subramanya bhajans, Thaipooyam Kavadi songs and Skanda mantras on BhaktiSwaram.",
+      "image": "/images/deities/murugan.svg", "accent": "#7A2A0A", "order": 6,
+      "collections": [
+        { "key": "thaipooyam", "title": "Thaipooyam & Kavadi Songs", "description": "Festive songs for Murugan's festival.", "match": { "tags": ["thaipooyam"] } },
+        { "key": "bhajans", "title": "Murugan Bhajans", "description": "Songs for Velayudha.", "match": { "categories": ["bhajan", "song"] } }
+      ]
+    },
+    {
+      "slug": "vishnu", "name": "Lord Vishnu", "shortName": "Vishnu", "nativeName": "വിഷ്ണു",
+      "aliases": ["narayana", "padmanabha", "anantha", "hari", "venkateswara", "balaji", "vishnu sahasranamam"],
+      "tagline": "Om Namo Narayanaya",
+      "intro": "Lord Vishnu, the preserver, is worshipped as Sree Padmanabha in Thiruvananthapuram and in countless Vishnu temples across Kerala. Listen to Vishnu devotional songs, Narayana nama japam and stotrams.",
+      "seoTitle": "Vishnu Devotional Songs – Narayana Bhajans & Vishnu Mantras",
+      "seoDescription": "Listen to Vishnu devotional songs, Narayana nama japam, Padmanabha songs and Vishnu stotrams in Malayalam and Sanskrit on BhaktiSwaram.",
+      "image": "/images/deities/vishnu.svg", "accent": "#102A5C", "order": 7,
+      "collections": [
+        { "key": "mantras", "title": "Vishnu Mantras & Stotrams", "description": "Narayana chants for daily worship.", "match": { "categories": ["mantra", "stotram"] } },
+        { "key": "bhajans", "title": "Narayana Bhajans", "description": "Songs for the Preserver.", "match": { "categories": ["bhajan", "song"] } }
+      ]
+    },
+    {
+      "slug": "rama", "name": "Lord Rama", "shortName": "Rama", "nativeName": "ശ്രീരാമൻ",
+      "aliases": ["sri rama", "sree rama", "ram", "raghava", "ramayana", "ramayanam", "karkidakam", "ram nam"],
+      "tagline": "Sree Rama Jayam",
+      "intro": "During Karkidakam, Kerala homes echo with the Ramayana. Listen to Rama devotional songs, Rama nama bhajans and chants celebrating the ideal king of Ayodhya.",
+      "seoTitle": "Rama Devotional Songs – Sree Rama Bhajans & Ramayana Month Songs",
+      "seoDescription": "Rama devotional songs, Sree Rama nama bhajans and songs for the Karkidakam Ramayana month in Malayalam, Hindi and Sanskrit on BhaktiSwaram.",
+      "image": "/images/deities/rama.svg", "accent": "#1F3A26", "order": 8,
+      "collections": [
+        { "key": "bhajans", "title": "Rama Nama Bhajans", "description": "Songs of the holy name.", "match": { "categories": ["bhajan", "song"] } },
+        { "key": "mantras", "title": "Rama Mantras", "description": "Chants for Sri Rama.", "match": { "categories": ["mantra", "stotram"] } }
+      ]
+    },
+    {
+      "slug": "hanuman", "name": "Lord Hanuman", "shortName": "Hanuman", "nativeName": "ഹനുമാൻ",
+      "aliases": ["anjaneya", "anjaneyan", "maruti", "bajrangbali", "pavanputra", "hanuman chalisa"],
+      "tagline": "Jai Sree Hanuman",
+      "intro": "Lord Hanuman, the devoted servant of Sri Rama, is a symbol of strength, courage and devotion. Listen to Hanuman devotional songs, bhajans and chants for Tuesdays, Saturdays and Hanuman Jayanthi.",
+      "seoTitle": "Hanuman Devotional Songs – Anjaneya Bhajans & Mantras",
+      "seoDescription": "Listen to Hanuman devotional songs, Anjaneya bhajans and mantras for strength and courage in Malayalam, Hindi and Sanskrit on BhaktiSwaram.",
+      "image": "/images/deities/hanuman.svg", "accent": "#7A3008", "order": 9,
+      "collections": [
+        { "key": "bhajans", "title": "Hanuman Bhajans", "description": "Songs for Anjaneya.", "match": { "categories": ["bhajan", "song"] } },
+        { "key": "mantras", "title": "Hanuman Mantras", "description": "Chants for courage and strength.", "match": { "categories": ["mantra", "stotram"] } }
+      ]
+    },
+    {
+      "slug": "others", "name": "Other Deities", "shortName": "Others", "nativeName": "മറ്റു ദേവതകൾ",
+      "aliases": ["sree narayana guru", "navagraha", "surya", "nagaraja", "temple", "festival", "onam", "vishu"],
+      "tagline": "Many forms, one devotion",
+      "intro": "Kerala's spiritual life embraces many forms of the divine – Nagaraja, Surya, the Navagrahas and more – along with festival songs for Vishu and Onam. Explore devotional music beyond the major deities.",
+      "seoTitle": "Hindu Devotional Songs Malayalam – Festival Songs & More Deities",
+      "seoDescription": "Malayalam Hindu devotional songs for Nagaraja, Surya, the Navagrahas and festival songs for Vishu and Onam on BhaktiSwaram.",
+      "image": "/images/deities/others.svg", "accent": "#4A0D18", "order": 10,
+      "collections": [
+        { "key": "festival", "title": "Festival Songs", "description": "Songs for Vishu, Onam and temple festivals.", "match": { "tags": ["festival"] } },
+        { "key": "mantras", "title": "Mantras", "description": "Chants for many forms of the divine.", "match": { "categories": ["mantra", "stotram"] } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+import { Link } from 'react-router-dom';
+import type { Deity } from '../../types/catalog';
+import { songsByDeity } from '../../services/catalog';
+
+export function DeityCard({ deity, compact }: { deity: Deity; compact?: boolean }) {
+  const count = songsByDeity(deity.slug).length;
+  return (
+    <Link
+      to={`/deities/${deity.slug}`}
+      className={`group relative block overflow-hidden rounded-2xl shadow-card ring-1 ring-gold/20 transition duration-300 hover:-translate-y-1 hover:shadow-lift ${compact ? 'w-36 md:w-40' : ''}`}
+      aria-label={`${deity.name} – ${count} devotional songs`}
+    >
+      <div className="aspect-[4/5]">
+        <img src={deity.image} alt={`Symbolic artwork for ${deity.name}`} width={300} height={375} loading="lazy" decoding="async"
+          className="size-full object-cover transition duration-700 group-hover:scale-110" />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-3.5 md:p-4">
+        <p className="ml text-xs text-gold-pale/90">{deity.nativeName}</p>
+        <h3 className="font-display text-xl font-bold leading-tight text-white md:text-2xl">{deity.shortName}</h3>
+        <p className="mt-0.5 text-xs text-white/70">{count} songs</p>
+      </div>
+    </Link>
+  );
+}

@@ -1,0 +1,104 @@
+{
+  "albums": [
+    {
+      "id": "mandala-sessions",
+      "title": "Mandala Kaalam Sessions",
+      "deity": "ayyappa",
+      "year": 2026,
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "vinayaka-dawn",
+      "title": "Vinayaka Dawn",
+      "deity": "ganapathi",
+      "year": 2026,
+      "artistIds": [
+        "murali-flute"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "guruvayur-evenings",
+      "title": "Guruvayur Evenings",
+      "deity": "krishna",
+      "year": 2026,
+      "artistIds": [
+        "murali-flute"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "shiva-nada",
+      "title": "Shiva Nada",
+      "deity": "shiva",
+      "year": 2026,
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "devi-prarthana",
+      "title": "Devi Prarthana",
+      "deity": "devi",
+      "year": 2026,
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "shanmukha",
+      "title": "Shanmukha",
+      "deity": "murugan",
+      "year": 2026,
+      "artistIds": [
+        "kshetra-rhythm"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "ananta",
+      "title": "Ananta",
+      "deity": "vishnu",
+      "year": 2026,
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "ramanama",
+      "title": "Ramanama",
+      "deity": "rama",
+      "year": 2026,
+      "artistIds": [
+        "bs-ensemble"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "anjaneya",
+      "title": "Anjaneya",
+      "deity": "hanuman",
+      "year": 2026,
+      "artistIds": [
+        "kshetra-rhythm"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "pranavam",
+      "title": "Pranavam \u2013 Mantra Meditations",
+      "deity": "others",
+      "year": 2026,
+      "artistIds": [
+        "nada-chant-circle"
+      ],
+      "isDemo": true
+    }
+  ]
+}

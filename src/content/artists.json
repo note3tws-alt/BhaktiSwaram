@@ -1,0 +1,82 @@
+{
+  "artists": [
+    {
+      "id": "bs-ensemble",
+      "name": "BhaktiSwaram Ensemble",
+      "bio": "House ensemble credit for BhaktiSwaram's original demo recordings.",
+      "isDemo": true
+    },
+    {
+      "id": "sopanam-strings",
+      "name": "Sopanam Strings",
+      "bio": "Demo credit for plucked-string placeholder tracks.",
+      "isDemo": true
+    },
+    {
+      "id": "nada-chant-circle",
+      "name": "Nada Chant Circle",
+      "bio": "Demo credit for meditative drone and chant-style placeholder tracks.",
+      "isDemo": true
+    },
+    {
+      "id": "murali-flute",
+      "name": "Murali Flute Studio",
+      "bio": "Demo credit for flute-style placeholder tracks.",
+      "isDemo": true
+    },
+    {
+      "id": "kshetra-rhythm",
+      "name": "Kshetra Rhythm Collective",
+      "bio": "Demo credit for percussion in placeholder tracks.",
+      "isDemo": true
+    },
+    {
+      "id": "kj-yesudas",
+      "name": "K. J. Yesudas"
+    },
+    {
+      "id": "rahul-vellal",
+      "name": "Rahul Vellal"
+    },
+    {
+      "id": "raghuram-manikandan",
+      "name": "Raghuram Manikandan"
+    },
+    {
+      "id": "akhila-pajimannu",
+      "name": "Akhila Pajimannu"
+    },
+    {
+      "id": "mg-sreekumar",
+      "name": "M. G. Sreekumar"
+    },
+    {
+      "id": "hiranmayee-rajagopal",
+      "name": "Hiranmayee Rajagopal"
+    },
+    {
+      "id": "soolamangalam-sisters",
+      "name": "Soolamangalam Sisters"
+    },
+    {
+      "id": "swetha-ashok",
+      "name": "Swetha Ashok"
+    },
+    {
+      "id": "sachet-tandon",
+      "name": "Sachet Tandon"
+    },
+    {
+      "id": "kalyani-menon",
+      "name": "Kalyani Menon"
+    },
+    {
+      "id": "cl-records",
+      "name": "CL Records Bhakthi Malar"
+    },
+    {
+      "id": "mc-audios",
+      "name": "MC Audios"
+    }
+  ]
+}
