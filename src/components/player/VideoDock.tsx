@@ -31,12 +31,12 @@ export function VideoDock() {
     return () => { ro.disconnect(); root.style.setProperty('--video-h', '0px'); };
   }, [mode]);
 
-  const thumb = isYT && p.current?.youtubeId ? `url(https://i.ytimg.com/vi/${p.current.youtubeId}/hqdefault.jpg)` : undefined;
+  // No YouTube thumbnail behind the player: nothing is requested from YouTube until the
+  // visitor has chosen to load the player (see services/dialogs.ts).
   return (
     <div
       ref={ref}
-      className={`video-dock video-dock--${mode} bg-cover bg-center`}
-      style={{ backgroundImage: thumb }}
+      className={`video-dock video-dock--${mode} bg-maroon-night`}
       aria-label={p.current ? `YouTube video: ${p.current.title}` : undefined}
       aria-hidden={mode === 'hidden'}
     />

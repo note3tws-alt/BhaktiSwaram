@@ -1,7 +1,8 @@
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode,
 } from 'react';
-import { artistNames, coverFor, getSong, resolveSongId } from '../services/catalog';
+import { artistNames, coverFor, getSong, isPlayable, resolveSongId } from '../services/catalog';
+import { hasYouTubeConsent, openConsentDialog, openSourceDialog } from '../services/dialogs';
 import { AudioEngine } from '../services/player/audioEngine';
 import { YouTubeEngine } from '../services/player/youtubeEngine';
 import { PLAY_SECONDS, recordPlay } from '../services/plays';
@@ -112,7 +113,9 @@ const PlayerContext = createContext<PlayerApi | null>(null);
 const TimeContext = createContext<TimeState>({ currentTime: 0, duration: 0 });
 
 const idOf = (s: Song | string) => (typeof s === 'string' ? s : s.id);
-const sourceOf = (s: Song | null | undefined) => (s?.youtubeId ? 'youtube' : s?.audioUrl ? 'audio' : null);
+/** Only songs with documented permission (isPlayable) ever reach a playback engine. */
+const sourceOf = (s: Song | null | undefined) => (!isPlayable(s) ? null : s.youtubeId ? 'youtube' : s.audioUrl ? 'audio' : null);
+const playableId = (id: string) => isPlayable(getSong(id));
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const library = useLibrary();
@@ -124,7 +127,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const sleepRef = useRef(sleep);
   sleepRef.current = sleep;
   const saved = useRef(readJSON<Partial<Persisted>>(PERSIST_KEY, {})).current;
-  const validQueue = [...new Set((saved.queue ?? []).filter((id) => getSong(id)).map(resolveSongId))];
+  const validQueue = [...new Set((saved.queue ?? []).filter(playableId).map(resolveSongId))];
 
   const [state, dispatch] = useReducer(reducer, {
     queue: validQueue,
@@ -240,10 +243,18 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     return ytRef.current;
   }, [callbacks]);
 
+  const loadSongRef = useRef<(song: Song, autoplay: boolean, startAt?: number) => void>(() => {});
   const loadSong = useCallback((song: Song, autoplay: boolean, startAt = 0) => {
     window.clearTimeout(errorTimer.current);
     const kind = sourceOf(song);
     if (!kind) { dispatch({ type: 'status', status: 'error', error: tRef.current('player.err.noSource') }); return; }
+    // Click-to-load: the YouTube player (and any connection to YouTube) is created only after
+    // the visitor has agreed to load it.
+    if (kind === 'youtube' && !hasYouTubeConsent()) {
+      dispatch({ type: 'status', status: 'paused', error: null });
+      openConsentDialog(() => loadSongRef.current(song, true, startAt));
+      return;
+    }
     const engine = getEngine(kind);
     if (!engine) { dispatch({ type: 'status', status: 'error', error: tRef.current('player.err.starting') }); return; }
     if (activeRef.current && activeRef.current !== engine) activeRef.current.stop();
@@ -258,6 +269,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (kind === 'youtube' && autoplay) dispatch({ type: 'ui', patch: { videoHidden: false } });
     engine.load(kind === 'youtube' ? song.youtubeId! : song.audioUrl!, { autoplay, startAt });
   }, [getEngine]);
+  loadSongRef.current = loadSong;
 
   const playAt = useCallback((queue: string[], index: number) => {
     const song = getSong(queue[index]);
@@ -293,8 +305,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   advanceRef.current = advance;
 
   const playQueue = useCallback<PlayerApi['playQueue']>((songs, startIndex = 0, opts) => {
-    let ids = songs.map(idOf).filter((id) => getSong(id));
-    if (!ids.length) return;
+    const all = songs.map(idOf).filter((id) => getSong(id));
+    let ids = all.filter(playableId);
+    if (!ids.length) { if (all.length) openSourceDialog(getSong(all[0])!); return; }
     let index = Math.min(Math.max(startIndex, 0), ids.length - 1);
     const wantShuffle = opts?.shuffle ?? stateRef.current.shuffle;
     if (wantShuffle) {
@@ -311,6 +324,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const playSong = useCallback<PlayerApi['playSong']>((song, context) => {
     const id = idOf(song);
+    const target = getSong(id);
+    if (!target) return;
+    if (!isPlayable(target)) { openSourceDialog(target); return; }
     const s = stateRef.current;
     if (s.queue[s.index] === id && loadedIdRef.current === id) {
       // tapping the current song toggles it
@@ -318,7 +334,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       else activeRef.current?.play();
       return;
     }
-    const ctx = context?.length ? context.map(idOf) : [id];
+    const ctx = context?.length ? context.map(idOf).filter((x) => x === id || playableId(x)) : [id];
     const start = Math.max(ctx.indexOf(id), 0);
     if (s.shuffle) {
       const rest = shuffled(ctx.filter((x) => x !== id));
@@ -401,6 +417,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const addToQueue = useCallback((song: Song | string) => {
     const s = stateRef.current;
     const id = idOf(song);
+    if (!playableId(id)) { const x = getSong(id); if (x) openSourceDialog(x); return; }
     if (!s.queue.length) { playQueue([id]); return; }
     dispatch({ type: 'setQueue', queue: [...s.queue, id], index: s.index });
     toast(tRef.current('player.addedToQueue'), 'success');
@@ -409,6 +426,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const playNext = useCallback((song: Song | string) => {
     const s = stateRef.current;
     const id = idOf(song);
+    if (!playableId(id)) { const x = getSong(id); if (x) openSourceDialog(x); return; }
     if (!s.queue.length) { playQueue([id]); return; }
     const q = s.queue.slice();
     q.splice(s.index + 1, 0, id);

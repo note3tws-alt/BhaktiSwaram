@@ -19,7 +19,6 @@ type RawSong = Partial<Song> & Pick<Song, 'id' | 'title' | 'deity' | 'artistIds'
 const withDefaults = (s: RawSong): Song => ({
   featured: false, published: true, isDemo: false, plays: 0, tags: [], addedAt: '2026-12-01',
   ...s,
-  license: s.license ?? (s.sourceChannel ? `Streamed via YouTube's official embedded player from the ${s.sourceChannel} channel. All rights belong to the owner.` : undefined),
 });
 const songsJson = JSON.parse(songsText) as { songs: RawSong[] };
 const allSongs = songsJson.songs.map(withDefaults).filter((s) => s.published && (s.youtubeId || s.audioUrl));
@@ -181,17 +180,29 @@ export const deityThumb = (d?: Deity | null) => d?.photo?.thumb ?? d?.image ?? '
 /** Large deity picture for banners. */
 export const deityPhoto = (d?: Deity | null) => d?.photo?.src ?? d?.image ?? '/images/deities/others.svg';
 
+/**
+ * Song artwork is always BhaktiSwaram's own deity artwork (see artwork.json). YouTube
+ * thumbnails are never shown: they often contain album covers or singer photographs we have
+ * no licence for, and loading them would contact Google before the visitor chose to.
+ */
 export function coverFor(song: Song): string {
-  if (song.coverImage) return song.coverImage;
-  if (song.youtubeId) return `https://i.ytimg.com/vi/${song.youtubeId}/hqdefault.jpg`;
-  return deityThumb(getDeity(song.deity));
+  return song.coverImage ?? deityThumb(getDeity(song.deity));
 }
+export const smallCoverFor = coverFor;
 
 /**
- * Artwork for small spots (under 120 px). YouTube's rules require a video thumbnail that starts
- * playback to be at least 120 px wide, so small rows use the song's own cover or the deity painting.
+ * Playback gate. A song may play inside BhaktiSwaram only when the music source database
+ * marks it VERIFIED (written permission on file) and it has a source. Everything else is
+ * shown with a link to the original upload instead. Songs disabled at runtime because of a
+ * copyright complaint (services/contentStatus.ts) are not playable either.
  */
-export const smallCoverFor = (song: Song): string => song.coverImage ?? deityThumb(getDeity(song.deity));
+let disabledIds = new Set<string>();
+export const setDisabledSongs = (ids: string[]) => { disabledIds = new Set(ids); };
+export const isDisabled = (song: Song) => disabledIds.has(song.id);
+export const isPlayable = (song: Song | null | undefined): song is Song =>
+  !!song && song.rights === 'verified' && !disabledIds.has(song.id) && !!(song.youtubeId || (song.audioUrl && song.license));
+/** Link to the original upload, for songs that are not played here. */
+export const sourceUrl = (song: Song) => (song.youtubeId ? `https://www.youtube.com/watch?v=${song.youtubeId}` : undefined);
 
 export const categoryLabel: Record<string, string> = {
   song: 'Song', bhajan: 'Bhajan', mantra: 'Mantra', stotram: 'Stotram', aarti: 'Aarti',

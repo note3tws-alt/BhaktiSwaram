@@ -1,28 +1,66 @@
 #!/usr/bin/env python3
 """
-Builds / refreshes the music rights register: src/content/rights.json.
+Builds the MUSIC SOURCE DATABASE (src/content/rights.json) and applies its decisions to
+songs.json. This file is the single source of truth for whether a song may appear on
+BhaktiSwaram and whether it may play there.
 
-One record per song in songs.json (published or not). The register is NOT bundled into the
-website; it is the working file for licensing review. Fields that a person fills in
-(permissionStatus, rightsHolder, permissionReference, reviewStatus, notes) are preserved on
-every refresh; only the facts derived from songs.json are recomputed.
+Statuses (the only three):
+  VERIFIED      Rights and permissions are documented: permissionStatus "granted" with a named
+                rightsHolder and a permissionReference (a letter, licence or contract on file).
+                Only VERIFIED songs may play inside BhaktiSwaram (click-to-load YouTube player
+                or a licensed audio file).
+  NEEDS REVIEW  The source exists and is published by a channel that may hold the rights
+                (a record label's channel, or an artist's or organisation's own channel), but
+                ownership/authority is not documented. Listed with title, artist and a link to
+                the original upload. Never played on BhaktiSwaram.
+  REMOVE        Unauthorised, suspicious or unverified material, a source that is gone, a
+                disputed song, or anything a person marked REMOVE. Unpublished: not listed,
+                not linked, its page returns 404.
 
-IMPORTANT: availability on YouTube is never treated as permission. Every song starts as
-permissionStatus "not-requested" and reviewStatus "needs-verification" (or "questionable").
+What is NEVER treated as proof of rights:
+  * the video being on YouTube, or YouTube allowing embedding;
+  * the channel being "official" or having YouTube's verified badge;
+  * the channel name containing a label's name.
 
-  python3 scripts/rights/build-rights.py            # refresh rights.json
-  python3 scripts/rights/build-rights.py --csv out.csv   # also export a spreadsheet
+Fields a person fills in are kept on every refresh (see MANUAL below). Everything else is
+recomputed from songs.json, artists.json, albums.json and, when present, the YouTube
+oEmbed check in scripts/rights/youtube-check.json.
+
+  python3 scripts/rights/build-rights.py                  # refresh rights.json + songs.json
+  python3 scripts/rights/build-rights.py --csv out.csv    # also export the audit spreadsheet
+  python3 scripts/rights/build-rights.py --dry            # report only, write nothing
 """
 import csv, json, os, re, sys
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 C = lambda *p: os.path.join(ROOT, 'src', 'content', *p)
-CHECKED = '2026-12-01'
+CHECK_FILE = os.path.join(ROOT, 'scripts', 'rights', 'youtube-check.json')
+FIRST_CHECK = '2026-12-01'  # oEmbed check done when the songs were imported
 
-# Uploading channel -> what kind of uploader it is and which company the name points to.
-# Based on the channel NAME only: whether the channel is the label's verified official
-# channel, and whether that label owns the recording, still has to be confirmed.
-LABEL = 'label'; ARTIST = 'artist'; ORG = 'organisation'; TOPIC = 'auto-generated'
+VERIFIED, REVIEW, REMOVE = 'VERIFIED', 'NEEDS REVIEW', 'REMOVE'
+
+# Filled in by a person, never inferred. Kept across refreshes.
+MANUAL = {
+    'composer': None, 'lyricist': None, 'producer': None,
+    # Has the channel been confirmed (in writing, or on the label's own website) as an
+    # authorised outlet of the rights holder? true / false / null (= not checked)
+    'channelAuthorised': None, 'channelAuthorisationEvidence': None,
+    # Licensing authority for BhaktiSwaram itself
+    'permissionStatus': 'not-requested',   # not-requested | requested | granted | refused
+    'rightsHolder': None, 'permissionReference': None, 'permissionScope': None,
+    'permissionDate': None, 'permissionExpires': None,
+    # Copyright complaint in progress: {"complaintId": "...", "since": "YYYY-MM-DD", "note": "..."}
+    'dispute': None,
+    # A person's decision after review: "REMOVE" or "NEEDS REVIEW" (overrides automatic flags,
+    # but can never make a song VERIFIED - only documented permission can do that)
+    'manualStatus': None, 'reviewedBy': None, 'reviewedAt': None,
+    'notes': None,
+}
+
+# Uploading channel -> kind of uploader and the company its NAME points to.
+# Name only: it is not evidence that the channel is authorised or owns the recording.
+LABEL, ARTIST, ORG, TOPIC = 'label', 'artist', 'organisation', 'auto-generated'
 CHANNELS = {
     'MC Audios And Videos Malayalam': (LABEL, 'MC Audios'), 'mcvideostamil': (LABEL, 'MC Audios'),
     'mcaudiosindia': (LABEL, 'MC Audios'), 'MC Audios Ayyappa Devotional Songs': (LABEL, 'MC Audios'),
@@ -65,93 +103,194 @@ def channel_info(name):
     return CHANNELS.get(name, ('unknown', None))
 
 
+def load_checks():
+    """Optional fresh YouTube oEmbed results, keyed by video id:
+    {"<videoId>": {"checkedAt", "available", "embeddable", "title", "channelName", "channelUrl"}}"""
+    if not os.path.exists(CHECK_FILE):
+        return {}
+    data = json.load(open(CHECK_FILE, encoding='utf-8'))
+    return data.get('videos', data)
+
+
+def decide(s, kind, label, check, man):
+    """Returns (status, reasons, removeFlags). removeFlags are automatic reasons for REMOVE."""
+    flags = []
+    if kind == TOPIC:
+        flags.append('YouTube auto-generated "Topic" channel: distributor and rights holder not named')
+    if kind == 'unknown':
+        flags.append('Uploader not identified as a label, artist or organisation channel')
+    if kind == LABEL and not label:
+        flags.append('Channel name does not identify any record label')
+    if s.get('sourceChannel') in FILM_RISK_CHANNELS:
+        flags.append('Film/pop label channel: may be a film soundtrack rather than a devotional release')
+    if JUNK.search(s['title']):
+        flags.append('Title looks like a remix, cover, link or social clip')
+    if s.get('review') and not str(s.get('review')).startswith('Rights audit:'):
+        flags.append('Held from the site by the catalogue review: ' + s['review'])
+    if not s.get('youtubeId') and not s.get('audioUrl'):
+        flags.append('No source')
+    if check and check.get('available') is False:
+        flags.append('Video is no longer available on YouTube (checked ' + str(check.get('checkedAt')) + ')')
+    if check and check.get('channelName') and s.get('sourceChannel') and check['channelName'] != s['sourceChannel']:
+        flags.append(f"Channel now reported by YouTube ({check['channelName']}) differs from the recorded channel")
+
+    granted = (man['permissionStatus'] == 'granted' and man['rightsHolder'] and man['permissionReference'])
+    playable_source = s.get('audioUrl') or (s.get('youtubeId') and not (check and check.get('embeddable') is False))
+
+    if man['dispute']:
+        return REMOVE, ['Disabled while a copyright complaint is investigated (' + str(man['dispute'].get('complaintId')) + ')'], flags
+    if man['permissionStatus'] == 'refused':
+        return REMOVE, ['Rights holder refused permission'], flags
+    if man['manualStatus'] == REMOVE:
+        return REMOVE, ['Marked REMOVE after review' + (': ' + man['notes'] if man['notes'] else '')], flags
+    if granted and playable_source and not (check and check.get('available') is False):
+        return VERIFIED, ['Permission documented: ' + str(man['permissionReference'])], flags
+    if man['manualStatus'] == REVIEW and not (check and check.get('available') is False):
+        return REVIEW, ['Reviewed by a person; rights not yet documented'], flags
+    if flags:
+        return REMOVE, flags, flags
+    reasons = ['No written permission or licence on file']
+    if kind == LABEL:
+        reasons.append(f'Uploaded by a channel whose name points to {label}; not confirmed as the rights holder or an authorised outlet')
+    else:
+        reasons.append("Uploaded by the artist's/organisation's own channel; ownership of the recording not confirmed")
+    return REVIEW, reasons, flags
+
+
 def main():
-    songs = json.load(open(C('songs.json')))['songs']
-    artists = {a['id']: a for a in json.load(open(C('artists.json')))['artists']}
-    albums = {a['id']: a for a in json.load(open(C('albums.json')))['albums']}
+    dry = '--dry' in sys.argv
+    songs_doc = json.load(open(C('songs.json'), encoding='utf-8'))
+    songs = songs_doc['songs']
+    artists = {a['id']: a for a in json.load(open(C('artists.json'), encoding='utf-8'))['artists']}
+    albums = {a['id']: a for a in json.load(open(C('albums.json'), encoding='utf-8'))['albums']}
+    checks = load_checks()
     old = {}
     if os.path.exists(C('rights.json')):
-        old = {r['id']: r for r in json.load(open(C('rights.json')))['songs']}
+        for r in json.load(open(C('rights.json'), encoding='utf-8'))['songs']:
+            old[r['id']] = r
 
     out = []
     for s in songs:
-        kind, label = channel_info(s.get('sourceChannel'))
-        singers = [artists[a]['name'] for a in s['artistIds'] if a in artists and not artists[a].get('label')]
-        flags = []
-        if kind == TOPIC:
-            flags.append('YouTube auto-generated "Topic" channel: the distributor and rights holder are not named')
-        if kind in (ARTIST, ORG):
-            flags.append('Uploaded by an artist or organisation channel: confirm it owns the recording (not only the performance)')
-        if kind == 'unknown':
-            flags.append('Uploader not identified as a label, artist or temple channel')
-        if kind == LABEL and not label:
-            flags.append('Channel name does not clearly identify the label')
-        if s.get('sourceChannel') in FILM_RISK_CHANNELS:
-            flags.append('Film/pop label channel: check the song is devotional and not a film soundtrack')
-        if JUNK.search(s['title']):
-            flags.append('Title looks like a remix, cover, link or social clip')
-        if s.get('published') is False:
-            flags.append('Held from the site: ' + (s.get('review') or 'unpublished'))
-        if not s.get('youtubeId') and not s.get('audioUrl'):
-            flags.append('No playable source')
-
         prev = old.get(s['id'], {})
-        auto = 'questionable' if flags else 'needs-verification'
-        # keep a person's decision; otherwise follow the automatic flags
-        review = prev['reviewStatus'] if prev.get('reviewStatus') in ('verified', 'disabled') else auto
-        # A manual "disabled" must also be reflected by published:false in songs.json (validated at build).
+        man = {k: prev.get(k, d) for k, d in MANUAL.items()}
+        # migrate the first register's fields
+        if prev.get('reviewStatus') == 'disabled' and not man['manualStatus']:
+            man['manualStatus'] = REMOVE
+        kind, label = channel_info(s.get('sourceChannel'))
+        check = checks.get(s.get('youtubeId') or '', None)
+        status, reasons, flags = decide(s, kind, label, check, man)
+        singers = [artists[a]['name'] for a in s['artistIds'] if a in artists and not artists[a].get('label')]
+        yt = s.get('youtubeId')
         rec = {
             'id': s['id'],
             'title': s['title'],
             'singers': singers,
+            'composer': man['composer'],
+            'lyricist': man['lyricist'],
             'album': albums.get(s.get('albumId'), {}).get('title') if s.get('albumId') else None,
-            'sourceUrl': f"https://www.youtube.com/watch?v={s['youtubeId']}" if s.get('youtubeId') else s.get('audioUrl'),
-            'uploader': s.get('sourceChannel'),
-            'uploaderType': kind,
+            'producer': man['producer'],
+            'sourceUrl': f'https://www.youtube.com/watch?v={yt}' if yt else s.get('audioUrl'),
+            'channelName': (check or {}).get('channelName') or s.get('sourceChannel'),
+            'channelUrl': (check or {}).get('channelUrl'),
+            'channelKind': kind,
             'labelFromChannelName': label,
-            'embedAllowed': {'value': bool(s.get('youtubeId')), 'checkedAt': CHECKED, 'method': 'YouTube oEmbed'} if s.get('youtubeId') else None,
-            # --- filled in by a person; never inferred from YouTube availability ---
-            'permissionStatus': prev.get('permissionStatus', 'not-requested'),
-            'rightsHolder': prev.get('rightsHolder'),
-            'permissionReference': prev.get('permissionReference'),
-            'reviewStatus': review,
-            'notes': prev.get('notes'),
-            # --- automatic ---
+            'channelAuthorised': man['channelAuthorised'],
+            'channelAuthorisationEvidence': man['channelAuthorisationEvidence'],
+            'embedding': ({'enabled': (check or {}).get('embeddable', True), 'available': (check or {}).get('available', True),
+                           'checkedAt': (check or {}).get('checkedAt', FIRST_CHECK), 'method': 'YouTube oEmbed'} if yt else None),
+            'permissionStatus': man['permissionStatus'],
+            'rightsHolder': man['rightsHolder'],
+            'permissionReference': man['permissionReference'],
+            'permissionScope': man['permissionScope'],
+            'permissionDate': man['permissionDate'],
+            'permissionExpires': man['permissionExpires'],
+            'dispute': man['dispute'],
+            'manualStatus': man['manualStatus'],
+            'reviewedBy': man['reviewedBy'],
+            'reviewedAt': man['reviewedAt'],
+            'notes': man['notes'],
+            'status': status,
+            'statusReasons': reasons,
             'flags': flags,
         }
         out.append(rec)
 
+    # ---- apply to songs.json -------------------------------------------------------------
+    by_id = {r['id']: r for r in out}
+    changed = 0
+    for s in songs:
+        r = by_id[s['id']]
+        before = (s.get('published', True), s.get('rights'), s.get('review'))
+        s.pop('rights', None)
+        if r['status'] == VERIFIED:
+            s['rights'] = 'verified'
+        if r['status'] == REMOVE:
+            s['published'] = False
+            if not s.get('review') or str(s.get('review')).startswith('Rights audit:'):
+                s['review'] = 'Rights audit: ' + r['statusReasons'][0]
+        else:
+            s.pop('published', None)
+            if str(s.get('review', '')).startswith('Rights audit:'):
+                s.pop('review', None)
+            if s.get('review'):  # held by the catalogue review and reinstated by a person
+                s.pop('review', None)
+        if (s.get('published', True), s.get('rights'), s.get('review')) != before:
+            changed += 1
+
+    counts = Counter(r['status'] for r in out)
+    print(f"{len(out)} songs: " + ', '.join(f'{k} {counts.get(k, 0)}' for k in (VERIFIED, REVIEW, REMOVE)) + f'; songs.json entries changed: {changed}')
+    if dry:
+        return
+
     doc = {
         '_readme': [
-            'Music rights register for BhaktiSwaram. One record per song in songs.json. Not shipped to the website.',
-            'permissionStatus: not-requested | requested | granted | refused | not-required (only with a written reason in notes).',
-            'reviewStatus: needs-verification | questionable | verified | disabled. "disabled" songs must have published:false in songs.json.',
-            'Embedding being allowed on YouTube is NOT a licence for this site; it only means the YouTube embedded player may play the video.',
-            'uploader / labelFromChannelName come from the YouTube channel name and are not proof of ownership.',
-            'Refresh with: python3 scripts/rights/build-rights.py',
+            'BhaktiSwaram music source database. One record per song in songs.json. NOT shipped to the website (only the status is copied into songs.json).',
+            'status: VERIFIED (permission documented: permissionStatus granted + rightsHolder + permissionReference) | NEEDS REVIEW (source exists, authority not documented; listed with an external link, never played) | REMOVE (unpublished).',
+            'Fill in by hand: composer, lyricist, producer, channelAuthorised (+ evidence), permissionStatus, rightsHolder, permissionReference, permissionScope, permissionDate, permissionExpires, dispute, manualStatus, reviewedBy, reviewedAt, notes.',
+            'YouTube availability, embedding being allowed, an "official" channel or a verified badge are NOT permission and NOT proof of ownership.',
+            'channelName/labelFromChannelName come from the channel name only. channelAuthorised stays null until confirmed with evidence.',
+            'After any edit run: python3 scripts/rights/build-rights.py (then npm run build).',
         ],
-        'updated': CHECKED,
         'songs': out,
     }
-    with open(C('rights.json'), 'w') as f:
-        f.write('{\n')
-        for k in ('_readme', 'updated'):
-            f.write(f'  {json.dumps(k)}: {json.dumps(doc[k], ensure_ascii=False)},\n')
-        f.write('  "songs": [\n' + ',\n'.join('    ' + json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in out) + '\n  ]\n}\n')
+    with open(C('rights.json'), 'w', encoding='utf-8') as f:
+        f.write('{\n  "_readme": ' + json.dumps(doc['_readme'], ensure_ascii=False) + ',\n')
+        f.write('  "songs": [\n' + ',\n'.join('    ' + json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in out) + '\n  ]\n}\n')
+
+    # songs.json keeps its one-song-per-line layout
+    with open(C('songs.json'), 'w', encoding='utf-8') as f:
+        f.write('{\n  "songs": [\n' + ',\n'.join('    ' + json.dumps(s, ensure_ascii=False, separators=(',', ':')) for s in songs) + '\n  ]\n}\n')
 
     if '--csv' in sys.argv:
         path = sys.argv[sys.argv.index('--csv') + 1]
-        cols = ['id', 'title', 'singers', 'album', 'uploader', 'uploaderType', 'labelFromChannelName', 'sourceUrl',
-                'embedAllowed', 'permissionStatus', 'rightsHolder', 'permissionReference', 'reviewStatus', 'flags', 'notes']
-        with open(path, 'w', newline='', encoding='utf-8-sig') as f:
-            w = csv.writer(f); w.writerow(cols)
-            for r in out:
-                w.writerow([', '.join(r[c]) if isinstance(r[c], list) and c != 'flags' else
-                            ' | '.join(r[c]) if c == 'flags' else
-                            ('yes (' + r[c]['checkedAt'] + ')' if c == 'embedAllowed' and r[c] else r[c] or '') for c in cols])
+        cols = [('Song id', 'id'), ('Song title', 'title'), ('Singer', 'singers'), ('Composer', 'composer'),
+                ('Lyricist', 'lyricist'), ('Album', 'album'), ('Recording producer', 'producer'),
+                ('Original YouTube video URL', 'sourceUrl'), ('YouTube channel name', 'channelName'),
+                ('Channel URL', 'channelUrl'), ('Channel kind (from name)', 'channelKind'),
+                ('Label named in channel', 'labelFromChannelName'),
+                ('Channel verified as authorised source', 'channelAuthorised'),
+                ('Embedding enabled', 'embedding'), ('Written permission / licence', 'permissionStatus'),
+                ('Rights holder', 'rightsHolder'), ('Permission reference', 'permissionReference'),
+                ('Verification status', 'status'), ('Why', 'statusReasons'), ('Notes', 'notes')]
 
-    from collections import Counter
-    print(len(out), 'records;', dict(Counter(r['reviewStatus'] for r in out)), dict(Counter(r['uploaderType'] for r in out)))
+        def cell(r, k):
+            v = r[k]
+            if k == 'channelAuthorised':
+                return 'Not confirmed' if v is None else ('Yes' if v else 'No')
+            if k == 'embedding':
+                return '' if not v else (('Yes' if v['enabled'] else 'No') + f" (checked {v['checkedAt']})")
+            if k == 'channelUrl':
+                return v or 'Not recorded yet'
+            if isinstance(v, list):
+                return ' | '.join(v) if k == 'statusReasons' else ', '.join(v)
+            return '' if v is None else v
+        with open(path, 'w', newline='', encoding='utf-8-sig') as f:
+            w = csv.writer(f)
+            w.writerow([c for c, _ in cols])
+            order = {VERIFIED: 0, REMOVE: 1, REVIEW: 2}
+            for r in sorted(out, key=lambda r: order[r['status']]):
+                w.writerow([cell(r, k) for _, k in cols])
+        print('CSV written to', path)
 
 
 if __name__ == '__main__':

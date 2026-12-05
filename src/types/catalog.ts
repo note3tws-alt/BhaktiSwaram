@@ -22,7 +22,7 @@ export interface Song {
   albumId?: string;
   language: LanguageCode;
   durationSec: number;
-  /** Optional custom artwork. Falls back to the YouTube thumbnail, then deity art. */
+  /** Optional custom artwork (must be listed in artwork.json). Falls back to deity art; YouTube thumbnails are never used. */
   coverImage?: string;
   /** Preferred source: an official YouTube upload (11-char video ID). */
   youtubeId?: string;
@@ -42,6 +42,12 @@ export interface Song {
   description?: string;
   /** Why an unpublished song is waiting for a human check (not shown to visitors). */
   review?: string;
+  /**
+   * Set to 'verified' by scripts/rights/build-rights.py ONLY when written permission is on file
+   * (music source database status VERIFIED). Every other published song is NEEDS REVIEW:
+   * listed with a link to its original upload and never played on BhaktiSwaram.
+   */
+  rights?: 'verified';
 }
 
 export interface CollectionRule {
