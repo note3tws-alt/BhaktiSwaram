@@ -132,6 +132,33 @@ for group in groups.values():
                 best['tags'] = sorted(set(best.get('tags', [])) | set(s.get('tags', [])))
                 if not best['tags']:
                     best.pop('tags')
+# reviewed duplicates whose titles are spelled differently (fixes.json "duplicates")
+parent = {}
+def find(x):
+    while parent.get(x, x) != x:
+        x = parent[x]
+    return x
+by_id = {s['id']: s for s in songs if s['id'] not in drop}
+for a, b in fixes.get('duplicates', []):
+    a, b = drop.get(a, a), drop.get(b, b)
+    if a in by_id and b in by_id:
+        parent[find(a)] = find(b)
+clusters = collections.defaultdict(list)
+for x in parent:
+    clusters[find(x)].append(x)
+for root, members in clusters.items():
+    c = [by_id[x] for x in set(members) | {root}]
+    best = max(c, key=lambda s: quality(s, order[s['id']]))
+    for s in c:
+        if s is not best:
+            drop[s['id']] = best['id']
+            if not best.get('titleNative') and s.get('titleNative'):
+                best['titleNative'] = s['titleNative']
+            best['tags'] = sorted(set(best.get('tags', [])) | set(s.get('tags', [])))
+            if not best['tags']:
+                best.pop('tags')
+            best['plays'] = best.get('plays', 0) + s.get('plays', 0)
+            report['duplicates removed: reviewed spelling variants'] += 1
 report['duplicates removed'] = len(drop)
 songs = [s for s in songs if s['id'] not in drop]
 aliases.update(drop)
