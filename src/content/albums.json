@@ -1,0 +1,490 @@
+{
+  "albums": [
+    {
+      "id": "album-vettikottu-vazhunna",
+      "title": "Vettikottu Vazhunna",
+      "deity": "others",
+      "artistIds": []
+    },
+    {
+      "id": "album-thirumangalathappan",
+      "title": "Thirumangalathappan",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-sannidanandan",
+      "title": "Sannidanandan",
+      "deity": "murugan",
+      "artistIds": []
+    },
+    {
+      "id": "album-sreenandanam",
+      "title": "Sreenandanam",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-thrayambakam",
+      "title": "Thrayambakam",
+      "deity": "rama",
+      "artistIds": [
+        "madhu-balakrishnan",
+        "raghuram-manikandan",
+        "biju-narayanan"
+      ]
+    },
+    {
+      "id": "album-vasudevam-bhaje",
+      "title": "Vasudevam Bhaje",
+      "deity": "krishna",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-swami-ayyappan",
+      "title": "Swami Ayyappan",
+      "deity": "ayyappa",
+      "artistIds": [
+        "mg-sreekumar"
+      ]
+    },
+    {
+      "id": "album-thrimadhuram",
+      "title": "Thrimadhuram",
+      "deity": "ganapathi",
+      "artistIds": []
+    },
+    {
+      "id": "album-padmatheertham",
+      "title": "Padmatheertham",
+      "deity": "ganapathi",
+      "artistIds": []
+    },
+    {
+      "id": "album-siva-chaithanyam",
+      "title": "Siva Chaithanyam",
+      "deity": "shiva",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-manikandam",
+      "title": "Manikandam",
+      "deity": "ayyappa",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-dhakshina-ganga",
+      "title": "Dhakshina Ganga",
+      "deity": "ayyappa",
+      "artistIds": [
+        "mg-sreekumar"
+      ]
+    },
+    {
+      "id": "album-kanniswami",
+      "title": "Kanniswami",
+      "deity": "ayyappa",
+      "artistIds": []
+    },
+    {
+      "id": "album-ente-raman",
+      "title": "Ente Raman",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-chowalloor-krishnankutty",
+      "title": "Chowalloor Krishnankutty",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-sivaprasadam",
+      "title": "Sivaprasadam",
+      "deity": "shiva",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-saranayathra",
+      "title": "Saranayathra",
+      "deity": "ayyappa",
+      "artistIds": []
+    },
+    {
+      "id": "album-vinayaka-chaturthi",
+      "title": "Vinayaka Chaturthi",
+      "deity": "ganapathi",
+      "artistIds": []
+    },
+    {
+      "id": "album-ekambika",
+      "title": "Ekambika",
+      "deity": "devi",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-ananthakrishnan",
+      "title": "Ananthakrishnan",
+      "deity": "murugan",
+      "artistIds": []
+    },
+    {
+      "id": "album-dasaratha-nandanan",
+      "title": "Dasaratha Nandanan",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-dharshana-manjari",
+      "title": "Dharshana Manjari",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-poonkettu",
+      "title": "Poonkettu",
+      "deity": "ayyappa",
+      "artistIds": [
+        "mg-sreekumar"
+      ]
+    },
+    {
+      "id": "album-vandheham-gananayakam",
+      "title": "Vandheham Gananayakam",
+      "deity": "ganapathi",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-sankarabharanam",
+      "title": "Sankarabharanam",
+      "deity": "shiva",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-sivadharsanam",
+      "title": "Sivadharsanam",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-daivadasakam",
+      "title": "Daivadasakam",
+      "deity": "vishnu",
+      "artistIds": []
+    },
+    {
+      "id": "album-sannidhanandhan",
+      "title": "Sannidhanandhan",
+      "deity": "murugan",
+      "artistIds": []
+    },
+    {
+      "id": "album-ellam-enikkente-swami",
+      "title": "Ellam Enikkente Swami",
+      "deity": "ganapathi",
+      "artistIds": []
+    },
+    {
+      "id": "album-sivayanamah",
+      "title": "Sivayanamah",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-saranaveedhi",
+      "title": "SaranaVeedhi",
+      "deity": "ayyappa",
+      "artistIds": []
+    },
+    {
+      "id": "album-irumudikettu",
+      "title": "Irumudikettu",
+      "deity": "ayyappa",
+      "artistIds": []
+    },
+    {
+      "id": "album-nalambalam",
+      "title": "Nalambalam",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-mangalarchana",
+      "title": "Mangalarchana",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-kannanum-radhayum",
+      "title": "Kannanum Radhayum",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-thiruvairanikulam",
+      "title": "Thiruvairanikulam",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-amrutha-ganga",
+      "title": "Amrutha Ganga",
+      "deity": "ganapathi",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-palanimala",
+      "title": "Palanimala",
+      "deity": "murugan",
+      "artistIds": []
+    },
+    {
+      "id": "album-pazhanimala",
+      "title": "Pazhanimala",
+      "deity": "murugan",
+      "artistIds": []
+    },
+    {
+      "id": "album-manikandanamam",
+      "title": "Manikandanamam",
+      "deity": "ganapathi",
+      "artistIds": []
+    },
+    {
+      "id": "album-sankaradhyanam",
+      "title": "Sankaradhyanam",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-devapamba",
+      "title": "Devapamba",
+      "deity": "ayyappa",
+      "artistIds": [
+        "mg-sreekumar"
+      ]
+    },
+    {
+      "id": "album-sivathandavam",
+      "title": "Sivathandavam",
+      "deity": "shiva",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-varapradha",
+      "title": "Varapradha",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-lakshmi-narayanam",
+      "title": "Lakshmi Narayanam",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-thrinethram-pavithram",
+      "title": "Thrinethram Pavithram",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-kannanodoppam-orudinam",
+      "title": "Kannanodoppam Orudinam",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-sivadam",
+      "title": "Sivadam",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-chottanikkara",
+      "title": "Chottanikkara",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-thottangal-padunna-katte",
+      "title": "Thottangal Padunna Katte",
+      "deity": "devi",
+      "artistIds": [
+        "ls-eswari"
+      ]
+    },
+    {
+      "id": "album-sree-mookambika-souparnikam",
+      "title": "Sree Mookambika Souparnikam",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-devisaranam",
+      "title": "Devisaranam",
+      "deity": "devi",
+      "artistIds": [
+        "sujatha-mohan"
+      ]
+    },
+    {
+      "id": "album-chottanikkara-devi",
+      "title": "Chottanikkara Devi",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-mrityumjayam",
+      "title": "Mrityumjayam",
+      "deity": "shiva",
+      "artistIds": [
+        "ganesh-sundaram"
+      ]
+    },
+    {
+      "id": "album-panachikkadu",
+      "title": "Panachikkadu",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-seetha-rama",
+      "title": "Seetha Rama",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-pakkalipallam",
+      "title": "Pakkalipallam",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-karnikaram",
+      "title": "Karnikaram",
+      "deity": "others",
+      "artistIds": [
+        "k-s-chithra"
+      ]
+    },
+    {
+      "id": "album-sree-mookambika-devi-manthram",
+      "title": "Sree Mookambika Devi Manthram",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-thamarakannan",
+      "title": "Thamarakannan",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-balanay-kidangooril",
+      "title": "Balanay Kidangooril",
+      "deity": "murugan",
+      "artistIds": []
+    },
+    {
+      "id": "album-dasarchana",
+      "title": "Dasarchana",
+      "deity": "ganapathi",
+      "artistIds": [
+        "madhu-balakrishnan"
+      ]
+    },
+    {
+      "id": "album-avilpothi",
+      "title": "Avilpothi",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-thiruvilwamala-temple",
+      "title": "Thiruvilwamala Temple",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-devi-arappuravilakathamma",
+      "title": "Devi Arappuravilakathamma",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-thanaro-thannaro",
+      "title": "Thanaro Thannaro",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-sree-rama-sandhya-namam",
+      "title": "Sree Rama Sandhya Namam",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-varadhanam",
+      "title": "Varadhanam",
+      "deity": "devi",
+      "artistIds": []
+    },
+    {
+      "id": "album-kannuneerinte",
+      "title": "Kannuneerinte",
+      "deity": "krishna",
+      "artistIds": []
+    },
+    {
+      "id": "album-njanambika",
+      "title": "Njanambika",
+      "deity": "devi",
+      "artistIds": [
+        "p-jayachandran"
+      ]
+    },
+    {
+      "id": "album-ramayanamente",
+      "title": "Ramayanamente",
+      "deity": "rama",
+      "artistIds": []
+    },
+    {
+      "id": "album-aravana",
+      "title": "Aravana",
+      "deity": "ganapathi",
+      "artistIds": []
+    },
+    {
+      "id": "album-dama-dama",
+      "title": "Dama Dama",
+      "deity": "shiva",
+      "artistIds": []
+    },
+    {
+      "id": "album-bhadre-saranam",
+      "title": "Bhadre Saranam",
+      "deity": "devi",
+      "artistIds": []
+    }
+  ]
+}

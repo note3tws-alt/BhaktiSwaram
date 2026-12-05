@@ -1,0 +1,40 @@
+{
+  "languages": [
+    {
+      "code": "malayalam",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "description": "Malayalam devotional songs and bhakti ganangal from Kerala."
+    },
+    {
+      "code": "tamil",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "description": "Tamil devotional songs for Murugan, Ayyappa and more."
+    },
+    {
+      "code": "hindi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "description": "Hindi bhajans and aartis."
+    },
+    {
+      "code": "sanskrit",
+      "name": "Sanskrit",
+      "nativeName": "संस्कृतम्",
+      "description": "Sanskrit mantras, stotrams and chants."
+    },
+    {
+      "code": "telugu",
+      "name": "Telugu",
+      "nativeName": "తెలుగు",
+      "description": "Telugu devotional songs and keerthanas."
+    },
+    {
+      "code": "kannada",
+      "name": "Kannada",
+      "nativeName": "ಕನ್ನಡ",
+      "description": "Kannada devotional songs and bhajans."
+    }
+  ]
+}

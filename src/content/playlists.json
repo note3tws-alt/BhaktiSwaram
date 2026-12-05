@@ -1,0 +1,258 @@
+{
+  "playlists": [
+    {
+      "slug": "morning-devotion",
+      "title": "Morning Devotion",
+      "titleMl": "പ്രഭാത ഭക്തി",
+      "description": "Suprabhatams, gentle songs and prayers to begin the day.",
+      "descriptionMl": "ദിവസം തുടങ്ങാൻ സുപ്രഭാതങ്ങളും പ്രഭാത പ്രാർത്ഥനകളും.",
+      "theme": "ganapathi",
+      "mood": "morning",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "morning"
+        ],
+        "categories": [
+          "suprabhatam"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Morning Devotional Songs Malayalam – Suprabhatam & Prayers",
+      "seoDescription": "Start the day with Malayalam morning devotional songs, suprabhatams and prayers."
+    },
+    {
+      "slug": "evening-prayer",
+      "title": "Evening Prayer",
+      "titleMl": "സന്ധ്യാ പ്രാർത്ഥന",
+      "description": "Sandhya namam, namajapam and aartis for lamp-lighting time.",
+      "descriptionMl": "വിളക്ക് കൊളുത്തുന്ന നേരത്തേക്ക് സന്ധ്യാനാമവും നാമജപവും ആരതികളും.",
+      "theme": "devi",
+      "mood": "evening",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "evening"
+        ],
+        "categories": [
+          "aarti"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Evening Prayer Songs Malayalam – Sandhya Namam & Namajapam",
+      "seoDescription": "Sandhya namam, namajapam and aarti songs for evening lamp-lighting – Malayalam Hindu devotional songs."
+    },
+    {
+      "slug": "sabarimala-special",
+      "title": "Sabarimala Special",
+      "titleMl": "ശബരിമല സ്പെഷ്യൽ",
+      "description": "Songs of Sabarimala, Pamba, Erumeli and the eighteen holy steps, with Harivarasanam.",
+      "descriptionMl": "ശബരിമല, പമ്പ, എരുമേലി, പതിനെട്ടാംപടി – ഹരിവരാസനം ഉൾപ്പെടെ.",
+      "theme": "ayyappa",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "sabarimala"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Sabarimala Songs Malayalam – Ayyappa Devotional Songs & Harivarasanam",
+      "seoDescription": "Sabarimala devotional songs in Malayalam: Ayyappa songs of Pamba, Erumeli and the eighteen steps, with the Harivarasanam song."
+    },
+    {
+      "slug": "malayalam-bhajans",
+      "title": "Malayalam Bhajans",
+      "titleMl": "മലയാളം ഭജനകൾ",
+      "description": "Namajapam, keerthanams and bhajans sung in Malayalam.",
+      "descriptionMl": "മലയാളത്തിലെ നാമജപങ്ങളും കീർത്തനങ്ങളും ഭജനകളും.",
+      "theme": "krishna",
+      "kind": "collection",
+      "rule": {
+        "languages": [
+          "malayalam"
+        ],
+        "tags": [
+          "bhajan"
+        ],
+        "categories": [
+          "bhajan",
+          "keerthanam"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Malayalam Bhajans – Namajapam & Keerthanam Songs",
+      "seoDescription": "Discover Malayalam bhajans, namajapam and keerthanams for Krishna, Ayyappa, Devi and Shiva."
+    },
+    {
+      "slug": "mantras",
+      "title": "Mantras",
+      "titleMl": "മന്ത്രങ്ങൾ",
+      "description": "Mantras, stotrams, ashtakams and sahasranamams for daily japa.",
+      "descriptionMl": "നിത്യജപത്തിനായി മന്ത്രങ്ങളും സ്തോത്രങ്ങളും അഷ്ടകങ്ങളും സഹസ്രനാമങ്ങളും.",
+      "theme": "shiva",
+      "kind": "collection",
+      "rule": {
+        "categories": [
+          "mantra",
+          "stotram"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Mantras & Stotrams – Sanskrit and Malayalam Devotional Chants",
+      "seoDescription": "Mantras, stotrams, ashtakams and sahasranamams for daily japa – Ganapathi, Shiva, Devi, Vishnu and more."
+    },
+    {
+      "slug": "vishu-special",
+      "title": "Vishu Special",
+      "titleMl": "വിഷു സ്പെഷ്യൽ",
+      "description": "Songs for Vishu – Vishukkani, Kanikkonna and Krishna at the dawn of the new year.",
+      "descriptionMl": "വിഷുക്കണിയും കണിക്കൊന്നയും – പുതുവർഷപ്പുലരിയിലെ കൃഷ്ണഗാനങ്ങൾ.",
+      "theme": "krishna",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "vishu"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Vishu Songs Malayalam – Vishukkani & Krishna Devotional Songs",
+      "seoDescription": "Vishu special devotional songs in Malayalam – Vishukkani, Kanikkonna and Krishna songs for the Kerala new year."
+    },
+    {
+      "slug": "onam-special",
+      "title": "Onam Special",
+      "titleMl": "ഓണം സ്പെഷ്യൽ",
+      "description": "Thiruvonam songs of Maveli, Vamana and Thrikkakkarappan from devotional labels.",
+      "descriptionMl": "മാവേലിയുടെയും വാമനന്റെയും തൃക്കാക്കരയപ്പന്റെയും ഓണപ്പാട്ടുകൾ.",
+      "theme": "vishnu",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "onam"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Onam Songs Malayalam – Thiruvonam & Maveli Devotional Songs",
+      "seoDescription": "Onam special songs in Malayalam – Thiruvonam, Maveli, Vamana and Thrikkakkarappan songs from devotional labels."
+    },
+    {
+      "slug": "navaratri-special",
+      "title": "Navaratri Special",
+      "titleMl": "നവരാത്രി സ്പെഷ്യൽ",
+      "description": "Nine nights for the Divine Mother – Durga, Saraswathi and Mookambika songs.",
+      "descriptionMl": "ദുർഗ്ഗ, സരസ്വതി, മൂകാംബിക – ദേവിയുടെ ഒൻപത് രാവുകൾക്കുള്ള ഗാനങ്ങൾ.",
+      "theme": "devi",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "navaratri"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Navaratri Songs Malayalam – Devi, Saraswathi & Mookambika Songs",
+      "seoDescription": "Navaratri devotional songs: Durga, Saraswathi and Mookambika songs in Malayalam, Tamil and Sanskrit."
+    },
+    {
+      "slug": "shivaratri-special",
+      "title": "Shivaratri Special",
+      "titleMl": "ശിവരാത്രി സ്പെഷ്യൽ",
+      "description": "Panchakshari, Rudram and Shiva songs for the great night of Shiva.",
+      "descriptionMl": "പഞ്ചാക്ഷരിയും രുദ്രവും ശിവഗാനങ്ങളും – മഹാശിവരാത്രിക്ക്.",
+      "theme": "shiva",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "shivaratri"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Shivaratri Songs – Shiva Devotional Songs Malayalam & Mantras",
+      "seoDescription": "Maha Shivaratri special: Shiva devotional songs in Malayalam, Panchakshari, Rudram and Shiva mantras."
+    },
+    {
+      "slug": "mandala-kalam-special",
+      "title": "Mandala Kalam Special",
+      "titleMl": "മണ്ഡലകാലം സ്പെഷ്യൽ",
+      "description": "Malayalam Ayyappa songs for the 41-day Mandala vratham, from mala idal to irumudi.",
+      "descriptionMl": "41 ദിവസത്തെ മണ്ഡലവ്രതത്തിന് – മാലയിടൽ മുതൽ ഇരുമുടി വരെ – അയ്യപ്പഗാനങ്ങൾ.",
+      "theme": "ayyappa",
+      "kind": "collection",
+      "rule": {
+        "tags": [
+          "mandala"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Mandala Kalam Songs – Ayyappa Devotional Songs Malayalam",
+      "seoDescription": "Mandala kalam special: Malayalam Ayyappa devotional songs for the 41-day vratham, mala idal and irumudi kettu."
+    },
+    {
+      "slug": "ayyappa-special",
+      "title": "Ayyappa Special",
+      "titleMl": "അയ്യപ്പ ഗാനങ്ങൾ",
+      "description": "The best of Lord Ayyappa – songs, bhajans and saranam chants.",
+      "descriptionMl": "അയ്യപ്പന്റെ ഗാനങ്ങളും ഭജനകളും ശരണംവിളികളും.",
+      "theme": "ayyappa",
+      "kind": "playlist",
+      "rule": {
+        "deities": [
+          "ayyappa"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Ayyappa Songs – Best Ayyappa Devotional Songs",
+      "seoDescription": "The best Ayyappa devotional songs, bhajans and saranam chants."
+    },
+    {
+      "slug": "ganapathi-bhajans",
+      "title": "Ganapathi Songs",
+      "titleMl": "ഗണപതി ഗാനങ്ങൾ",
+      "description": "Songs, bhajans and mantras for the remover of obstacles.",
+      "descriptionMl": "വിഘ്നേശ്വരനായ ഗണപതിക്ക് ഗാനങ്ങളും ഭജനകളും മന്ത്രങ്ങളും.",
+      "theme": "ganapathi",
+      "kind": "playlist",
+      "rule": {
+        "deities": [
+          "ganapathi"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Ganapathi Songs Malayalam – Ganesha Devotional Songs",
+      "seoDescription": "Ganapathi songs in Malayalam and more – Ganesha devotional songs, bhajans and mantras."
+    },
+    {
+      "slug": "krishna-devotional-collection",
+      "title": "Krishna Devotional Songs",
+      "titleMl": "കൃഷ്ണ ഭക്തിഗാനങ്ങൾ",
+      "description": "Guruvayurappan, Unnikannan and Hari nama songs.",
+      "descriptionMl": "ഗുരുവായൂരപ്പനും ഉണ്ണിക്കണ്ണനും ഹരിനാമ ഗാനങ്ങളും.",
+      "theme": "krishna",
+      "kind": "playlist",
+      "rule": {
+        "deities": [
+          "krishna"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Krishna Devotional Songs Malayalam – Guruvayurappan Songs",
+      "seoDescription": "Krishna devotional songs in Malayalam – Guruvayurappan, Unnikannan and Harinama songs."
+    },
+    {
+      "slug": "malayalam-devotional-classics",
+      "title": "Malayalam Devotional Songs",
+      "titleMl": "മലയാളം ഭക്തിഗാനങ്ങൾ",
+      "description": "Malayalam Hindu devotional songs across every deity.",
+      "descriptionMl": "എല്ലാ ദേവതകളുടെയും മലയാളം ഭക്തിഗാനങ്ങൾ.",
+      "theme": "devi",
+      "kind": "playlist",
+      "rule": {
+        "languages": [
+          "malayalam"
+        ]
+      },
+      "featured": true,
+      "seoTitle": "Malayalam Hindu Devotional Songs – Malayalam Bhakti Songs",
+      "seoDescription": "Malayalam Hindu devotional songs and Malayalam bhakti songs across every deity,."
+    }
+  ]
+}

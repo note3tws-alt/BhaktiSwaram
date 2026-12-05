@@ -1,0 +1,466 @@
+{
+  "_comment": "Reviewed corrections applied by clean-catalog.py. Add entries here instead of editing songs.json by hand when a song is on the wrong deity or is not a real song.",
+  "remove": [
+    "mahavatar-narsimha-b6mxd4",
+    "mahavatar-narsimha-u6jill",
+    "mahavatar-narsimha-x5gyrr",
+    "rajesh-krishnan-oqzxp2",
+    "rajesh-krishnan-olrop2",
+    "sadhana-sargam-ram-prasad-usa-cagecd",
+    "gopika-poornima-sridevi-ulme95",
+    "narasimha-nayak-q7lkec",
+    "devi-sri-prasad-nwegiq",
+    "pattalam-lmxnww",
+    "theeyaga-thondri-5yb5xf",
+    "ranbir-yash-sai-pallavi-ieldgp",
+    "prabhas-tl4bqb",
+    "namit-m-nitesh-t-xwaetg",
+    "lakshmi-49mptl",
+    "lakshmi-6ildc1",
+    "saiyo-saiyo-8mz0wa",
+    "podango-fzxixy",
+    "allu-allu-dinelq",
+    "wanted-napgaj",
+    "ambalappuzha-unni-fx05g2",
+    "omg-oh-my-god-cxv3sa",
+    "lakshmi-jzneph",
+    "lakshmi-x1ylzk",
+    "lakshmi-wdqx8a",
+    "lakshmi-9twanc",
+    "lakshmi-eyuhhk",
+    "lakshmi-vd5kph",
+    "lakshmi-uxoymj",
+    "ona-veyil-olangalil-qgsbkd"
+  ],
+  "personTitles": [
+    "Gayatri Ashokan",
+    "T S Ranganathan",
+    "Kumar Vishu"
+  ],
+  "deity": {
+    "devi-bhajan-f64u0l": "devi",
+    "devi-bhajan-fcsxpg": "devi",
+    "devi-bhajan-sonx8k": "devi",
+    "devi-bhajan-k9r3ii": "devi",
+    "devi-bhajan-jrmelo": "devi",
+    "devi-bhajan-nhf0sl": "devi",
+    "durga-mantra-b0edj2": "devi",
+    "poothathamma-henxae": "devi",
+    "yakshiyamma-fhhzyu": "devi",
+    "devi-kripa-i53xvw": "devi",
+    "ganesh-chaturthi-mashup-nejla2": "ganapathi",
+    "ganesh-tandav-stotram-vu3wgx": "ganapathi",
+    "kottarakkara-kathamarum-nygxt8": "ganapathi",
+    "chathurthi-chinga-chathurthi-p56exw": "ganapathi",
+    "gam-gam-ganapathaye-twen59": "ganapathi",
+    "vishnupathi-punyakalam-ahpwfd": "vishnu",
+    "vishnu-aarti-3uccej": "vishnu",
+    "hanuman-buyzb1": "hanuman",
+    "seetha-rama-b0ql9b": "rama"
+  },
+  "artistRename": {
+    "k-s-chithra": "K. S. Chithra"
+  },
+  "artistNative": {
+    "kj-yesudas": "കെ. ജെ. യേശുദാസ്",
+    "mg-sreekumar": "എം. ജി. ശ്രീകുമാർ",
+    "k-s-chithra": "കെ. എസ്. ചിത്ര",
+    "p-jayachandran": "പി. ജയചന്ദ്രൻ",
+    "madhu-balakrishnan": "മധു ബാലകൃഷ്ണൻ",
+    "p-unnikrishnan": "പി. ഉണ്ണികൃഷ്ണൻ",
+    "unni-menon": "ഉണ്ണി മേനോൻ",
+    "sujatha-mohan": "സുജാത മോഹൻ",
+    "kalabhavan-mani": "കലാഭവൻ മണി",
+    "biju-narayanan": "ബിജു നാരായണൻ",
+    "venu-gopal-g": "ജി. വേണുഗോപാൽ",
+    "kavalam-sreekumar": "കാവാലം ശ്രീകുമാർ",
+    "s-janaki": "എസ്. ജാനകി",
+    "p-susheela": "പി. സുശീല",
+    "spb": "എസ്. പി. ബാലസുബ്രഹ്മണ്യം",
+    "ms-subbulakshmi": "എം. എസ്. സുബ്ബുലക്ഷ്മി",
+    "vani-jairam": "വാണി ജയറാം",
+    "hariharan": "ഹരിഹരൻ",
+    "shankar-mahadevan": "ശങ്കർ മഹാദേവൻ",
+    "sudeep-kumar": "സുദീപ് കുമാർ",
+    "sannidhanandan": "സന്നിധാനന്ദൻ",
+    "kalyani-menon": "കല്യാണി മേനോൻ",
+    "sreya-jayadeep": "ശ്രേയ ജയദീപ്",
+    "durga-viswanath-topic": "ദുർഗ വിശ്വനാഥ്",
+    "abhijith-kollam": "അഭിജിത്ത് കൊല്ലം",
+    "anoop-sankar-topic": "അനൂപ് ശങ്കർ",
+    "indulekha-warrier-topic": "ഇന്ദുലേഖ വാര്യർ",
+    "radhika-thilak-topic": "രാധിക തിലക്",
+    "jayachandran-topic": "ജയചന്ദ്രൻ",
+    "sooryagayathri": "സൂര്യഗായത്രി",
+    "mohan-sithara-topic": "മോഹൻ സിത്താര",
+    "vidyasagar-topic": "വിദ്യാസാഗർ",
+    "ganesh-sundaram": "ഗണേഷ് സുന്ദരം"
+  },
+  "duplicates": [
+    [
+      "palazhi-chelode-xealww",
+      "palazhi-chelode-vyrigw"
+    ],
+    [
+      "irumudikattu-sabarimalaikku-bn3a3l",
+      "irumudikettu-sabarimalaik-r3lsgz"
+    ],
+    [
+      "enge-manakkuthu-2omytw",
+      "enge-manakkuthu-lvmtqn"
+    ],
+    [
+      "poonkettu-kettu-kettu-zsnbby",
+      "poonkettu-kettu-ketti-3hker3"
+    ],
+    [
+      "malayilalozhiyunnu-manjalil-kby64z",
+      "malayilalozhiyunnu-lztk3w"
+    ],
+    [
+      "harihara-suthane-japamayane-rp4vk9",
+      "harihara-suthane-tzcndx"
+    ],
+    [
+      "irumudikettum-peri-ek1dl9",
+      "irumudikkettum-ucqshr"
+    ],
+    [
+      "mandalamaasa-ponnveyilil-pt7i0n",
+      "mandalamaasa-ponveyilil-xxwrxn"
+    ],
+    [
+      "pulimukalil-iti8uh",
+      "pulimukalil-polimakalil-wamymy"
+    ],
+    [
+      "sasvatham-aanavaa-qpwc3n",
+      "sasvatham-aanavaa-zr41ts"
+    ],
+    [
+      "chellidaru-malligeya-ykypxc",
+      "chellidaro-malligeya-mzilxg"
+    ],
+    [
+      "sree-maha-ganapathe-begv1e",
+      "sree-maha-ganapathe-tlnhyx"
+    ],
+    [
+      "thelinjal-valampiri-cdbwxk",
+      "thelinjal-valam-lvlipw"
+    ],
+    [
+      "kannuthurannal-kanmathilellam-6ybpam",
+      "kannu-thurannaal-5vnoji"
+    ],
+    [
+      "ennunnikannane-phyguw",
+      "ennunnikannane-tzxxmx"
+    ],
+    [
+      "ambadithannazhage-0iprm7",
+      "ambadithannazhage-8wulak"
+    ],
+    [
+      "vadasiyadi-wqhpud",
+      "vadasiyathi-jtvnal"
+    ],
+    [
+      "p-r-c-nair-0zxxun",
+      "charana-saroruham-r4mesc"
+    ],
+    [
+      "krishnam-vande-3res39",
+      "krishanam-vande-lqyija"
+    ],
+    [
+      "thirumizhi-chandana-roxagz",
+      "thirumizhi-chandanam-z0rdlk"
+    ],
+    [
+      "uthrada-pulariyil-ci3nep",
+      "uthraadappulariyil-mlkxh7"
+    ],
+    [
+      "sopana-geethathin-i0ax0j",
+      "sopana-geethathin-cdg4xh"
+    ],
+    [
+      "guruvayoorappante-taqkan",
+      "guruvayoorappante-9htmfw"
+    ],
+    [
+      "olakkuda-choodi-cb5xol",
+      "olakkuda-choodi-bxvcwv"
+    ],
+    [
+      "neyyattinkarayude-x5wm2x",
+      "neyyattinkarayude-uxygew"
+    ],
+    [
+      "vilolamurali-gaanam-xwxwoo",
+      "vilolamurali-gaanam-apuwng"
+    ],
+    [
+      "evideyo-yadumuralika-paadum-trbeyh",
+      "evideyo-yadumuralika-paadum-he0eao"
+    ],
+    [
+      "idarumen-kandam-mv08u1",
+      "idarumen-kandam-aplsr7"
+    ],
+    [
+      "pon-peeli-choodi-9se6xi",
+      "pon-peeli-choodi-qwwxj9"
+    ],
+    [
+      "alaipayuthey-kanna-4jtex8",
+      "alaipaayuthe-kannaa-xihucn"
+    ],
+    [
+      "alaipayuthey-kanna-4jtex8",
+      "alaipaayuthe-kannaa-b9v816"
+    ],
+    [
+      "alaipaayuthe-kannaa-xihucn",
+      "alaipaayuthe-kannaa-b9v816"
+    ],
+    [
+      "sab-mil-mangal-i3fmkv",
+      "sab-mil-mangal-gao-ljuisv"
+    ],
+    [
+      "jubin-nautiyal-shri-krishna-govind-hare-murari-1qmpno",
+      "jubin-nautiyal-pnbhh6"
+    ],
+    [
+      "satvik-lm6clm",
+      "satvik-67fs4w"
+    ],
+    [
+      "wo-kala-bansuriwala-with-lyrics-krishna-bhajan-a-zbb3ap",
+      "wo-kala-bansuriwala-fdi2gm"
+    ],
+    [
+      "vrischikamasa-karthika-fbdq6z",
+      "vrischikamasa-9h6ovq"
+    ],
+    [
+      "naagathane-naagathane-ndaifr",
+      "naagathane-kq0jxb"
+    ],
+    [
+      "thudaruka-thirunadanam-xziyvb",
+      "thudaruka-mxrn1f"
+    ],
+    [
+      "thudaruka-thirunadanam-xziyvb",
+      "thudaruka-thirunadanam-votmsm"
+    ],
+    [
+      "thudaruka-mxrn1f",
+      "thudaruka-thirunadanam-votmsm"
+    ],
+    [
+      "attukalilamme-hdccac",
+      "aattukalilamme-oczcz0"
+    ],
+    [
+      "unaru-unaru-lalithambikaye-85mbt6",
+      "unaroo-unaroo-lalithambikaye-fa68db"
+    ],
+    [
+      "amme-katharulvaai-awinqm",
+      "amme-katharulvaai-vpijd1"
+    ],
+    [
+      "kottund-paattund-tvz976",
+      "kottund-pattund-gu9x7u"
+    ],
+    [
+      "kottund-paattund-tvz976",
+      "kottundu-pattundu-ohhd6r"
+    ],
+    [
+      "sankholiunarum-n8r646",
+      "shankoli-unarum-6tv8j2"
+    ],
+    [
+      "kottund-pattund-gu9x7u",
+      "kottundu-pattundu-ohhd6r"
+    ],
+    [
+      "chottanikkara-amme-narayana-qon9xs",
+      "chottanikkara-amme-ynun60"
+    ],
+    [
+      "amme-bhagavathi-narayani-gauri-wgbpha",
+      "amme-bhagavathi-narayani-gauri-aqrkhg"
+    ],
+    [
+      "navadurga-lvmdto",
+      "navadurga-stavam-oeabwv"
+    ],
+    [
+      "tere-naam-se-maa-dhy59x",
+      "tere-naam-se-maa-soday5"
+    ],
+    [
+      "sivapriya-ccwjow",
+      "sivapriya-aycxlo"
+    ],
+    [
+      "amme-bhagavathy-cfxr0b",
+      "amme-bhagavathy-hp9y2y"
+    ],
+    [
+      "amme-bhagavathy-cfxr0b",
+      "amme-bhagavathi-yw2dxq"
+    ],
+    [
+      "amme-bhagavathy-hp9y2y",
+      "amme-bhagavathi-yw2dxq"
+    ],
+    [
+      "karuna-chaiyanenthe-d4v6xf",
+      "karuna-chaiyanenthe-kvv8lc"
+    ],
+    [
+      "karuna-chaiyan-5xhcxh",
+      "karuna-chaiyanenthe-fp4pif"
+    ],
+    [
+      "simhachala-gb2u6k",
+      "simhachala-kshetirata-parangal-wxhfce"
+    ],
+    [
+      "azhagu-simhane-albvva",
+      "azhaghu-simhane-bm2e0b"
+    ],
+    [
+      "om-jai-lakshmi-mata-g4u4kn",
+      "laxmi-mata-aarti-0j1ank"
+    ],
+    [
+      "kodungalloorammakk-7dwkfc",
+      "kodungalloorammaykku-fv1shw"
+    ],
+    [
+      "learn-to-chant-lalitha-sahasranamam-k1remu",
+      "learn-to-chant-lalitha-sahasranamam-ipx3xe"
+    ],
+    [
+      "thiru-vaikom-vazhum-fnlt6y",
+      "thiru-vaikom-vazhum-ci8toj"
+    ],
+    [
+      "annadhana-prabhuve-nin-asrayam-fiu5ft",
+      "annadhana-prabhuve-cptggr"
+    ],
+    [
+      "thandavamai-siva-thandavamai-z5vcq2",
+      "thandavamai-siva-thandavamai-ufmful"
+    ],
+    [
+      "thrisivaperoor-a7xhyj",
+      "thrisivaperoor-snw3u4"
+    ],
+    [
+      "sreekandeswarane-rdzaxk",
+      "sreekandeswarane-igiola"
+    ],
+    [
+      "thiruvaikkam-vanarulum-rxkcek",
+      "thiruvaikkam-vanarulum-o8w6ic"
+    ],
+    [
+      "ravan-stuti-rhyy3z",
+      "ravan-stuti-h0htl5"
+    ],
+    [
+      "om-jai-shiv-omkara-nez2me",
+      "om-jai-shiv-omkara-kppxnl"
+    ],
+    [
+      "engupoy-ramante-seetha-i8cyba",
+      "engupoy-ramante-seetha-i47zx8"
+    ],
+    [
+      "ramachandra-raghuveera-crvere",
+      "1080p-remastered-6ijvps"
+    ],
+    [
+      "ente-raman-vannotte-szzgca",
+      "ente-raman-rdfmbg"
+    ],
+    [
+      "thirumoozhikullath-dolkf6",
+      "thirumuzhikkulam-9fihzd"
+    ],
+    [
+      "vilwadrinadha-hare-zsfyq4",
+      "villwadri-nadha-hn4zes"
+    ],
+    [
+      "unaroo-unaroo-gkefuj",
+      "unaroo-unaroo-xcwix5"
+    ],
+    [
+      "thedunnu-njanennum-tfgun1",
+      "thedunnu-njan-bndz2o"
+    ],
+    [
+      "ardramam-thirumizhi-thurannu-k1u0qu",
+      "aardhramam-thirumizhi-m12nnv"
+    ],
+    [
+      "vilwadrinatha-rhrjws",
+      "villwadri-nadha-hn4zes"
+    ],
+    [
+      "lord-rama-devotional-songs-2026-7clot8",
+      "lord-rama-devotional-songs-2022-ukooue"
+    ],
+    [
+      "lord-rama-devotional-song-2kxwlo",
+      "sri-rama-devotional-song-zsguaq"
+    ],
+    [
+      "lord-rama-devotional-songs-keqlw0",
+      "lord-rama-devotional-songs-2022-ghcqqq"
+    ],
+    [
+      "yoga-narasimhane-xa9f3s",
+      "yoga-narasimhane-rlkpux"
+    ],
+    [
+      "kottarakkara-kmw9gn",
+      "kottarakkara-kaathamarum-onslqw"
+    ],
+    [
+      "kottarakkara-kmw9gn",
+      "kottarakkara-kaathamarum-won7pd"
+    ],
+    [
+      "sreeyezhum-pazhavangadi-n8ekox",
+      "sreeyezhum-pazhavangadiyil-vazhum-wo9717"
+    ],
+    [
+      "kottarakkara-kaathamarum-onslqw",
+      "kottarakkara-kaathamarum-won7pd"
+    ],
+    [
+      "vishnupathi-1kxrwx",
+      "vishnupathi-punyakalam-ahpwfd"
+    ],
+    [
+      "sri-padmanabhante-pfeh6r",
+      "sri-padmanabhante-k4lnde"
+    ],
+    [
+      "nagaraja-suprabhatham-u2kknm",
+      "sree-nagaraja-suprabhatham-88apm8"
+    ]
+  ],
+  "_comment_duplicates": "Reviewed pairs of song ids that are the same song uploaded twice (checked against the original YouTube titles via oEmbed, 2026-12-05). clean-catalog.py keeps the best copy of each group and redirects the others."
+}
