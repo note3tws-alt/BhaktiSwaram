@@ -26,6 +26,9 @@ const SuggestPage = lazy(() => info().then((m) => ({ default: m.SuggestPage })))
 const PrivacyPage = lazy(() => info().then((m) => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => info().then((m) => ({ default: m.TermsPage })));
 const CopyrightPage = lazy(() => info().then((m) => ({ default: m.CopyrightPage })));
+const CopyrightReportPage = lazy(() => info().then((m) => ({ default: m.CopyrightReportPage })));
+const ArtworkCreditsPage = lazy(() => info().then((m) => ({ default: m.ArtworkCreditsPage })));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 export default function App() {
@@ -54,6 +57,9 @@ export default function App() {
                 <Route path="/privacy-policy" element={<PrivacyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
                 <Route path="/copyright" element={<CopyrightPage />} />
+                <Route path="/copyright/report" element={<CopyrightReportPage />} />
+                <Route path="/artwork-credits" element={<ArtworkCreditsPage />} />
+                <Route path="/admin" element={<AdminPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Layout>

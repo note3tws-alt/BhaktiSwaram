@@ -48,8 +48,9 @@ const breadcrumb = (items: [string, string][]) => ({
 
 const recording = (s: Song) => ({
   '@type': 'MusicRecording', name: s.title, url: absUrl(`/song/${s.id}`), duration: iso(s.durationSec),
-  byArtist: { '@type': hasSinger(s) ? 'Person' : 'MusicGroup', name: artistNames(s) }, inLanguage: LANG_ISO[s.language] ?? s.language,
-  genre: 'Devotional', ...(s.youtubeId ? { sameAs: `https://www.youtube.com/watch?v=${s.youtubeId}` } : {}),
+  // byArtist only for named singers: a label or channel name is not the performer.
+  ...(hasSinger(s) ? { byArtist: { '@type': 'Person', name: artistNames(s) } } : {}), inLanguage: LANG_ISO[s.language] ?? s.language,
+  genre: 'Devotional',
 });
 
 const songLinks = (list: Song[], n = 30) => list.slice(0, n).map(songLink);
@@ -59,7 +60,7 @@ const collectionLinks = (list: Playlist[] = collections) => list.map((p) => ({ h
 export function homeMeta(): PageMeta {
   return {
     title: 'BhaktiSwaram – Malayalam Devotional Songs, Bhakti Songs & Bhajans',
-    description: 'Let devotion fill your day. Malayalam devotional songs and bhakti songs – Ayyappa, Ganapathi, Krishna and Shiva songs, Malayalam bhajans, mantras and Harivarasanam from official channels.',
+    description: 'Let devotion fill your day. Malayalam devotional songs and bhakti songs – Ayyappa, Ganapathi, Krishna and Shiva songs, Malayalam bhajans, mantras and Harivarasanam.',
     path: '/',
     h1: 'Let Devotion Fill Your Day.',
     intro: 'Discover Malayalam devotional songs, bhajans and divine melodies. മലയാളം ഭക്തിഗാനങ്ങളും ഭജനകളും ഒരിടത്ത്.',
@@ -167,7 +168,7 @@ export function playlistMeta(p: Playlist): PageMeta {
 export function languageMeta(l: Language): PageMeta {
   return {
     title: `${l.name} Devotional Songs – ${l.name} Bhakti Songs & Bhajans`,
-    description: `${l.description} Listen to ${l.name} devotional songs for Ayyappa, Ganapathi, Krishna, Shiva, Devi and more on BhaktiSwaram.`,
+    description: `${l.description} Discover ${l.name} devotional songs for Ayyappa, Ganapathi, Krishna, Shiva, Devi and more on BhaktiSwaram.`,
     path: `/language/${l.code}`, h1: `${l.name} Devotional Songs`, intro: l.description,
     crumbs: [['Home', '/'], ['Explore', '/explore'], [l.name, `/language/${l.code}`]],
     sections: [{ h2: `${l.name} songs`, links: songLinks(songsByLanguage(l.code), 50) }, { h2: 'Deities', links: deityLinks() }],
@@ -180,12 +181,12 @@ export function songMeta(s: Song): PageMeta {
   const lang = getLanguage(s.language)?.name ?? s.language;
   return {
     title: `${s.title}${s.titleNative && s.titleNative !== s.title ? ` (${s.titleNative})` : ''} – ${d?.shortName ?? ''} Devotional ${categoryLabel[s.category] ?? 'Song'}, ${lang}`,
-    description: `Listen to ${s.title}, a ${lang} ${d?.shortName ?? ''} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()} by ${artistNames(s)}, streamed from the official ${s.sourceChannel ?? 'YouTube'} channel on BhaktiSwaram.`,
+    description: `${s.title}: a ${lang} ${d?.shortName ?? ''} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()}${hasSinger(s) ? ` sung by ${artistNames(s)}` : ''}. Song details on BhaktiSwaram, with a link to the original recording.`,
     path: `/song/${s.id}`, image: `/og/${s.deity}.jpg`, type: 'music.song', // own artwork; YouTube thumbnails stay with the player
     h1: s.titleNative && s.titleNative !== s.title ? `${s.title} (${s.titleNative})` : s.title,
     intro: [
       `${s.title} is a ${lang} devotional ${(categoryLabel[s.category] ?? 'song').toLowerCase()} for ${d?.name ?? 'the Divine'}${hasSinger(s) ? `, sung by ${artistNames(s)}` : ''}.`,
-      `Length ${mmss(s.durationSec)}. It plays here through YouTube's official embedded player from the ${s.sourceChannel ?? 'uploader\'s'} channel; all rights belong to the owner.`,
+      `Length ${mmss(s.durationSec)}. ${s.rights === 'verified' ? `Played on BhaktiSwaram with documented permission from ${s.license}.` : `Published on YouTube by the ${s.sourceChannel ?? 'uploader\'s'} channel; BhaktiSwaram links to that upload. The recording belongs to its rights holders.`}`,
       d ? d.intro : '',
     ].join(' '),
     crumbs: [['Home', '/'], [d?.name ?? 'Deities', `/deities/${s.deity}`], [s.title, `/song/${s.id}`]],

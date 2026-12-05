@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { LoaderCircle, Pause, Play } from 'lucide-react';
+import { ExternalLink, LoaderCircle, Pause, Play } from 'lucide-react';
 import type { Song } from '../../types/catalog';
-import { artistNames, coverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
+import { artistNames, coverFor, getDeity, getLanguage, deityThumb, isPlayable } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
 import { useLocale } from '../../context/LocaleContext';
 import { formatTime } from '../../lib/format';
@@ -23,12 +23,12 @@ export function SongCard({ song, context, size = 'md' }: { song: Song; context?:
         <span className="absolute bottom-2.5 left-3 text-xs font-medium text-white/90 tabular-nums">{formatTime(song.durationSec)}</span>
         <button
           onClick={() => player.playSong(song, context)}
-          aria-label={playing ? `Pause ${song.title}` : `Play ${song.title}`}
+          aria-label={!isPlayable(song) ? `${song.title}: ${L.t('src.badge')}` : playing ? `Pause ${song.title}` : `Play ${song.title}`}
           className={`absolute bottom-2.5 right-2.5 grid size-11 place-items-center rounded-full bg-gradient-to-b from-gold-light to-gold text-maroon-night shadow-lift transition duration-300 hover:scale-105 ${
             isCurrent ? 'opacity-100' : 'translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 max-md:translate-y-0 max-md:opacity-100'
           }`}
         >
-          {loading ? <LoaderCircle size={20} className="animate-spin" /> : playing ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" className="ml-0.5" />}
+          {!isPlayable(song) ? <ExternalLink size={19} /> : loading ? <LoaderCircle size={20} className="animate-spin" /> : playing ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" className="ml-0.5" />}
         </button>
       </div>
       <h3 className="mt-3 truncate font-semibold text-ink">

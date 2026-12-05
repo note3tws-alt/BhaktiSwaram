@@ -6,7 +6,7 @@
  *
  * All counts live in one JSON blob. Writes use the blob's ETag so two plays that
  * arrive at the same moment are both counted (the loser of the race retries).
- * Only ids that exist in the catalogue are accepted. /api/plays is routed here
+ * Only ids of playable (VERIFIED) songs are accepted. Nothing about the visitor is stored. /api/plays is routed here
  * by public/_redirects.
  */
 import { getStore } from '@netlify/blobs';
@@ -15,7 +15,9 @@ import aliasesJson from '../../src/content/song-aliases.json' with { type: 'json
 
 type Counts = Record<string, number>;
 const KEY = 'counts';
-const ids = new Set((songsText as { songs: { id: string }[] }).songs.map((s) => s.id));
+// Only songs that may actually play on BhaktiSwaram (documented permission) are counted.
+const ids = new Set((songsText as { songs: { id: string; rights?: string; published?: boolean }[] }).songs
+  .filter((s) => s.rights === 'verified' && s.published !== false).map((s) => s.id));
 const aliases = (aliasesJson as { aliases: Record<string, string> }).aliases;
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });

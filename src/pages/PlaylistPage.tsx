@@ -54,7 +54,7 @@ function PlaylistView({ slug }: { slug: string }) {
         {list.length ? (
           <div className="rounded-3xl bg-ivory p-2 shadow-card ring-1 ring-sand-dark/60 md:p-4"><SongList songs={list} /></div>
         ) : (
-          <EmptyState icon={ListMusic} title={t('deity.soon')}>BhaktiSwaram only streams official or licensed recordings.</EmptyState>
+          <EmptyState icon={ListMusic} title={t('deity.soon')}>Songs are added only after a rights check.</EmptyState>
         )}
         {related.length > 0 && (
           <Section title={t('deity.related')} id="related" to="/playlists">

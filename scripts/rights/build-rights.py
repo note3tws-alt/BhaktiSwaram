@@ -131,8 +131,6 @@ def decide(s, kind, label, check, man):
         flags.append('No source')
     if check and check.get('available') is False:
         flags.append('Video is no longer available on YouTube (checked ' + str(check.get('checkedAt')) + ')')
-    if check and check.get('channelName') and s.get('sourceChannel') and check['channelName'] != s['sourceChannel']:
-        flags.append(f"Channel now reported by YouTube ({check['channelName']}) differs from the recorded channel")
 
     granted = (man['permissionStatus'] == 'granted' and man['rightsHolder'] and man['permissionReference'])
     playable_source = s.get('audioUrl') or (s.get('youtubeId') and not (check and check.get('embeddable') is False))
@@ -176,8 +174,9 @@ def main():
         # migrate the first register's fields
         if prev.get('reviewStatus') == 'disabled' and not man['manualStatus']:
             man['manualStatus'] = REMOVE
-        kind, label = channel_info(s.get('sourceChannel'))
         check = checks.get(s.get('youtubeId') or '', None)
+        # classify by the channel YouTube itself reports for the video, when we have it
+        kind, label = channel_info((check or {}).get('channelName') or s.get('sourceChannel'))
         status, reasons, flags = decide(s, kind, label, check, man)
         singers = [artists[a]['name'] for a in s['artistIds'] if a in artists and not artists[a].get('label')]
         yt = s.get('youtubeId')
@@ -220,10 +219,14 @@ def main():
     changed = 0
     for s in songs:
         r = by_id[s['id']]
-        before = (s.get('published', True), s.get('rights'), s.get('review'))
+        before = (s.get('published', True), s.get('rights'), s.get('review'), s.get('license'), s.get('sourceChannel'))
         s.pop('rights', None)
+        s.pop('license', None)  # old generic "streamed via YouTube" note: never a licence statement
+        if r['channelName'] and s.get('youtubeId'):
+            s['sourceChannel'] = r['channelName']  # attribution as YouTube reports it
         if r['status'] == VERIFIED:
             s['rights'] = 'verified'
+            s['license'] = r['rightsHolder']
         if r['status'] == REMOVE:
             s['published'] = False
             if not s.get('review') or str(s.get('review')).startswith('Rights audit:'):
@@ -234,7 +237,7 @@ def main():
                 s.pop('review', None)
             if s.get('review'):  # held by the catalogue review and reinstated by a person
                 s.pop('review', None)
-        if (s.get('published', True), s.get('rights'), s.get('review')) != before:
+        if (s.get('published', True), s.get('rights'), s.get('review'), s.get('license'), s.get('sourceChannel')) != before:
             changed += 1
 
     counts = Counter(r['status'] for r in out)

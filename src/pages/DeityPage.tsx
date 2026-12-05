@@ -65,7 +65,7 @@ function DeityView({ slug }: { slug: string }) {
           {all.length ? (
             <div className="rounded-3xl bg-ivory p-2 shadow-card ring-1 ring-sand-dark/60 md:p-4"><SongList songs={all.slice(0, 10)} context={all} showDeity={false} /></div>
           ) : (
-            <EmptyState icon={Sparkles} title={t('deity.soon')}>BhaktiSwaram only streams official or licensed recordings.</EmptyState>
+            <EmptyState icon={Sparkles} title={t('deity.soon')}>Songs are added only after a rights check.</EmptyState>
           )}
         </Section>
 

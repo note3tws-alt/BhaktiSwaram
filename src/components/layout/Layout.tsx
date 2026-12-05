@@ -10,6 +10,8 @@ import { NowPlaying } from '../player/NowPlaying';
 import { QueuePanel } from '../player/QueuePanel';
 import { AddToPlaylistDialog } from '../music/AddToPlaylistDialog';
 import { usePlayer } from '../../context/PlayerContext';
+import { PlaybackDialogs } from '../rights/PlaybackDialogs';
+import { useDisabledSongs } from '../../services/contentStatus';
 
 function PageFallback() {
   return (
@@ -25,6 +27,7 @@ function PageFallback() {
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const player = usePlayer();
+  useDisabledSongs(); // songs disabled while a copyright complaint is investigated
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); }, [pathname]);
   // Close the full-screen player when navigating via one of its links.
   useEffect(() => { player.setNowPlayingOpen(false); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [pathname]);
@@ -45,6 +48,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <NowPlaying />
       <SearchOverlay />
       <AddToPlaylistDialog />
+      <PlaybackDialogs />
     </>
   );
 }

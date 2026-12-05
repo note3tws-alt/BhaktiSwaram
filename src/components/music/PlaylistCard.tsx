@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Play } from 'lucide-react';
 import type { Playlist } from '../../types/catalog';
-import { deityThumb, getDeity, playlistSongs } from '../../services/catalog';
+import { deityThumb, getDeity, isPlayable, playlistSongs } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
 import { useLocale } from '../../context/LocaleContext';
 
@@ -28,7 +28,7 @@ export function PlaylistCard({ playlist, className = '' }: { playlist: Playlist;
       <button
         onClick={() => player.playQueue(songs)}
         aria-label={`Play ${playlist.title}`}
-        disabled={!songs.length}
+        hidden={!songs.some(isPlayable)}
         className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-gradient-to-b from-gold-light to-gold text-maroon-night opacity-0 shadow-lift transition group-hover:opacity-100 focus-visible:opacity-100 max-md:opacity-100"
       >
         <Play size={18} fill="currentColor" className="ml-0.5" />

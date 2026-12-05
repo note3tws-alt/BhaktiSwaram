@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Flame, Headphones, Play, Sparkles } from 'lucide-react';
 import {
-  artistNames, smallCoverFor, collections, collectionsForDeity, hasSinger, coverFor, dailySong, deities, deityPhoto, deityThumb, getDeity, getLanguage, getPlaylist,
+  artistNames, isPlayable, smallCoverFor, collections, collectionsForDeity, hasSinger, coverFor, dailySong, deities, deityPhoto, deityThumb, getDeity, getLanguage, getPlaylist,
   getSong, languages, playlistSongs, popularSongs, recentlyAdded, singersByCount, songs, songsByLanguage,
 } from '../services/catalog';
 import { currentSeason } from '../services/seasonal';
@@ -241,7 +241,7 @@ function CollectionTile({ p, big, className = '' }: { p: Playlist; big?: boolean
           <p className="mt-1 text-xs text-white/60">{L.t('unit.songs', { n: list.length })}</p>
         </div>
       </Link>
-      {list.length > 0 && (
+      {list.some(isPlayable) && (
         <button onClick={() => player.playQueue(list)} aria-label={`Play ${p.title}`}
           className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-gradient-to-b from-gold-light to-gold text-maroon-night shadow-lift transition hover:scale-105 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100">
           <Play size={17} fill="currentColor" className="ml-0.5" />
@@ -285,7 +285,7 @@ function AboutBlock() {
         <h2 id="about-home" className="font-display text-3xl font-bold leading-tight text-maroon-deep">{L.t('home.about.title')}</h2>
         <p className="mt-3 text-muted">
           BhaktiSwaram brings together <Link to="/language/malayalam" className="font-semibold text-maroon hover:underline">Malayalam devotional songs</Link> and
-          Malayalam bhakti songs from official label and artist channels. Listen to <Link to="/deities/ayyappa" className="font-semibold text-maroon hover:underline">Ayyappa devotional songs</Link>,
+          Malayalam bhakti songs, organised by deity, festival and language. Find <Link to="/deities/ayyappa" className="font-semibold text-maroon hover:underline">Ayyappa devotional songs</Link>,
           the <Link to="/song/harivarasanam-yesudas" className="font-semibold text-maroon hover:underline">Harivarasanam song</Link>, <Link to="/deities/ganapathi" className="font-semibold text-maroon hover:underline">Ganapathi songs</Link>,
           {' '}<Link to="/deities/krishna" className="font-semibold text-maroon hover:underline">Krishna</Link> and <Link to="/deities/shiva" className="font-semibold text-maroon hover:underline">Shiva devotional songs</Link>,
           and <Link to="/playlists/malayalam-bhajans" className="font-semibold text-maroon hover:underline">Malayalam bhajans</Link> for morning prayer, evening namajapam and every festival.
@@ -294,8 +294,8 @@ function AboutBlock() {
       <div lang="ml" className="ml leading-relaxed text-muted">
         <h3 className="text-xl font-bold text-maroon-deep">ഭക്തിസ്വരം – മലയാളം ഭക്തിഗാനങ്ങളുടെ ഇടം</h3>
         <p className="mt-3">
-          അയ്യപ്പ ഭക്തിഗാനങ്ങൾ, ഗുരുവായൂരപ്പൻ ഗാനങ്ങൾ, ദേവീ സ്തുതികൾ, ശിവ ഭജനകൾ, മന്ത്രങ്ങൾ – ഔദ്യോഗിക ചാനലുകളിൽ നിന്നുള്ള മലയാളം ഹിന്ദു ഭക്തിഗാനങ്ങൾ ഒരിടത്ത്.
-          മണ്ഡലകാലത്തിനും വിഷുവിനും ഓണത്തിനും നവരാത്രിക്കും ശിവരാത്രിക്കും പ്രത്യേക ശേഖരങ്ങളും കേൾക്കാം.
+          അയ്യപ്പ ഭക്തിഗാനങ്ങൾ, ഗുരുവായൂരപ്പൻ ഗാനങ്ങൾ, ദേവീ സ്തുതികൾ, ശിവ ഭജനകൾ, മന്ത്രങ്ങൾ – മലയാളം ഹിന്ദു ഭക്തിഗാനങ്ങൾ ഒരിടത്ത്.
+          മണ്ഡലകാലത്തിനും വിഷുവിനും ഓണത്തിനും നവരാത്രിക്കും ശിവരാത്രിക്കും പ്രത്യേക ശേഖരങ്ങളും കണ്ടെത്താം.
         </p>
       </div>
     </section>

@@ -114,7 +114,7 @@ const TimeContext = createContext<TimeState>({ currentTime: 0, duration: 0 });
 
 const idOf = (s: Song | string) => (typeof s === 'string' ? s : s.id);
 /** Only songs with documented permission (isPlayable) ever reach a playback engine. */
-const sourceOf = (s: Song | null | undefined) => (!isPlayable(s) ? null : s.youtubeId ? 'youtube' : s.audioUrl ? 'audio' : null);
+const sourceOf = (s: Song | null | undefined) => (!isPlayable(s) ? null : s!.youtubeId ? 'youtube' : s!.audioUrl ? 'audio' : null);
 const playableId = (id: string) => isPlayable(getSong(id));
 
 export function PlayerProvider({ children }: { children: ReactNode }) {

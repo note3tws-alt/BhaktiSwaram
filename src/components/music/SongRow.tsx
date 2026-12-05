@@ -1,8 +1,8 @@
 import { memo, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LoaderCircle, Pause, Play, TvMinimalPlay } from 'lucide-react';
+import { ExternalLink, LoaderCircle, Pause, Play } from 'lucide-react';
 import type { Song } from '../../types/catalog';
-import { artistNames, smallCoverFor, getDeity, getLanguage, deityThumb } from '../../services/catalog';
+import { artistNames, smallCoverFor, getDeity, getLanguage, deityThumb, isPlayable } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
 import { useLocale } from '../../context/LocaleContext';
 import { formatTime } from '../../lib/format';
@@ -27,6 +27,7 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
   const isPlaying = isCurrent && player.status === 'playing';
   const isLoading = isCurrent && player.status === 'loading';
   const unavailable = player.isUnavailable(song.id) && !(isCurrent && player.status === 'playing');
+  const playable = isPlayable(song);
   const deity = getDeity(song.deity);
   const lang = getLanguage(song.language);
   const L = useLocale();
@@ -43,11 +44,11 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
       <button
         onClick={() => player.playSong(song, context)}
         className="relative size-12 shrink-0 overflow-hidden rounded-lg shadow-card md:size-11"
-        aria-label={isPlaying ? `Pause ${song.title}` : `Play ${song.title}`}
+        aria-label={!playable ? `${song.title}: ${L.t('src.badge')}` : isPlaying ? `Pause ${song.title}` : `Play ${song.title}`}
       >
         <Artwork src={smallCoverFor(song)} alt="" fallback={deityThumb(deity)} className="size-full" size={96} />
         <span className={`absolute inset-0 grid place-items-center bg-maroon-night/55 text-white transition ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'}`}>
-          {isLoading ? <LoaderCircle size={18} className="animate-spin" /> : isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+          {!playable ? <ExternalLink size={17} /> : isLoading ? <LoaderCircle size={18} className="animate-spin" /> : isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
         </span>
       </button>
       <div className="min-w-0">
@@ -55,7 +56,7 @@ export const SongRow = memo(function SongRow({ song, index, context, showDeity =
           <Link to={`/song/${song.id}`} className={`truncate font-semibold hover:underline ${isCurrent ? 'text-maroon' : 'text-ink'}`}>
             {title}
           </Link>
-          {song.youtubeId && <TvMinimalPlay size={14} className="shrink-0 text-muted" aria-label="Plays from YouTube" />}
+          {!playable && <ExternalLink size={13} className="shrink-0 text-muted" aria-label={L.t('src.badge')} />}
           {unavailable && (
             <span title={L.t('song.unavailableHint')} className="shrink-0 rounded-full bg-sand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted">
               {L.t('song.unavailable')}

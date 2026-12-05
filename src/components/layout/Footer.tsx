@@ -49,6 +49,8 @@ export function Footer() {
           <h2 className="mb-3 font-display text-lg font-bold text-gold-light">{t('footer.legal')}</h2>
           <ul className={`space-y-1.5 text-sm ${ml ? 'ml' : ''}`}>
             <li><Link to="/copyright" className={link}>{t('footer.copyright')}</Link></li>
+            <li><Link to="/copyright/report" className={link}>{t('footer.report')}</Link></li>
+            <li><Link to="/artwork-credits" className={link}>{t('footer.artwork')}</Link></li>
             <li><Link to="/privacy-policy" className={link}>{t('footer.privacy')}</Link></li>
             <li><Link to="/terms" className={link}>{t('footer.terms')}</Link></li>
             <li><Link to="/contact" className={link}>{t('footer.contact')}</Link></li>
@@ -59,7 +61,7 @@ export function Footer() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/50 md:flex-row md:justify-between md:px-6">
           <p>© {new Date().getFullYear()} BhaktiSwaram · ഭക്തിസ്വരം</p>
-          <p className={`md:max-w-xl md:text-right ${ml ? 'ml' : ''}`}>{t('footer.rights')} {t('footer.playsNote')}</p>
+          <p className={`md:max-w-xl md:text-right ${ml ? 'ml' : ''}`}>{t('footer.independent')} {t('footer.rights')}</p>
         </div>
       </div>
     </footer>

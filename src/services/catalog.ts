@@ -199,7 +199,7 @@ export const smallCoverFor = coverFor;
 let disabledIds = new Set<string>();
 export const setDisabledSongs = (ids: string[]) => { disabledIds = new Set(ids); };
 export const isDisabled = (song: Song) => disabledIds.has(song.id);
-export const isPlayable = (song: Song | null | undefined): song is Song =>
+export const isPlayable = (song: Song | null | undefined): boolean =>
   !!song && song.rights === 'verified' && !disabledIds.has(song.id) && !!(song.youtubeId || (song.audioUrl && song.license));
 /** Link to the original upload, for songs that are not played here. */
 export const sourceUrl = (song: Song) => (song.youtubeId ? `https://www.youtube.com/watch?v=${song.youtubeId}` : undefined);

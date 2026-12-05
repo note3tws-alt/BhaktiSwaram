@@ -1,3 +1,6 @@
 /api/plays    /.netlify/functions/plays    200
 /api/feedback    /.netlify/functions/feedback    200
+/api/copyright-complaint    /.netlify/functions/copyright-complaint    200
+/api/content-status    /.netlify/functions/content-status    200
+/api/admin    /.netlify/functions/admin    200
 /*    /app.html    200

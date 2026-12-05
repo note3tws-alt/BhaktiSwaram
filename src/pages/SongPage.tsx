@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ListPlus, Pause, Play, Share2, TvMinimalPlay } from 'lucide-react';
+import { ExternalLink, ListPlus, Pause, Play, Share2, ShieldAlert } from 'lucide-react';
 import {
-  artistNames, hasSinger, categoryLabel, coverFor, getAlbum, getDeity, getLanguage, getSong, relatedSongs, deityThumb } from '../services/catalog';
+  artistNames, hasSinger, categoryLabel, coverFor, getAlbum, getDeity, getLanguage, getSong, relatedSongs, deityThumb, isPlayable, isDisabled, sourceUrl } from '../services/catalog';
+import { useDisabledSongs } from '../services/contentStatus';
 import { usePlayer } from '../context/PlayerContext';
 import { useUI } from '../context/UIContext';
 import { useLocale } from '../context/LocaleContext';
@@ -45,6 +46,10 @@ function SongView({ id }: { id: string }) {
   const deity = getDeity(song.deity);
   const album = song.albumId ? getAlbum(song.albumId) : undefined;
   const related = useMemo(() => relatedSongs(song, 8), [song]);
+  useDisabledSongs();
+  const playable = isPlayable(song);
+  const disabled = isDisabled(song);
+  const src = sourceUrl(song);
   const isCurrent = player.current?.id === song.id;
   const playing = isCurrent && player.status === 'playing';
 
@@ -71,9 +76,17 @@ function SongView({ id }: { id: string }) {
               <PlayCount songId={song.id} className="before:content-['_·_']" />
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button onClick={() => player.playSong(song, [song, ...related])} className={buttonClass('gold', 'px-7 py-3 text-base')}>
-                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />} {playing ? t('action.pause') : t('action.play')}
-              </button>
+              {disabled ? (
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold"><ShieldAlert size={18} /> {t('src.disabled')}</span>
+              ) : playable ? (
+                <button onClick={() => player.playSong(song, [song, ...related])} className={buttonClass('gold', 'px-7 py-3 text-base')}>
+                  {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />} {playing ? t('action.pause') : t('action.play')}
+                </button>
+              ) : src ? (
+                <a href={src} target="_blank" rel="noopener noreferrer" className={buttonClass('gold', 'px-7 py-3 text-base')}>
+                  <ExternalLink size={18} /> {t('src.open')}
+                </a>
+              ) : null}
               <FavouriteButton songId={song.id} title={title} tone="dark" size={22} className="!size-11 border border-white/25" />
               <button onClick={() => ui.openAddToPlaylist(song.id)} className="grid size-11 place-items-center rounded-full border border-white/25 hover:bg-white/10" aria-label={t('action.addToPlaylist')}><ListPlus size={20} /></button>
               <button onClick={share} className="grid size-11 place-items-center rounded-full border border-white/25 hover:bg-white/10" aria-label={t('action.share')}><Share2 size={19} /></button>
@@ -100,9 +113,9 @@ function SongView({ id }: { id: string }) {
             <div className="flex justify-between gap-4"><dt className="text-muted">{t('song.duration')}</dt><dd className="text-right font-semibold">{formatTime(song.durationSec)}</dd></div>
             <PlaysRow songId={song.id} label={t('song.plays')} />
             <div className="flex justify-between gap-4"><dt className="text-muted">{t('song.source')}</dt><dd className="text-right font-semibold">
-              {song.youtubeId ? (
-                <a href={`https://www.youtube.com/watch?v=${song.youtubeId}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-maroon hover:underline"><TvMinimalPlay size={14} /> {song.sourceChannel ? `YouTube · ${song.sourceChannel}` : 'YouTube'}</a>
-              ) : 'BhaktiSwaram audio'}
+              {src && !disabled ? (
+                <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-maroon hover:underline"><ExternalLink size={14} /> {song.sourceChannel ? `YouTube · ${song.sourceChannel}` : 'YouTube'}</a>
+              ) : song.sourceChannel ? `YouTube · ${song.sourceChannel}` : '—'}
             </dd></div>
           </dl>
           {song.tags.length > 0 && (
@@ -111,7 +124,10 @@ function SongView({ id }: { id: string }) {
             </ul>
           )}
           <div className="mt-5 border-t border-sand-dark pt-4 text-xs text-muted">
-            {song.license && <p>{song.license}</p>}
+            {disabled ? <p className="font-semibold text-maroon-deep">{t('song.disabledNotice')} {t('src.disabledBody')}</p>
+              : playable ? <p>{t('song.rightsVerified')} {song.license}</p>
+              : <p>{t('song.rightsReview')}</p>}
+            {song.sourceChannel && <p className="mt-2">{t('song.channelNote')}</p>}
             <p className="mt-2"><Link to={`/copyright?type=copyright&song=${song.id}#request`} className="font-semibold text-maroon hover:underline">{t('song.reportIssue')}</Link></p>
           </div>
         </aside>

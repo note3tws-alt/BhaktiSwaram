@@ -1,5 +1,6 @@
 import { Pause, Play, Shuffle } from 'lucide-react';
 import type { Song } from '../../types/catalog';
+import { isPlayable } from '../../services/catalog';
 import { usePlayer } from '../../context/PlayerContext';
 import { useLocale } from '../../context/LocaleContext';
 
@@ -11,7 +12,9 @@ export function PlayAllBar({ songs, label, tone = 'light' }: { songs: Song[]; la
   const playingThis = player.current && ids.includes(player.current.id) &&
     player.queue.length === ids.length && player.queue.every((id) => ids.includes(id));
   const isPlaying = playingThis && player.status === 'playing';
-  if (!songs.length) return null;
+  // Songs without documented permission are never played here, so offer Play all only when
+  // at least one song in the list may play.
+  if (!songs.some(isPlayable)) return <p className="max-w-md text-xs opacity-75">{t('src.listHint')}</p>;
   return (
     <div className="flex items-center gap-3">
       <button

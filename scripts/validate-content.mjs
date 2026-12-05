@@ -60,25 +60,53 @@ for (const p of playlists) {
   if (!p.songIds?.length && !p.rule) errors.push(`playlist "${p.slug}": needs songIds or a rule`);
 }
 
-// Music rights register (scripts/rights/build-rights.py): every song needs a record, and a
-// song whose review status is "disabled" must not be published.
+// Music source database (scripts/rights/build-rights.py). Every song needs a record; only
+// VERIFIED songs (documented permission) may carry rights:"verified" and play on the site;
+// REMOVE songs must be unpublished.
 if (existsSync(new URL('../src/content/rights.json', import.meta.url))) {
   const rights = new Map(load('rights').songs.map((r) => [r.id, r]));
-  const PERM = new Set(['not-requested', 'requested', 'granted', 'refused', 'not-required']);
-  const REVIEW = new Set(['needs-verification', 'questionable', 'verified', 'disabled']);
-  let missing = 0;
+  const PERM = new Set(['not-requested', 'requested', 'granted', 'refused']);
+  const STATUS = new Set(['VERIFIED', 'NEEDS REVIEW', 'REMOVE']);
   for (const s of songs) {
     const r = rights.get(s.id);
-    if (!r) { missing++; continue; }
+    if (!r) { errors.push(`song "${s.id}": no record in the music source database – run python3 scripts/rights/build-rights.py`); continue; }
     if (!PERM.has(r.permissionStatus)) errors.push(`rights "${s.id}": unknown permissionStatus "${r.permissionStatus}"`);
-    if (!REVIEW.has(r.reviewStatus)) errors.push(`rights "${s.id}": unknown reviewStatus "${r.reviewStatus}"`);
-    if ((r.reviewStatus === 'disabled' || r.permissionStatus === 'refused') && s.published !== false)
-      errors.push(`song "${s.id}": rights review says ${r.reviewStatus === 'disabled' ? 'disabled' : 'permission refused'} – set "published": false`);
-    if (r.permissionStatus === 'granted' && !r.permissionReference) errors.push(`rights "${s.id}": "granted" needs a permissionReference`);
+    if (!STATUS.has(r.status)) errors.push(`rights "${s.id}": unknown status "${r.status}"`);
+    const verified = r.status === 'VERIFIED' && r.permissionStatus === 'granted' && r.rightsHolder && r.permissionReference;
+    if (s.rights === 'verified' && !verified) errors.push(`song "${s.id}": marked playable but permission is not documented in rights.json`);
+    if (r.status === 'VERIFIED' && s.rights !== 'verified') errors.push(`song "${s.id}": VERIFIED in rights.json but not in songs.json – run build-rights.py`);
+    if (r.status === 'REMOVE' && s.published !== false) errors.push(`song "${s.id}": status REMOVE – must be unpublished (run build-rights.py)`);
+    if (s.rights && s.rights !== 'verified') errors.push(`song "${s.id}": rights must be "verified" or absent`);
   }
-  if (missing) warn.push(`${missing} song(s) have no rights record – run python3 scripts/rights/build-rights.py`);
+  for (const id of rights.keys()) if (!ids.has(id)) warn.push(`rights.json has a record for unknown song "${id}" – run build-rights.py`);
 } else {
-  warn.push('no rights register (src/content/rights.json) – run python3 scripts/rights/build-rights.py');
+  errors.push('no music source database (src/content/rights.json) – run python3 scripts/rights/build-rights.py');
+}
+for (const s of songs) {
+  if (s.coverImage && /ytimg|youtube|googleusercontent/i.test(s.coverImage)) errors.push(`song "${s.id}": coverImage must not be a YouTube/Google image`);
+  if (s.audioUrl && s.rights !== 'verified') errors.push(`song "${s.id}": self-hosted audio needs documented permission (VERIFIED)`);
+}
+
+// Artwork register: every image served from public/ must be listed with its creator and licence.
+{
+  const { readdirSync, statSync } = await import('node:fs');
+  const art = load('artwork');
+  const listed = new Set(art.images.map((i) => i.file));
+  const walk = (dir) => readdirSync(dir).flatMap((f) => {
+    const p = `${dir}/${f}`;
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+  const root = new URL('../public', import.meta.url).pathname;
+  for (const f of walk(root)) {
+    const rel = f.slice(root.length);
+    if (/\.(png|jpe?g|webp|gif|svg|ico|avif)$/i.test(rel) && !listed.has(rel)) errors.push(`image public${rel} is not in src/content/artwork.json (creator and licence required)`);
+    if (/\.(mp3|m4a|aac|ogg|opus|wav|flac|mp4|webm|mov)$/i.test(rel)) errors.push(`media file public${rel}: audio/video files must not be hosted without documented rights`);
+  }
+  for (const i of art.images) {
+    if (!existsSync(new URL(`../public${i.file}`, import.meta.url))) errors.push(`artwork.json lists missing file ${i.file}`);
+    for (const k of ['creator', 'license', 'modifications']) if (!i[k]) errors.push(`artwork.json ${i.file}: missing ${k}`);
+  }
+  for (const d of deities) if (d.photo && !listed.has(d.photo.src)) errors.push(`deity "${d.slug}": photo not in artwork.json`);
 }
 
 warn.forEach((w) => console.warn('⚠', w));
@@ -88,4 +116,5 @@ if (errors.length) {
   process.exit(1);
 }
 const yt = songs.filter((s) => s.youtubeId).length;
-console.log(`✔ Content OK – ${songs.length} songs (${yt} YouTube, ${songs.filter((s) => s.isDemo).length} demo), ${deities.length} deities, ${playlists.length} playlists`);
+const pub = songs.filter((s) => s.published !== false);
+console.log(`✔ Content OK – ${songs.length} songs in the database: ${pub.length} listed (${pub.filter((s) => s.rights === 'verified').length} playable with documented permission), ${songs.length - pub.length} removed; ${deities.length} deities, ${playlists.length} playlists`);

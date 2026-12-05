@@ -20,13 +20,35 @@ One song per line. Fields that hold their default value can be left out.
 | `durationSec` | yes | The video's real length in seconds. |
 | `category` | yes | `song`, `bhajan`, `mantra`, `stotram`, `aarti`, `keerthanam`, `suprabhatam`. |
 | `tags` | – | Collection tags: `morning`, `evening`, `sabarimala`, `mandala`, `vishu`, `onam`, `navaratri`, `shivaratri`, `bhajan`, `harivarasanam`. |
-| `youtubeId` | yes* | 11-character video id from an **official** label, artist or temple channel. |
+| `youtubeId` | yes* | 11-character video id. Shown as a link unless the song is VERIFIED. |
 | `sourceChannel` | yes* | Name of that YouTube channel (shown as attribution). |
 | `audioUrl` | yes* | Alternative to `youtubeId`: a self-hosted file you have the rights to (add `license`). |
 | `featured` | – | `true` to make it eligible for "Today's devotion". |
 | `plays` | – | Optional editorial weight for ordering (not shown to visitors). |
 
-The thumbnail comes from YouTube automatically (`coverImage` overrides it).
+Artwork is always the deity illustration; YouTube thumbnails are never used (`coverImage` must be listed in artwork.json).
+
+## Rights rules (read before adding anything)
+
+`src/content/rights.json` is the **music source database**: one record per song with singer,
+composer, lyricist, album/producer, YouTube URL, channel name and URL, whether the channel is
+confirmed as an authorised source, embedding status, permission/licence and a status:
+
+- **VERIFIED** – `permissionStatus: "granted"` **and** `rightsHolder` **and** `permissionReference`
+  (a letter, licence or contract on file). Only these songs play on the site.
+- **NEEDS REVIEW** – listed with a link to the original upload; never played here.
+- **REMOVE** – unpublished (404). Also used for disputed songs (`dispute`) and `manualStatus: "REMOVE"`.
+
+Edit only the manual fields in rights.json, then run `python3 scripts/rights/build-rights.py`;
+it copies the decision into songs.json (`rights: "verified"` / `published: false`).
+The build refuses a playable song without documented permission, any image not listed in
+`src/content/artwork.json`, and any audio/video file in `public/`.
+
+YouTube availability, embedding, an "official" channel or a verified badge are **not** permission.
+
+Copyright complaints arrive privately at `/admin` (set `ADMIN_TOKEN`, 24+ random characters, in
+Netlify environment variables; on Hostinger put it in `bhaktiswaram-data/admin-token.txt`).
+"Disable song now" hides it within a minute; record the final decision in rights.json.
 
 ## Adding songs
 
